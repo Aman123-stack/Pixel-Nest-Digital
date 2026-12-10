@@ -1,0 +1,493 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="PixelNest Digital: social media management and website building for growing brands.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>PixelNest Digital Website</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: an agency's own landing site, energetic but tidy
+   IDEA a studio desk where a Reel plays on a phone while a website assembles itself behind it
+   PICTURE animated stage: browser window building blocks + phone playing a Reel + floating status chips
+   COLOUR white ground, ink #0b0b10, signal green #00a862 (social), violet #5b3fd6 (websites), mist tints
+   TYPE Space Grotesk + Inter
+   LAYOUT laptop: headline left, stage right, marquee band under; phone: headline, stage, buttons */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#08100c);--ink:light-dark(#0b0b10,#eef4f0);--soft:light-dark(#50565e,#a7b3ac);--green:light-dark(#00a862,#1fcf82);--mist:light-dark(#eafaf2,#0f2219);--vio:light-dark(#5b3fd6,#a291ff);--vmist:light-dark(#f1eefe,#191431);--line:light-dark(#e1e6e3,#22352c);--card:light-dark(#ffffff,#0d1913)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;margin:0}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;letter-spacing:-.02em;line-height:1.08;margin:0}
+h2{font-size:clamp(28px,4vw,44px);margin-bottom:12px}
+h3{font-size:20px;margin-bottom:6px}
+p{margin:0 0 12px}
+a{color:inherit}
+.band{padding-block:clamp(40px,6vw,88px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1200px;margin:0 auto}
+.intro{color:var(--soft);font-size:18px;max-width:58ch}
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);border-bottom:1px solid var(--line);padding:12px max(5vw,16px)}
+.nav{max-width:1200px;margin:0 auto;display:flex;align-items:center;gap:20px}
+.logo{display:flex;align-items:center;gap:10px;font:700 20px "Space Grotesk",sans-serif;text-decoration:none;white-space:nowrap}
+.logo svg{height:34px;width:auto;flex:none;transition:transform .3s}
+.logo:hover svg{transform:rotate(-6deg) scale(1.06)}
+.logo .px{background:linear-gradient(90deg,#00a862,#5b3fd6);-webkit-background-clip:text;background-clip:text;color:transparent}
+:root[data-theme=dark] .logo .px{background-image:linear-gradient(90deg,#2ee89a,#a291ff)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .logo .px{background-image:linear-gradient(90deg,#2ee89a,#a291ff)}}
+.logo .dg{font-weight:500;color:var(--soft);margin-left:2px}
+@media(max-width:400px){.logo .dg{display:none}}
+.links{display:flex;gap:22px;margin-left:auto;font-weight:500;font-size:15px}
+.links a{text-decoration:none;color:var(--soft)}
+.links a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 22px;border-radius:40px;font-weight:600;text-decoration:none;border:2px solid var(--ink);background:var(--ink);color:var(--bg);transition:transform .2s;white-space:nowrap;font-size:16px;cursor:pointer;font-family:inherit}
+.btn:hover{transform:translateY(-2px)}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.sm{padding:9px 16px;font-size:14px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:48px;align-items:center}
+.hero h1{font-size:clamp(40px,6vw,72px);font-weight:700}
+.hero h1 .g{color:var(--green)}.hero h1 .v{color:var(--vio)}
+.hero .intro{margin:20px 0 28px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.stage{position:relative;height:clamp(380px,42vw,500px)}
+.blob{position:absolute;border-radius:50%;opacity:.9}
+.b1{width:62%;aspect-ratio:1;background:var(--mist);right:4%;top:2%;animation:float 9s ease-in-out infinite}
+.b2{width:40%;aspect-ratio:1;background:var(--vmist);left:0;bottom:0;animation:float 11s ease-in-out infinite reverse}
+@keyframes float{50%{transform:translate(10px,-14px)}}
+.browser{position:absolute;left:0;top:10%;width:78%;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 18px 40px -24px rgba(0,0,0,.35);overflow:hidden}
+.bar{display:flex;align-items:center;gap:6px;padding:10px 12px;border-bottom:1px solid var(--line)}
+.bar i{width:9px;height:9px;border-radius:50%;background:var(--line)}
+.bar span{margin-left:10px;font-size:12px;color:var(--soft);background:var(--vmist);padding:2px 12px;border-radius:20px}
+.site{padding:14px;display:grid;gap:10px}
+.blk{border-radius:6px;background:var(--vmist);transform-origin:left;animation:build 7s ease-in-out infinite}
+.blk.nav1{height:12px;width:100%}
+.blk.hero1{height:74px;background:linear-gradient(120deg,var(--vio),color-mix(in srgb,var(--vio) 50%,var(--green)));animation-delay:.5s}
+.blk.t1{height:10px;width:70%;animation-delay:1s}
+.blk.t2{height:10px;width:45%;animation-delay:1.2s}
+.cards3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.cards3 .blk{height:54px;background:var(--mist)}
+.cards3 .blk:nth-child(1){animation-delay:1.6s}.cards3 .blk:nth-child(2){animation-delay:1.8s}.cards3 .blk:nth-child(3){animation-delay:2s}
+.blk.btn1{height:22px;width:34%;background:var(--green);border-radius:20px;animation-delay:2.4s}
+@keyframes build{0%,4%{transform:scaleX(0);opacity:0}14%,88%{transform:scaleX(1);opacity:1}100%{transform:scaleX(1);opacity:0}}
+.phone{position:absolute;right:4%;top:0;width:clamp(150px,34%,200px);aspect-ratio:9/18.5;background:#0b0b10;border-radius:28px;padding:8px;box-shadow:0 24px 50px -20px rgba(0,0,0,.5);animation:bob 6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-10px) rotate(1.5deg)}}
+.screen{position:relative;height:100%;border-radius:21px;overflow:hidden;background:linear-gradient(160deg,#00a862,#5b3fd6 75%)}
+.prog{position:absolute;top:10px;left:10px;right:10px;height:3px;background:rgba(255,255,255,.35);border-radius:3px;overflow:hidden}
+.prog i{display:block;height:100%;width:100%;background:#fff;transform-origin:left;animation:prog 5s linear infinite}
+@keyframes prog{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.hook{position:absolute;left:12px;right:12px;top:30%;color:#fff;font:700 clamp(15px,1.6vw,19px)/1.15 "Space Grotesk",sans-serif}
+.hook span{display:block;animation:pop 5s infinite;opacity:0}
+.hook span:nth-child(2){animation-delay:.4s}.hook span:nth-child(3){animation-delay:.8s}
+@keyframes pop{0%{opacity:0;transform:translateY(8px)}10%,85%{opacity:1;transform:none}100%{opacity:0}}
+.side{position:absolute;right:8px;bottom:40px;display:grid;gap:12px}
+.side i{width:22px;height:22px;border-radius:50%;background:rgba(255,255,255,.85)}
+.heart{position:absolute;right:12px;bottom:110px;width:14px;height:14px;background:#ff4d6d;transform:rotate(45deg);animation:rise 3s ease-out infinite;opacity:0}
+.heart::before,.heart::after{content:"";position:absolute;width:14px;height:14px;border-radius:50%;background:#ff4d6d}
+.heart::before{left:-7px}.heart::after{top:-7px}
+.heart.h2{animation-delay:1s;right:20px}.heart.h3{animation-delay:2s;right:8px}
+@keyframes rise{0%{opacity:0;transform:translateY(0) rotate(45deg) scale(.6)}20%{opacity:1}100%{opacity:0;transform:translateY(-120px) rotate(45deg) scale(1.1)}}
+.cap{position:absolute;left:12px;bottom:16px;right:44px;color:#fff;font-size:11px;line-height:1.35}
+.chip{position:absolute;display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:30px;padding:8px 14px;font-size:13px;font-weight:600;box-shadow:0 10px 24px -14px rgba(0,0,0,.4);white-space:nowrap}
+.chip b{width:10px;height:10px;border-radius:50%;background:var(--green)}
+.c1{left:6%;bottom:6%;animation:float 6s ease-in-out infinite}
+.c2{right:0;bottom:16%;animation:float 7s ease-in-out infinite reverse}
+.c2 b{background:var(--vio)}
+.marquee{background:var(--ink);color:var(--bg);overflow:hidden;padding:16px 0;white-space:nowrap}
+.track{display:inline-flex;gap:40px;animation:slide 28s linear infinite;font:700 22px "Space Grotesk",sans-serif}
+.track span::after{content:"";display:inline-block;width:10px;height:10px;border-radius:2px;background:var(--green);margin-left:40px;vertical-align:middle}
+@keyframes slide{to{transform:translateX(-50%)}}
+.svc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;margin-top:28px}
+.sv{border-radius:20px;padding:clamp(22px,3vw,34px);background:var(--mist);position:relative;overflow:hidden;transition:transform .3s}
+.sv:hover{transform:translateY(-4px)}
+.sv.w{background:var(--vmist)}
+.ic{width:54px;height:54px;border-radius:16px;display:grid;place-items:center;background:var(--green);color:#fff;margin-bottom:18px}
+.w .ic{background:var(--vio)}
+.ic svg{width:26px;height:26px}
+.sv h3{font-size:26px}
+.sv ul{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:8px}
+.sv li{padding-left:26px;position:relative}
+.sv li::before{content:"";position:absolute;left:0;top:8px;width:12px;height:12px;border-radius:3px;background:var(--green)}
+.w li::before{background:var(--vio)}
+.sv .bill{margin-top:20px;padding-top:14px;border-top:1px solid var(--line);font-size:15px;color:var(--soft)}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:28px;position:relative}
+.step{position:relative}
+.num{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font:700 20px "Space Grotesk",sans-serif;background:var(--ink);color:var(--bg);margin-bottom:14px;position:relative;z-index:1}
+.step:not(:last-child)::after{content:"";position:absolute;top:25px;left:60px;right:-12px;height:2px;background:repeating-linear-gradient(90deg,var(--green) 0 8px,transparent 8px 14px);background-size:28px 2px;animation:dash 1.2s linear infinite}
+@keyframes dash{to{background-position:28px 0}}
+.step p{color:var(--soft);font-size:15px}
+.work{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:28px}
+.wk{border-radius:16px;overflow:hidden;border:1px solid var(--line);background:var(--card);transition:transform .3s}
+.wk:hover{transform:translateY(-4px)}
+.thumb{height:190px;position:relative;overflow:hidden}
+.wk .meta{padding:14px 16px}
+.wk .meta span{font-size:13px;font-weight:600;color:var(--green)}
+.wk.web .meta span{color:var(--vio)}
+.t-feed{background:var(--mist);display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:14px}
+.t-feed i{border-radius:4px;background:color-mix(in srgb,var(--green) 40%,var(--mist))}
+.t-feed i:nth-child(3n+2){background:color-mix(in srgb,#ff8a3d 45%,var(--mist))}
+.t-feed i:nth-child(4){background:var(--green)}
+.t-site{background:var(--vmist);padding:18px}
+.mini{background:var(--card);border-radius:8px;height:100%;padding:10px;display:grid;gap:6px;grid-template-rows:8px 1fr 8px 8px;animation:scrollsite 6s ease-in-out infinite alternate}
+.mini i{border-radius:3px;background:var(--vmist)}
+.mini i:nth-child(2){background:linear-gradient(120deg,#e7b56b,#b5653a)}
+@keyframes scrollsite{to{transform:translateY(-14px)}}
+.t-reel{background:linear-gradient(160deg,#ff8a3d,#5b3fd6);display:grid;place-items:center}
+.play{width:56px;height:56px;border-radius:50%;background:rgba(255,255,255,.9);display:grid;place-items:center;animation:pulse 2s infinite}
+.play::after{content:"";border-left:16px solid #5b3fd6;border-top:10px solid transparent;border-bottom:10px solid transparent;margin-left:4px}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,255,255,.6)}100%{box-shadow:0 0 0 22px rgba(255,255,255,0)}}
+.note{font-size:13px;color:var(--soft);margin-top:12px}
+button.wk{all:unset;box-sizing:border-box;display:block;cursor:pointer;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:var(--card);transition:transform .3s,box-shadow .3s}
+button.wk:hover{transform:translateY(-5px);box-shadow:0 18px 36px -22px rgba(0,0,0,.45)}
+button.wk:focus-visible{outline:3px solid var(--green);outline-offset:3px}
+.wk .th{height:230px;overflow:hidden;display:grid;place-items:center;position:relative}
+.wk .meta{padding:14px 16px}
+.wk .meta span.k{font-size:13px;font-weight:600;color:var(--green)}
+.wk.web .meta span.k{color:var(--vio)}
+.wk .view{display:inline-block;margin-top:6px;font-size:14px;font-weight:600;color:var(--soft)}
+.wk:hover .view{color:var(--ink)}
+.th-feed{background:#f6efe6;padding:14px}
+.th-site{background:linear-gradient(160deg,#f3e4d0,#e7c9a6);padding:16px;place-items:start center!important}
+.th-reel{background:linear-gradient(140deg,#ff8a3d,#5b3fd6)}
+.feed{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;width:100%;max-width:100%}
+.feed svg{display:block;width:100%;height:auto;border-radius:3px}
+.th-feed .feed{max-width:168px;margin:0 auto}
+.th-feed .ig-top{max-width:168px;margin:0 auto .6em}
+.ig-top{display:flex;align-items:center;gap:.6em;margin-bottom:.8em;color:#3b2417;font-size:var(--fs,13px)}
+.ig-top i{width:2.6em;height:2.6em;border-radius:50%;background:conic-gradient(#e9a24a,#1f6f4a,#e9a24a);flex:none}
+.ig-top b{display:block}
+.ig-top span{font-size:.85em;opacity:.75}
+.site2{font-size:var(--fs,13px);background:#fffaf3;color:#3b2417;border-radius:.8em;overflow:hidden;box-shadow:0 1em 2em -1.4em rgba(0,0,0,.5);width:100%;line-height:1.35;text-align:left}
+.s2bar{display:flex;gap:.35em;align-items:center;padding:.6em .8em;background:#f1e6d8}
+.s2bar i{width:.6em;height:.6em;border-radius:50%;background:#d9c7b2}
+.s2bar span{margin-left:.6em;background:#fffaf3;border-radius:1em;padding:.1em .9em;font-size:.8em;color:#8a6a55}
+.s2nav{display:flex;align-items:center;gap:1.2em;padding:.8em 1.4em;font-size:.85em}
+.s2nav b{font-family:"Space Grotesk",sans-serif;font-size:1.25em;margin-right:auto;color:#b5653a}
+.s2nav em{font-style:normal;background:#3b2417;color:#fffaf3;border-radius:2em;padding:.3em .9em}
+.s2hero{display:grid;grid-template-columns:1.15fr 1fr;gap:1em;align-items:center;padding:.6em 1.4em 1.2em}
+.s2hero h4{font:700 2.1em/1.05 "Space Grotesk",sans-serif;margin:0 0 .4em;letter-spacing:-.02em}
+.s2hero p{font-size:.85em;margin:0 0 .9em;color:#7a5a45}
+.s2btn{display:inline-block;background:#b5653a;color:#fff;border-radius:2em;padding:.5em 1.1em;font-weight:600;font-size:.85em}
+.s2hero svg{width:100%;height:auto}
+.s2prod{display:grid;grid-template-columns:repeat(3,1fr);gap:.7em;padding:0 1.4em 1.2em}
+.s2prod div{background:#fff;border-radius:.7em;padding:.6em;font-size:.8em;box-shadow:0 .2em .6em rgba(59,36,23,.08)}
+.s2prod svg{width:100%;height:auto;display:block;margin-bottom:.4em}
+.s2prod b{display:block}
+.s2prod span{color:#b5653a;font-weight:600}
+.s2foot{background:#3b2417;color:#f3e4d0;font-size:.75em;padding:.7em 1.4em;display:flex;justify-content:space-between;gap:1em;flex-wrap:wrap}
+.rphone{font-size:var(--fs,13px);width:14em;aspect-ratio:9/18.5;background:#0b0b10;border-radius:2.1em;padding:.55em;box-shadow:0 1.4em 2.6em -1.2em rgba(0,0,0,.6);flex:none}
+.rscreen{position:relative;height:100%;border-radius:1.6em;overflow:hidden;color:#fff}
+.scene{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:1.2em;opacity:0;animation:scene 9s infinite}
+.scene:nth-child(1){animation-delay:0s;background:linear-gradient(170deg,#ff8a3d,#c2410c)}
+.scene:nth-child(2){animation-delay:3s;background:linear-gradient(170deg,#6a4cf0,#2a1780)}
+.scene:nth-child(3){animation-delay:6s;background:radial-gradient(circle at 50% 30%,#1f3b2c,#0b0b10 70%)}
+@keyframes scene{0%{opacity:0}4%,30%{opacity:1}34%,100%{opacity:0}}
+.scene h5{font:700 1.5em/1.05 "Space Grotesk",sans-serif;margin:0 0 .4em}
+.scene p{font-size:.8em;margin:0;opacity:.9}
+.scene svg{width:100%;height:auto;margin:.6em 0}
+.scene ol{margin:.3em 0 0;padding-left:1.2em;font-size:.85em;line-height:1.5}
+.bars{position:absolute;top:.8em;left:.8em;right:.8em;display:grid;grid-template-columns:repeat(3,1fr);gap:.25em;z-index:2}
+.bars i{height:.2em;background:rgba(255,255,255,.35);border-radius:1em;overflow:hidden}
+.bars i::after{content:"";display:block;height:100%;background:#fff;transform:scaleX(0);transform-origin:left;animation:bar 9s infinite linear}
+.bars i:nth-child(2)::after{animation-name:bar2}.bars i:nth-child(3)::after{animation-name:bar3}
+@keyframes bar{0%{transform:scaleX(0)}33.3%,100%{transform:scaleX(1)}}
+@keyframes bar2{0%,33.3%{transform:scaleX(0)}66.6%,100%{transform:scaleX(1)}}
+@keyframes bar3{0%,66.6%{transform:scaleX(0)}100%{transform:scaleX(1)}}
+.rhandle{position:absolute;left:1em;bottom:1em;right:1em;font-size:.75em;z-index:2}
+.modal{position:fixed;inset:0;z-index:60;background:rgba(5,8,6,.72);display:grid;place-items:center;padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.modal[hidden]{display:none!important}
+.mbox{background:var(--bg);color:var(--ink);border-radius:22px;width:100%;max-width:1040px;max-height:92vh;overflow:auto;position:relative;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}
+.mdemo{display:grid;place-items:center;padding:28px;min-height:420px}
+.minfo{padding:30px 28px}
+.minfo .k{font-size:13px;font-weight:600;color:var(--green)}
+.minfo h3{font-size:28px;margin:4px 0 12px}
+.minfo h4{font:600 15px Inter,sans-serif;margin:16px 0 4px}
+.minfo ul{margin:0;padding-left:18px}
+.minfo li{margin-bottom:4px}
+.minfo .samp{font-size:13px;color:var(--soft);margin-top:18px}
+.close{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:50%;border:none;background:var(--ink);color:var(--bg);font-size:22px;cursor:pointer;z-index:2}
+.toggle{display:inline-flex;background:rgba(59,36,23,.1);border-radius:30px;padding:4px;margin-bottom:14px}
+.toggle button{border:none;background:none;font:600 14px Inter,sans-serif;padding:8px 16px;border-radius:30px;cursor:pointer;color:#3b2417}
+.toggle button[aria-pressed=true]{background:#3b2417;color:#fffaf3}
+.fwrap{width:100%;max-width:400px;text-align:center}
+@media(max-width:780px){.mbox{grid-template-columns:minmax(0,1fr)}.mdemo{min-height:0;padding:56px 16px 20px}.s2hero h4{font-size:1.7em}}
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:28px}
+.plan{border:1px solid var(--line);border-radius:20px;padding:26px;background:var(--card);display:flex;flex-direction:column}
+.plan.hot{background:var(--ink);color:var(--bg);border-color:var(--ink);transform:translateY(-8px)}
+.plan .tg{font-weight:600;font-size:14px;color:var(--green);margin-bottom:6px}
+.plan h3{font-size:24px}
+.plan ul{padding-left:18px;margin:14px 0 22px}
+.plan li{margin-bottom:6px}
+.plan .btn{margin-top:auto}
+.plan.hot .btn{background:var(--green);border-color:var(--green);color:#fff}
+.badge{align-self:flex-start;background:var(--green);color:#fff;font-size:12px;font-weight:600;padding:3px 10px;border-radius:20px;margin-bottom:10px}
+.why{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:18px;margin-top:28px}
+.why div{border-top:3px solid var(--green);padding-top:14px}
+.why div:nth-child(even){border-color:var(--vio)}
+.why p{color:var(--soft);font-size:15px}
+.faq{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px 40px;margin-top:24px}
+.faq p{color:var(--soft)}
+.contact{background:linear-gradient(135deg,var(--green),color-mix(in srgb,var(--green) 40%,var(--vio)));color:#fff}
+.cgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:start}
+.contact h2{color:#fff;font-size:clamp(32px,5vw,56px)}
+.contact .intro{color:#eafff4}
+.cinfo{display:grid;gap:12px;margin-top:22px;font-size:17px}
+.cinfo b{display:block;font-size:13px;font-weight:600;opacity:.8}
+form{background:var(--card);color:var(--ink);border-radius:20px;padding:26px;display:grid;gap:14px}
+label{font-weight:600;font-size:14px;display:grid;gap:6px}
+input,select,textarea{font:16px Inter,sans-serif;padding:12px 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
+textarea{min-height:90px;resize:vertical}
+.ok{background:var(--mist);border-radius:10px;padding:12px 14px;font-size:15px}
+footer{border-top:1px solid var(--line);font-size:14px;color:var(--soft)}
+.fgrid{display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-between;align-items:center}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.heart,.hook span{opacity:1}.heart{display:none}.scene:nth-child(1){opacity:1}.bars i:first-child::after{transform:none}}
+@media(max-width:960px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.step:nth-child(2)::after{display:none}.work,.plans{grid-template-columns:repeat(2,minmax(0,1fr))}.plan.hot{transform:none}}
+@media(max-width:780px){.hero,.svc,.cgrid,.faq{grid-template-columns:minmax(0,1fr)}.links{display:none}.nav .btn{margin-left:auto}.stage{height:380px}}
+@media(max-width:600px){.work,.plans,.steps{grid-template-columns:minmax(0,1fr)}.step::after{display:none}.stage{height:340px}.browser{width:88%}.c2{display:none}}
+</style>
+
+<header>
+  <nav class="nav">
+    <a class="logo" href="#top" aria-label="PixelNest Digital home"><svg viewBox="0 0 68 58" aria-hidden="true"><defs><linearGradient id="lg-body" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7b5cff"/><stop offset="1" stop-color="#3b1fb5"/></linearGradient><linearGradient id="lg-ring" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2ee89a"/><stop offset="1" stop-color="#00894f"/></linearGradient><radialGradient id="lg-glass" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#34305a"/><stop offset=".6" stop-color="#110f1f"/><stop offset="1" stop-color="#05050a"/></radialGradient></defs><path d="M14 13h6l4-7a3 3 0 0 1 2.6-1.5h14.8a3 3 0 0 1 2.6 1.5l4 7h6a11 11 0 0 1 11 11v20a11 11 0 0 1-11 11h-40a11 11 0 0 1-11-11v-20a11 11 0 0 1 11-11z" fill="url(#lg-body)"/><path d="M10 19.5h48" stroke="#fff" stroke-opacity=".18" stroke-width="1.6" stroke-linecap="round"/><circle cx="10.5" cy="24.5" r="2" fill="#2ee89a"/><rect x="52" y="21" width="7" height="4.5" rx="2.2" fill="#fff" opacity=".9"/><circle cx="34" cy="34" r="16.5" fill="#fff"/><circle cx="34" cy="34" r="13.5" fill="url(#lg-ring)"/><circle cx="34" cy="34" r="9.7" fill="url(#lg-glass)"/><g fill="none" stroke="#2ee89a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="30.3,30.8 27.2,34 30.3,37.2"/><polyline points="37.7,30.8 40.8,34 37.7,37.2"/><line x1="35.1" y1="29.8" x2="32.9" y2="38.2"/></g><path d="M27 31.5a7.5 7.5 0 0 1 7-6" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".6"/><circle cx="40.5" cy="28.5" r="1.3" fill="#fff" opacity=".85"/></svg><span><span class="px">Pixel</span>Nest <span class="dg">Digital</span></span></a>
+    <div class="links"><a href="#services">Services</a><a href="#process">Process</a><a href="#work">Work</a><a href="#packages">Packages</a></div>
+    <a class="btn sm" href="#contact">Book a free call</a>
+  </nav>
+</header>
+
+<section class="band" id="top">
+  <div class="wrap hero">
+    <div>
+      <h1>We grow your brand on <span class="g">social media</span> and build your <span class="v">website</span>.</h1>
+      <p class="intro">One team for Reels, posts and page management, and for websites that turn visitors into customers. You focus on your business. We handle being online.</p>
+      <div class="cta"><a class="btn" href="#contact">Book a free call</a><a class="btn ghost" href="#work">See our work</a></div>
+    </div>
+    <div class="stage" aria-hidden="true">
+      <div class="blob b1"></div><div class="blob b2"></div>
+      <div class="browser">
+        <div class="bar"><i></i><i></i><i></i><span>pixelnest.in</span></div>
+        <div class="site">
+          <div class="blk nav1"></div>
+          <div class="blk hero1"></div>
+          <div class="blk t1"></div>
+          <div class="blk t2"></div>
+          <div class="cards3"><div class="blk"></div><div class="blk"></div><div class="blk"></div></div>
+          <div class="blk btn1"></div>
+        </div>
+      </div>
+      <div class="phone"><div class="screen">
+        <div class="prog"><i></i></div>
+        <div class="hook"><span>3 hooks</span><span>that stop</span><span>the scroll</span></div>
+        <div class="heart"></div><div class="heart h2"></div><div class="heart h3"></div>
+        <div class="side"><i></i><i></i><i></i></div>
+        <div class="cap"><b>@pixelnest.digital</b><br>Save this for your next Reel</div>
+      </div></div>
+      <div class="chip c1"><b></b>Reel scheduled for 7 PM</div>
+      <div class="chip c2"><b></b>Website is live</div>
+    </div>
+  </div>
+</section>
+
+<div class="marquee" aria-hidden="true"><div class="track" id="track"></div></div>
+
+<section class="band" id="services">
+  <div class="wrap">
+    <h2>Two services. One team.</h2>
+    <p class="intro">Take just one, or combine both. Your Instagram and your website will look and sound like the same brand.</p>
+    <div class="svc">
+      <div class="sv">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></div>
+        <h3>Social media management</h3>
+        <p>We run your Instagram and other social accounts every month.</p>
+        <ul>
+          <li>Content plan and posting calendar</li>
+          <li>Reels editing, hooks and captions</li>
+          <li>Post and carousel design</li>
+          <li>Profile setup: bio, highlights and branding</li>
+          <li>Replies to comments and messages</li>
+          <li>Monthly report on reach and followers</li>
+        </ul>
+        <div class="bill">Billed as a monthly plan</div>
+      </div>
+      <div class="sv w">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="14" rx="2"/><path d="M2 8h20M8 21h8M12 18v3"/></svg></div>
+        <h3>Website building</h3>
+        <p>Fast, mobile-friendly websites for any kind of business.</p>
+        <ul>
+          <li>Business sites for shops, clinics, restaurants and coaches</li>
+          <li>Landing pages for offers and ads</li>
+          <li>Portfolio sites for creators and freelancers</li>
+          <li>Online stores with payments</li>
+          <li>Redesigns of old websites</li>
+          <li>Domain, hosting, WhatsApp and Google Maps setup</li>
+          <li>Ongoing updates and maintenance</li>
+        </ul>
+        <div class="bill">One-time project fee, with optional monthly maintenance</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="process" style="background:var(--mist)">
+  <div class="wrap">
+    <h2>How we work</h2>
+    <p class="intro">Simple steps, and you always know what happens next.</p>
+    <div class="steps">
+      <div class="step"><div class="num">1</div><h3>Free call</h3><p>We learn about your business, customers and goals.</p></div>
+      <div class="step"><div class="num">2</div><h3>Plan</h3><p>You get a content plan or a website layout to approve.</p></div>
+      <div class="step"><div class="num">3</div><h3>Create</h3><p>We design, edit, build and post, then share everything with you.</p></div>
+      <div class="step"><div class="num">4</div><h3>Grow</h3><p>We track what works each month and do more of it.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="work">
+  <div class="wrap">
+    <h2>Recent work</h2>
+    <p class="intro">Feeds, Reels and websites, made to fit each brand.</p>
+    <div class="work" id="workGrid"></div>
+    <p class="note">Sample projects that show the kind of work we do. Click any project to see it up close.</p>
+  </div>
+</section>
+
+<section class="band" id="packages" style="background:var(--vmist)">
+  <div class="wrap">
+    <h2>Packages</h2>
+    <p class="intro">Pick a bundle or a single service. Every plan starts with a free call.</p>
+    <div class="plans">
+      <div class="plan"><div class="tg">Starter</div><h3>Get online</h3><ul><li>Basic website, up to 5 pages</li><li>8 posts a month</li><li>Profile setup</li></ul><a class="btn ghost" href="#contact">Get a quote</a></div>
+      <div class="plan hot"><span class="badge">Most popular</span><div class="tg">Growth</div><h3>Grow online</h3><ul><li>Full website</li><li>12 posts + 4 Reels a month</li><li>Complete page management</li><li>Monthly report</li></ul><a class="btn" href="#contact">Get a quote</a></div>
+      <div class="plan"><div class="tg">Single service</div><h3>Just what you need</h3><ul><li>Website only, or</li><li>Social media management only</li></ul><a class="btn ghost" href="#contact">Get a quote</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2>Why work with us</h2>
+    <div class="why">
+      <div><h3>One team, one brand</h3><p>Your website and Instagram share the same look and voice, without managing two agencies.</p></div>
+      <div><h3>Video first</h3><p>We build content around Reels, the format that reaches the most new people today.</p></div>
+      <div><h3>Clear monthly plans</h3><p>You know exactly what you get each month, with no hidden extras.</p></div>
+      <div><h3>Easy to reach</h3><p>Talk to us directly on WhatsApp. No ticket systems.</p></div>
+    </div>
+    <div class="faq">
+      <div><h3>Do I need both services?</h3><p>No. Many clients start with one, and we can add the other later.</p></div>
+      <div><h3>How long does a website take?</h3><p>Usually 1 to 3 weeks, depending on the number of pages and features.</p></div>
+      <div><h3>Do I need to shoot the videos myself?</h3><p>You can send us raw clips from your phone, and we guide you on what to shoot.</p></div>
+      <div><h3>Can you fix my existing website?</h3><p>Yes. We redesign old sites and keep your domain.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band contact" id="contact">
+  <div class="wrap cgrid">
+    <div>
+      <h2>Let's grow your brand.</h2>
+      <p class="intro">Tell us about your business. We reply within one working day with ideas and a quote.</p>
+      <div class="cinfo">
+        <div><b>WhatsApp / Call</b>+91 98765 43210</div>
+        <div><b>Email</b>hello@pixelnest.in</div>
+        <div><b>Instagram</b>@pixelnest.digital</div>
+      </div>
+    </div>
+    <form id="form">
+      <label for="f-name">Your name<input id="f-name" required placeholder="Priya Sharma"></label>
+      <label for="f-biz">Business name<input id="f-biz" placeholder="Sharma Bakery"></label>
+      <label for="f-svc">What do you need?<select id="f-svc"><option>Social media management</option><option>Website building</option><option selected>Both</option></select></label>
+      <label for="f-msg">Message<textarea id="f-msg" placeholder="Tell us a little about your business"></textarea></label>
+      <button class="btn" type="submit">Send enquiry</button>
+      <div class="ok" id="ok" hidden></div>
+    </form>
+  </div>
+</section>
+
+<div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="mTitle">
+  <div class="mbox">
+    <button class="close" id="mClose" aria-label="Close">×</button>
+    <div class="mdemo" id="mDemo"></div>
+    <div class="minfo" id="mInfo"></div>
+  </div>
+</div>
+
+<script>
+{
+  const T=(x,y,s,c,t,w,extra)=>'<text x="'+x+'" y="'+y+'" font-family="Space Grotesk,sans-serif" font-weight="'+(w||700)+'" font-size="'+s+'" fill="'+c+'" text-anchor="middle"'+(extra||'')+'>'+t+'</text>';
+  const tile=b=>'<svg viewBox="0 0 100 100" aria-hidden="true">'+b+'</svg>';
+  let beans='';for(let i=0;i<9;i++){const x=18+(i%3)*32,y=20+Math.floor(i/3)*30,r=(i*47)%180;beans+='<g transform="rotate('+r+' '+x+' '+y+')"><ellipse cx="'+x+'" cy="'+y+'" rx="11" ry="7.5" fill="#8a5232"/><path d="M'+(x-9)+' '+y+' Q'+x+' '+(y-4)+' '+(x+9)+' '+y+'" stroke="#3e2214" stroke-width="1.6" fill="none"/></g>'}
+  const after=[
+    '<rect width="100" height="100" fill="#c98b5a"/><circle cx="48" cy="52" r="33" fill="#f4ece1"/><circle cx="48" cy="52" r="26" fill="#9a5b34"/><path d="M48 66C35 56 37 44 45 46C47 47 48 50 48 50C48 50 49 47 51 46C59 44 61 56 48 66Z" fill="#f4ece1"/><path d="M81 45a10 10 0 0 1 0 15" stroke="#f4ece1" stroke-width="5" fill="none"/>',
+    '<rect width="100" height="100" fill="#1f6f4a"/>'+T(50,44,19,'#f4ece1','NEW')+T(50,64,19,'#f4ece1','MENU')+T(50,84,7,'#bfe3cf','Brew Lane Cafe',500),
+    '<rect width="100" height="100" fill="#f3d9b1"/><ellipse cx="50" cy="67" rx="38" ry="9" fill="#fff" opacity=".75"/><path d="M16 62Q50 18 84 62Q66 51 50 53Q34 51 16 62Z" fill="#d08a3a"/><path d="M36 38l5 13M50 32v17M64 38l-5 13" stroke="#a8622a" stroke-width="2.5" stroke-linecap="round"/>',
+    '<rect width="100" height="100" fill="#fffaf3"/>'+T(50,46,12,'#8a5232','But first,',500,' font-style="italic"')+T(50,66,18,'#5a3420','coffee.'),
+    '<rect width="100" height="100" fill="#2c7a5b"/><path d="M60 14l-6 30" stroke="#fff" stroke-width="3"/><path d="M34 26h32l-5 58h-22z" fill="#e6c79c"/><path d="M34 26h32l-1 12h-30z" fill="#f4ece1"/><rect x="41" y="48" width="9" height="9" rx="2" fill="#fff" opacity=".6"/><rect x="51" y="58" width="8" height="8" rx="2" fill="#fff" opacity=".5"/>',
+    '<rect width="100" height="100" fill="#e9a24a"/>'+T(50,50,22,'#fff','2 for 1')+T(50,70,12,'#5a3420','Fridays',600),
+    '<rect width="100" height="100" fill="#a7683f"/><rect x="14" y="14" width="40" height="40" rx="4" fill="#f3d9b1"/><path d="M34 14v40M14 34h40" stroke="#a7683f" stroke-width="3"/><rect x="66" y="60" width="16" height="22" rx="3" fill="#5a3420"/><ellipse cx="68" cy="50" rx="7" ry="12" fill="#2c7a5b" transform="rotate(-20 68 50)"/><ellipse cx="80" cy="50" rx="7" ry="12" fill="#1f6f4a" transform="rotate(20 80 50)"/><rect x="10" y="70" width="46" height="5" rx="2" fill="#5a3420"/><rect x="30" y="74" width="5" height="18" fill="#5a3420"/>',
+    '<rect width="100" height="100" fill="#5a3420"/>'+beans,
+    '<rect width="100" height="100" fill="#1f6f4a"/><circle cx="50" cy="44" r="17" fill="#f4ece1"/><path d="M45 35l14 9-14 9z" fill="#1f6f4a"/>'+T(50,82,9,'#f4ece1','Behind the bar',600)
+  ];
+  const greys=['#b9b6b0','#8f949a','#d4cfc6','#a3a09a','#c8c3bb','#7f858b','#bdb7ad','#9da2a6','#cfcac1'];
+  const before=greys.map((g,i)=>'<rect width="100" height="100" fill="'+g+'"/>'+(i===4?T(50,55,11,'#555','open today!!',400):'<path d="M18 78l22-26 14 16 10-10 18 20z" fill="#fff" opacity=".35"/><circle cx="70" cy="30" r="8" fill="#fff" opacity=".35"/>'));
+  const feed=(state,fs)=>'<div class="fwrap" style="--fs:'+fs+'"><div class="ig-top"><i></i><div><b>brewlane.cafe</b><span>'+(state==='before'?'Before: random phone photos':'After: one style, planned content')+'</span></div></div><div class="feed">'+(state==='before'?before:after).map(tile).join('')+'</div></div>';
+  const cake='<svg viewBox="0 0 120 110" aria-hidden="true"><ellipse cx="60" cy="98" rx="52" ry="9" fill="#e7c9a6"/><rect x="22" y="56" width="76" height="40" rx="6" fill="#7a3e22"/><rect x="22" y="70" width="76" height="6" fill="#f3d9b1"/><rect x="30" y="30" width="60" height="30" rx="6" fill="#a0522d"/><path d="M30 36h60v6c-4 0-4 8-8 8s-4-8-8-8-4 10-8 10-4-10-8-10-4 8-8 8-4-8-8-8-4 6-8 6-4-6-4-6z" fill="#fffaf3"/><circle cx="60" cy="24" r="6" fill="#c0262d"/><path d="M60 18q3-8 9-10" stroke="#2c7a5b" stroke-width="2" fill="none"/><path d="M22 62h76v4c-5 0-5 7-10 7s-5-7-10-7-5 9-10 9-5-9-10-9-5 7-10 7-5-7-10-7-5 5-10 5-6-5-6-5z" fill="#fffaf3"/></svg>';
+  const prod=(c1,c2,n,p)=>'<div><svg viewBox="0 0 60 40" aria-hidden="true"><rect width="60" height="40" rx="5" fill="#f6efe6"/><ellipse cx="30" cy="31" rx="20" ry="4" fill="#e7c9a6"/><rect x="14" y="14" width="32" height="17" rx="4" fill="'+c1+'"/><rect x="14" y="14" width="32" height="5" rx="2" fill="'+c2+'"/></svg><b>'+n+'</b><span>'+p+'</span></div>';
+  const site=fs=>'<div class="site2" style="--fs:'+fs+'"><div class="s2bar"><i></i><i></i><i></i><span>sweetcrumb.in</span></div><div class="s2nav"><b>Sweet Crumb</b><span>Menu</span><span>Custom cakes</span><span>Visit</span><em>Order</em></div><div class="s2hero"><div><h4>Fresh cakes, baked every morning.</h4><p>Order online for pickup or home delivery, or WhatsApp us for custom birthday cakes.</p><span class="s2btn">Order online</span></div>'+cake+'</div><div class="s2prod">'+prod('#5a3420','#3b2417','Chocolate truffle','₹650')+prod('#b3263a','#fffaf3','Red velvet','₹720')+prod('#e9a24a','#c0262d','Fruit tart','₹480')+'</div><div class="s2foot"><span>Free delivery within 5 km</span><span>Open 8 AM to 9 PM</span></div></div>';
+  const plank='<svg viewBox="0 0 120 60" aria-hidden="true"><rect x="0" y="50" width="120" height="6" rx="3" fill="#fff" opacity=".3"/><circle cx="96" cy="28" r="7" fill="#fff"/><path d="M88 32L24 44" stroke="#fff" stroke-width="8" stroke-linecap="round"/><path d="M84 34l2 16M24 44l-6 6" stroke="#fff" stroke-width="6" stroke-linecap="round"/></svg>';
+  const reel=fs=>'<div class="rphone" style="--fs:'+fs+'"><div class="rscreen"><div class="bars"><i></i><i></i><i></i></div>'+
+    '<div class="scene"><p>Workout tip</p><h5>5-minute core burn</h5>'+plank+'<p>Hold for 40 seconds. Rest 20. Repeat 5 times.</p></div>'+
+    '<div class="scene"><p>Coach explains</p><h5>3 squat mistakes</h5><ol><li>Knees falling inward</li><li>Heels lifting off</li><li>Rounding your back</li></ol></div>'+
+    '<div class="scene" style="text-align:center"><p>IronLeaf Fitness</p><h5>Launch week</h5><p>First class free.<br>Book from the link in bio.</p></div>'+
+    '<div class="rhandle"><b>@ironleaf.fitness</b><br>Save this for your next workout</div></div></div>';
+  const P=[
+    {k:'Social media',cls:'',th:'th-feed',demo:fs=>feed('after',fs),title:'Cafe feed makeover',client:'Brew Lane Cafe (sample project)',brief:'A neighbourhood cafe posting random phone photos with no plan or common style.',did:['Chose a warm green and caramel palette','Designed post templates for menu, offers and quotes','Planned a monthly mix of product, offer and behind-the-scenes posts','Wrote captions and set up highlight covers'],del:'9-post launch grid, 3 templates, content calendar',ba:true},
+    {k:'Website',cls:'web',th:'th-site',demo:fs=>site(fs),title:'Bakery website with online orders',client:'Sweet Crumb Bakery (sample project)',brief:'Customers could order only by phone, and the bakery had no website to show its menu.',did:['Designed a 5-page, mobile-friendly website','Added the full menu with prices and photos','Added online ordering and a WhatsApp order button','Connected Google Maps and opening hours'],del:'Website, domain and hosting setup, WhatsApp button'},
+    {k:'Reels',cls:'',th:'th-reel',demo:fs=>reel(fs),title:'Launch Reels for a fitness studio',client:'IronLeaf Fitness (sample project)',brief:'A new studio opening in town needed people to know about it before launch week.',did:['Planned a series of 4 Reels: workout tips, form tips, studio tour and launch offer','Wrote scroll-stopping hooks and captions','Edited with on-screen text, music and a clear call to action'],del:'4 edited Reels, captions and posting schedule'}
+  ];
+  const grid=document.getElementById('workGrid');
+  grid.innerHTML=P.map((p,i)=>'<button class="wk '+p.cls+'" data-i="'+i+'" aria-label="View project: '+p.title+'"><div class="th '+p.th+'">'+p.demo(p.th==='th-site'?'7px':p.th==='th-reel'?'6.4px':'10px')+'</div><div class="meta"><span class="k">'+p.k+'</span><h3>'+p.title+'</h3><span class="view">View project →</span></div></button>').join('');
+  const modal=document.getElementById('modal'),mDemo=document.getElementById('mDemo'),mInfo=document.getElementById('mInfo');
+  let last=null;
+  const demoBg={'th-feed':'#f6efe6','th-site':'linear-gradient(160deg,#f3e4d0,#e7c9a6)','th-reel':'linear-gradient(140deg,#ff8a3d,#5b3fd6)'};
+  const showFeed=st=>{mDemo.innerHTML='<div style="width:100%;max-width:400px;text-align:center"><div class="toggle" role="group" aria-label="Compare"><button data-s="before" aria-pressed="'+(st==='before')+'">Before</button><button data-s="after" aria-pressed="'+(st==='after')+'">After</button></div>'+feed(st,'14px')+'</div>';};
+  const open=i=>{const p=P[i];last=document.activeElement;mDemo.style.background=demoBg[p.th];
+    if(p.ba)showFeed('after');else mDemo.innerHTML=p.demo(p.th==='th-site'?'12px':'15px');
+    mInfo.innerHTML='<span class="k" style="color:'+(p.cls?'var(--vio)':'var(--green)')+'">'+p.k+'</span><h3 id="mTitle">'+p.title+'</h3><p><b>Client:</b> '+p.client+'</p><h4>The brief</h4><p>'+p.brief+'</p><h4>What we did</h4><ul>'+p.did.map(d=>'<li>'+d+'</li>').join('')+'</ul><h4>Delivered</h4><p>'+p.del+'</p><a class="btn" href="#contact" id="mCta" style="margin-top:8px">Get something like this</a><p class="samp">This is a sample project that shows our style. Real client work will be added here.</p>';
+    modal.hidden=false;document.body.style.overflow='hidden';document.getElementById('mClose').focus();};
+  const close=()=>{modal.hidden=true;document.body.style.overflow='';if(last)last.focus();};
+  grid.addEventListener('click',e=>{const b=e.target.closest('.wk');if(b)open(+b.dataset.i);});
+  mDemo.addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(b)showFeed(b.dataset.s);});
+  document.getElementById('mClose').addEventListener('click',close);
+  modal.addEventListener('click',e=>{if(e.target===modal)close();if(e.target.id==='mCta')close();});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!modal.hidden)close();});
+}
+</script>
+
+<footer class="band" style="padding-block:28px">
+  <div class="wrap fgrid">
+    <a class="logo" href="#top" aria-label="PixelNest Digital home"><svg viewBox="0 0 68 58" aria-hidden="true"><defs><linearGradient id="lg-body" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7b5cff"/><stop offset="1" stop-color="#3b1fb5"/></linearGradient><linearGradient id="lg-ring" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2ee89a"/><stop offset="1" stop-color="#00894f"/></linearGradient><radialGradient id="lg-glass" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#34305a"/><stop offset=".6" stop-color="#110f1f"/><stop offset="1" stop-color="#05050a"/></radialGradient></defs><path d="M14 13h6l4-7a3 3 0 0 1 2.6-1.5h14.8a3 3 0 0 1 2.6 1.5l4 7h6a11 11 0 0 1 11 11v20a11 11 0 0 1-11 11h-40a11 11 0 0 1-11-11v-20a11 11 0 0 1 11-11z" fill="url(#lg-body)"/><path d="M10 19.5h48" stroke="#fff" stroke-opacity=".18" stroke-width="1.6" stroke-linecap="round"/><circle cx="10.5" cy="24.5" r="2" fill="#2ee89a"/><rect x="52" y="21" width="7" height="4.5" rx="2.2" fill="#fff" opacity=".9"/><circle cx="34" cy="34" r="16.5" fill="#fff"/><circle cx="34" cy="34" r="13.5" fill="url(#lg-ring)"/><circle cx="34" cy="34" r="9.7" fill="url(#lg-glass)"/><g fill="none" stroke="#2ee89a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="30.3,30.8 27.2,34 30.3,37.2"/><polyline points="37.7,30.8 40.8,34 37.7,37.2"/><line x1="35.1" y1="29.8" x2="32.9" y2="38.2"/></g><path d="M27 31.5a7.5 7.5 0 0 1 7-6" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".6"/><circle cx="40.5" cy="28.5" r="1.3" fill="#fff" opacity=".85"/></svg><span><span class="px">Pixel</span>Nest <span class="dg">Digital</span></span></a>
+    <div>Social media management · Website building</div>
+    <div>© <span id="yr"></span> PixelNest Digital. Name, contact details and projects are placeholders.</div>
+  </div>
+</footer>
+
+<script>
+{
+  const words=["Reels","Websites","Content plans","Landing pages","Post design","Online stores","Page management","Redesigns"];
+  const half=words.map(w=>"<span>"+w+"</span>").join("");
+  document.getElementById("track").innerHTML=half+half;
+  document.getElementById("yr").textContent=new Date().getFullYear();
+  const form=document.getElementById("form");
+  const ok=document.getElementById("ok");
+  form.addEventListener("submit",e=>{
+    e.preventDefault();
+    const n=document.getElementById("f-name").value.trim()||"there";
+    ok.textContent="Thanks, "+n+". This is a demo, so the form is not connected yet. On the live site it would go to your WhatsApp or email.";
+    ok.hidden=false;
+  });
+}
+</script>
+
+</body>
+</html>
