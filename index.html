@@ -492,11 +492,14 @@ footer{border-top:1px solid var(--line);font-size:14px;color:var(--soft)}
   const send=document.getElementById("f-send");
   const W3F_KEY="__W3F_KEY__";
   const hasKey=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(W3F_KEY);
-  const show=(msg,waUrl)=>{
-    ok.textContent="";
-    const p=document.createElement("p");p.style.margin="0 0 10px";p.textContent=msg;ok.appendChild(p);
-    if(hasWA&&waUrl){const a=document.createElement("a");a.className="btn wa";a.href=waUrl;a.rel="noopener";a.textContent="Send on WhatsApp";ok.appendChild(a);}
-    ok.hidden=false;
+  const CMB_KEY="__CMB_KEY__";
+  const hasCmb=/^\d{5,10}$/.test(CMB_KEY);
+  const show=msg=>{ok.textContent=msg;ok.hidden=false;};
+  const whatsappIt=async text=>{
+    if(!hasCmb)return false;
+    const ctl=new AbortController();const t=setTimeout(()=>ctl.abort(),12000);
+    try{await fetch("https://api.callmebot.com/whatsapp.php?phone=%2B"+WA+"&apikey="+CMB_KEY+"&text="+encodeURIComponent(text),{mode:"no-cors",signal:ctl.signal});return true}
+    catch(err){return false}finally{clearTimeout(t)}
   };
   const emailIt=async d=>{
     if(!hasKey)return false;
@@ -510,17 +513,15 @@ footer{border-top:1px solid var(--line);font-size:14px;color:var(--soft)}
   form.addEventListener("submit",async e=>{
     e.preventDefault();
     const d={name:v("f-name"),phone:v("f-phone"),email:v("f-email"),business:v("f-biz"),service:v("f-svc"),message:v("f-msg")};
-    const waText="Hi PixelNest Digital! New enquiry from the website:\nName: "+d.name+"\nPhone: "+d.phone+(d.email?"\nEmail: "+d.email:"")+(d.business?"\nBusiness: "+d.business:"")+"\nNeeds: "+d.service+(d.message?"\nMessage: "+d.message:"");
-    const waUrl="https://wa.me/"+WA+"?text="+encodeURIComponent(waText);
+    const waText="New website enquiry (PixelNest Digital)\nName: "+d.name+"\nPhone: "+d.phone+(d.email?"\nEmail: "+d.email:"")+(d.business?"\nBusiness: "+d.business:"")+"\nNeeds: "+d.service+(d.message?"\nMessage: "+d.message:"");
     send.disabled=true;send.textContent="Sending...";
-    const emailed=await emailIt(d);
+    const [emailed,waSent]=await Promise.all([emailIt(d),whatsappIt(waText)]);
     send.disabled=false;send.textContent="Send enquiry";
-    form.reset();
-    if(hasWA){
-      show((emailed?"Thanks, "+d.name+"! We've received your enquiry by email. ":"Thanks, "+d.name+"! ")+"Opening WhatsApp so you can send your details to us. Just tap send. If it doesn't open, use the button below.",waUrl);
-      setTimeout(()=>{try{location.href=waUrl}catch(err){}},1500);
+    if(emailed||waSent){
+      form.reset();
+      show("Thank you, "+d.name+"! Your enquiry has been sent. We'll contact you within one working day.");
     }else{
-      show(emailed?"Thanks, "+d.name+"! We've received your enquiry and will reply within one working day.":"Sorry, your enquiry could not be sent right now. Please email us at "+MAIL+".");
+      show("Sorry, your enquiry could not be sent right now. Please call or WhatsApp us on +91 99378 00632, or email "+MAIL+".");
     }
   });
 }
