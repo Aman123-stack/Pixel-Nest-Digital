@@ -241,6 +241,8 @@ label{font-weight:600;font-size:14px;display:grid;gap:6px}
 input,select,textarea{font:16px Inter,sans-serif;padding:12px 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
 textarea{min-height:90px;resize:vertical}
 .ok{background:var(--mist);border-radius:10px;padding:12px 14px;font-size:15px}
+.btn.wa{background:#25d366;border-color:#25d366;color:#06301a}
+.cinfo a{color:inherit}
 footer{border-top:1px solid var(--line);font-size:14px;color:var(--soft)}
 .fgrid{display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-between;align-items:center}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.heart,.hook span{opacity:1}.heart{display:none}.scene:nth-child(1){opacity:1}.bars i:first-child::after{transform:none}}
@@ -388,17 +390,20 @@ footer{border-top:1px solid var(--line);font-size:14px;color:var(--soft)}
       <h2>Let's grow your brand.</h2>
       <p class="intro">Tell us about your business. We reply within one working day with ideas and a quote.</p>
       <div class="cinfo">
-        <div><b>WhatsApp / Call</b>+91 98765 43210</div>
-        <div><b>Email</b>hello@pixelnest.in</div>
+        <div class="wa-only"><b>WhatsApp / Call</b><a href="https://wa.me/__WA__" style="text-decoration:none">__WA_SHOW__</a></div>
+        <div><b>Email</b>pixelnestdigital55@gmail.com</div>
         <div><b>Instagram</b>@pixelnest.digital</div>
       </div>
+      <a class="btn wa" href="https://wa.me/__WA__?text=Hi%20PixelNest%20Digital%2C%20I%27d%20like%20to%20know%20more%20about%20your%20services." style="margin-top:22px">Chat on WhatsApp</a>
     </div>
     <form id="form">
-      <label for="f-name">Your name<input id="f-name" required placeholder="Priya Sharma"></label>
-      <label for="f-biz">Business name<input id="f-biz" placeholder="Sharma Bakery"></label>
+      <label for="f-name">Your name<input id="f-name" name="name" required placeholder="Priya Sharma" autocomplete="name"></label>
+      <label for="f-phone">Phone / WhatsApp<input id="f-phone" name="phone" required type="tel" placeholder="98XXXXXXXX" autocomplete="tel"></label>
+      <label for="f-email">Email (optional)<input id="f-email" name="email" type="email" placeholder="priya@example.com" autocomplete="email"></label>
+      <label for="f-biz">Business name<input id="f-biz" name="business" placeholder="Sharma Bakery"></label>
       <label for="f-svc">What do you need?<select id="f-svc"><option>Social media management</option><option>Website building</option><option selected>Both</option></select></label>
       <label for="f-msg">Message<textarea id="f-msg" placeholder="Tell us a little about your business"></textarea></label>
-      <button class="btn" type="submit">Send enquiry</button>
+      <button class="btn" type="submit" id="f-send">Send enquiry</button>
       <div class="ok" id="ok" hidden></div>
     </form>
   </div>
@@ -468,7 +473,7 @@ footer{border-top:1px solid var(--line);font-size:14px;color:var(--soft)}
   <div class="wrap fgrid">
     <a class="logo" href="#top" aria-label="PixelNest Digital home"><svg viewBox="0 0 68 58" aria-hidden="true"><defs><linearGradient id="lg-body" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7b5cff"/><stop offset="1" stop-color="#3b1fb5"/></linearGradient><linearGradient id="lg-ring" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2ee89a"/><stop offset="1" stop-color="#00894f"/></linearGradient><radialGradient id="lg-glass" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#34305a"/><stop offset=".6" stop-color="#110f1f"/><stop offset="1" stop-color="#05050a"/></radialGradient></defs><path d="M14 13h6l4-7a3 3 0 0 1 2.6-1.5h14.8a3 3 0 0 1 2.6 1.5l4 7h6a11 11 0 0 1 11 11v20a11 11 0 0 1-11 11h-40a11 11 0 0 1-11-11v-20a11 11 0 0 1 11-11z" fill="url(#lg-body)"/><path d="M10 19.5h48" stroke="#fff" stroke-opacity=".18" stroke-width="1.6" stroke-linecap="round"/><circle cx="10.5" cy="24.5" r="2" fill="#2ee89a"/><rect x="52" y="21" width="7" height="4.5" rx="2.2" fill="#fff" opacity=".9"/><circle cx="34" cy="34" r="16.5" fill="#fff"/><circle cx="34" cy="34" r="13.5" fill="url(#lg-ring)"/><circle cx="34" cy="34" r="9.7" fill="url(#lg-glass)"/><g fill="none" stroke="#2ee89a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="30.3,30.8 27.2,34 30.3,37.2"/><polyline points="37.7,30.8 40.8,34 37.7,37.2"/><line x1="35.1" y1="29.8" x2="32.9" y2="38.2"/></g><path d="M27 31.5a7.5 7.5 0 0 1 7-6" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".6"/><circle cx="40.5" cy="28.5" r="1.3" fill="#fff" opacity=".85"/></svg><span><span class="px">Pixel</span>Nest <span class="dg">Digital</span></span></a>
     <div>Social media management · Website building</div>
-    <div>© <span id="yr"></span> PixelNest Digital. Name, contact details and projects are placeholders.</div>
+    <div>© <span id="yr"></span> PixelNest Digital. Projects shown are samples.</div>
   </div>
 </footer>
 
@@ -480,11 +485,31 @@ footer{border-top:1px solid var(--line);font-size:14px;color:var(--soft)}
   document.getElementById("yr").textContent=new Date().getFullYear();
   const form=document.getElementById("form");
   const ok=document.getElementById("ok");
-  form.addEventListener("submit",e=>{
-    e.preventDefault();
-    const n=document.getElementById("f-name").value.trim()||"there";
-    ok.textContent="Thanks, "+n+". This is a demo, so the form is not connected yet. On the live site it would go to your WhatsApp or email.";
+  const WA="__WA__",MAIL="pixelnestdigital55@gmail.com";
+  const hasWA=/^91\d{10}$/.test(WA);
+  if(!hasWA)document.querySelectorAll(".wa-only,.btn.wa").forEach(el=>el.hidden=true);
+  const v=id=>document.getElementById(id).value.trim();
+  const send=document.getElementById("f-send");
+  const show=(msg,waText)=>{
+    ok.textContent="";
+    const p=document.createElement("p");p.style.margin="0 0 10px";p.textContent=msg;ok.appendChild(p);
+    if(hasWA){const a=document.createElement("a");a.className="btn wa";a.href="https://wa.me/"+WA+"?text="+encodeURIComponent(waText);a.target="_blank";a.rel="noopener";a.textContent="Also send on WhatsApp";ok.appendChild(a);}
     ok.hidden=false;
+  };
+  form.addEventListener("submit",async e=>{
+    e.preventDefault();
+    const d={name:v("f-name"),phone:v("f-phone"),email:v("f-email"),business:v("f-biz"),service:v("f-svc"),message:v("f-msg")};
+    const waText="Hi PixelNest Digital, I'm "+d.name+(d.business?" from "+d.business:"")+".\nI need: "+d.service+"\nPhone: "+d.phone+(d.message?"\n"+d.message:"");
+    send.disabled=true;send.textContent="Sending...";
+    try{
+      const r=await fetch("https://formsubmit.co/ajax/"+MAIL,{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify({Name:d.name,Phone:d.phone,Email:d.email||"Not given",Business:d.business||"Not given",Service:d.service,Message:d.message||"No message",_subject:"New website enquiry: "+d.name,_template:"table",_captcha:"false",_replyto:d.email||MAIL})});
+      const j=await r.json().catch(()=>({}));
+      if(!r.ok||String(j.success)!=="true")throw new Error("failed");
+      form.reset();
+      show("Thanks, "+d.name+"! Your enquiry has reached us and we'll reply within one working day."+(hasWA?" For a faster reply, message us on WhatsApp too.":""),waText);
+    }catch(err){
+      show("Sorry, your enquiry could not be sent right now. Please "+(hasWA?"message us on WhatsApp, or ":"")+"email us at "+MAIL+".",waText);
+    }finally{send.disabled=false;send.textContent="Send enquiry";}
   });
 }
 </script>
