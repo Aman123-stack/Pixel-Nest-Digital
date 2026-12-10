@@ -505,7 +505,11 @@ footer{border-top:1px solid var(--line);font-size:14px;color:var(--soft)}
     if(!hasKey)return false;
     const ctl=new AbortController();const t=setTimeout(()=>ctl.abort(),12000);
     try{
-      const r=await fetch("https://api.web3forms.com/submit",{method:"POST",signal:ctl.signal,headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify({access_key:W3F_KEY,subject:"New website enquiry: "+d.name,from_name:"PixelNest Digital website",name:d.name,phone:d.phone,email:d.email||undefined,business:d.business||"Not given",service:d.service,message:d.message||"No message",replyto:d.email||undefined})});
+      const fd=new FormData();
+      const add=(k,val)=>{if(val)fd.append(k,val)};
+      add("access_key",W3F_KEY);add("subject","New website enquiry: "+d.name);add("from_name","PixelNest Digital website");
+      add("name",d.name);add("phone",d.phone);add("email",d.email);add("business",d.business||"Not given");add("service",d.service);add("message",d.message||"No message");add("replyto",d.email);
+      const r=await fetch("https://api.web3forms.com/submit",{method:"POST",signal:ctl.signal,body:fd});
       const j=await r.json().catch(()=>({}));
       return r.ok&&j.success===true;
     }catch(err){return false}finally{clearTimeout(t)}
