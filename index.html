@@ -490,26 +490,38 @@ footer{border-top:1px solid var(--line);font-size:14px;color:var(--soft)}
   if(!hasWA)document.querySelectorAll(".wa-only,.btn.wa").forEach(el=>el.hidden=true);
   const v=id=>document.getElementById(id).value.trim();
   const send=document.getElementById("f-send");
-  const show=(msg,waText)=>{
+  const W3F_KEY="__W3F_KEY__";
+  const hasKey=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(W3F_KEY);
+  const show=(msg,waUrl)=>{
     ok.textContent="";
     const p=document.createElement("p");p.style.margin="0 0 10px";p.textContent=msg;ok.appendChild(p);
-    if(hasWA){const a=document.createElement("a");a.className="btn wa";a.href="https://wa.me/"+WA+"?text="+encodeURIComponent(waText);a.target="_blank";a.rel="noopener";a.textContent="Also send on WhatsApp";ok.appendChild(a);}
+    if(hasWA&&waUrl){const a=document.createElement("a");a.className="btn wa";a.href=waUrl;a.rel="noopener";a.textContent="Send on WhatsApp";ok.appendChild(a);}
     ok.hidden=false;
+  };
+  const emailIt=async d=>{
+    if(!hasKey)return false;
+    const ctl=new AbortController();const t=setTimeout(()=>ctl.abort(),12000);
+    try{
+      const r=await fetch("https://api.web3forms.com/submit",{method:"POST",signal:ctl.signal,headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify({access_key:W3F_KEY,subject:"New website enquiry: "+d.name,from_name:"PixelNest Digital website",name:d.name,phone:d.phone,email:d.email||undefined,business:d.business||"Not given",service:d.service,message:d.message||"No message",replyto:d.email||undefined})});
+      const j=await r.json().catch(()=>({}));
+      return r.ok&&j.success===true;
+    }catch(err){return false}finally{clearTimeout(t)}
   };
   form.addEventListener("submit",async e=>{
     e.preventDefault();
     const d={name:v("f-name"),phone:v("f-phone"),email:v("f-email"),business:v("f-biz"),service:v("f-svc"),message:v("f-msg")};
-    const waText="Hi PixelNest Digital, I'm "+d.name+(d.business?" from "+d.business:"")+".\nI need: "+d.service+"\nPhone: "+d.phone+(d.message?"\n"+d.message:"");
+    const waText="Hi PixelNest Digital! New enquiry from the website:\nName: "+d.name+"\nPhone: "+d.phone+(d.email?"\nEmail: "+d.email:"")+(d.business?"\nBusiness: "+d.business:"")+"\nNeeds: "+d.service+(d.message?"\nMessage: "+d.message:"");
+    const waUrl="https://wa.me/"+WA+"?text="+encodeURIComponent(waText);
     send.disabled=true;send.textContent="Sending...";
-    try{
-      const r=await fetch("https://formsubmit.co/ajax/"+MAIL,{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify({Name:d.name,Phone:d.phone,Email:d.email||"Not given",Business:d.business||"Not given",Service:d.service,Message:d.message||"No message",_subject:"New website enquiry: "+d.name,_template:"table",_captcha:"false",_replyto:d.email||MAIL})});
-      const j=await r.json().catch(()=>({}));
-      if(!r.ok||String(j.success)!=="true")throw new Error("failed");
-      form.reset();
-      show("Thanks, "+d.name+"! Your enquiry has reached us and we'll reply within one working day."+(hasWA?" For a faster reply, message us on WhatsApp too.":""),waText);
-    }catch(err){
-      show("Sorry, your enquiry could not be sent right now. Please "+(hasWA?"message us on WhatsApp, or ":"")+"email us at "+MAIL+".",waText);
-    }finally{send.disabled=false;send.textContent="Send enquiry";}
+    const emailed=await emailIt(d);
+    send.disabled=false;send.textContent="Send enquiry";
+    form.reset();
+    if(hasWA){
+      show((emailed?"Thanks, "+d.name+"! We've received your enquiry by email. ":"Thanks, "+d.name+"! ")+"Opening WhatsApp so you can send your details to us. Just tap send. If it doesn't open, use the button below.",waUrl);
+      setTimeout(()=>{try{location.href=waUrl}catch(err){}},1500);
+    }else{
+      show(emailed?"Thanks, "+d.name+"! We've received your enquiry and will reply within one working day.":"Sorry, your enquiry could not be sent right now. Please email us at "+MAIL+".");
+    }
   });
 }
 </script>
