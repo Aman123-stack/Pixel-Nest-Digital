@@ -35,6 +35,12 @@ header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:co
 .nav{max-width:1200px;margin:0 auto;display:flex;align-items:center;gap:20px}
 .logo{display:flex;align-items:center;gap:10px;font:700 20px "Space Grotesk",sans-serif;text-decoration:none;white-space:nowrap}
 .logo svg{height:34px;width:auto;flex:none;transition:transform .3s}
+.burger{display:none;width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);cursor:pointer;flex:none;flex-direction:column;justify-content:center;align-items:center;gap:5px;padding:0}
+.burger span{display:block;width:18px;height:2px;border-radius:2px;background:var(--ink);transition:transform .25s,opacity .25s}
+.burger[aria-expanded=true] span:nth-child(1){transform:translateY(7px) rotate(45deg)}.burger[aria-expanded=true] span:nth-child(2){opacity:0}.burger[aria-expanded=true] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.mnav{max-width:1200px;margin:10px auto 4px;display:grid;gap:4px}
+.mnav a{display:block;padding:12px 14px;border-radius:10px;text-decoration:none;font-weight:600;font-size:17px;background:var(--card);border:1px solid var(--line)}
+@media(min-width:781px){.mnav{display:none!important}}
 .logo:hover svg{transform:rotate(-6deg) scale(1.06)}
 .logo .px{background:linear-gradient(90deg,#00a862,#5b3fd6);-webkit-background-clip:text;background-clip:text;color:transparent}
 :root[data-theme=dark] .logo .px{background-image:linear-gradient(90deg,#2ee89a,#a291ff)}
@@ -247,42 +253,44 @@ footer{border-top:1px solid var(--line);font-size:14px;color:var(--soft)}
 .fgrid{display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-between;align-items:center}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.heart,.hook span{opacity:1}.heart{display:none}.scene:nth-child(1){opacity:1}.bars i:first-child::after{transform:none}}
 @media(max-width:960px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.step:nth-child(2)::after{display:none}.work,.plans{grid-template-columns:repeat(2,minmax(0,1fr))}.plan.hot{transform:none}}
-@media(max-width:780px){.hero,.svc,.cgrid,.faq{grid-template-columns:minmax(0,1fr)}.links{display:none}.nav .btn{margin-left:auto}.stage{height:380px}}
+@media(max-width:780px){.hero,.svc,.cgrid,.faq{grid-template-columns:minmax(0,1fr)}.links{display:none}.nav .btn{margin-left:auto}.stage{height:380px}.burger{display:flex}.nav{gap:10px}}
+@media(max-width:400px){.nav .btn.sm{padding:9px 12px;font-size:13px}.logo{font-size:18px}.logo svg{height:30px}}
 @media(max-width:600px){.work,.plans,.steps{grid-template-columns:minmax(0,1fr)}.step::after{display:none}.stage{height:340px}.browser{width:88%}.c2{display:none}}
 html.splashing{overflow:hidden}
 html.splashing body>header,html.splashing body>section,html.splashing body>.marquee,html.splashing body>footer{visibility:hidden}
-.sp{position:fixed;inset:0;z-index:200;display:grid;place-items:center;background:radial-gradient(circle at 28% 22%,#2c2163 0,rgba(44,33,99,0) 55%),radial-gradient(circle at 78% 82%,#0f3b2b 0,rgba(15,59,43,0) 50%),#0b0b10;color:#fff;overflow:hidden;will-change:transform;transition:transform .9s cubic-bezier(.76,0,.24,1);animation:spFailsafe .4s 8.5s forwards}
+.sp{position:fixed;inset:0;z-index:200;display:grid;place-items:center;background:radial-gradient(circle at 28% 22%,#2c2163 0,rgba(44,33,99,0) 55%),radial-gradient(circle at 78% 82%,#0f3b2b 0,rgba(15,59,43,0) 50%),#0b0b10;color:#fff;overflow:hidden;will-change:transform;transition:transform 1.1s cubic-bezier(.76,0,.24,1);animation:spFailsafe .4s 10.5s forwards;backface-visibility:hidden}
 .sp.out{transform:translateY(-100%)}
 @keyframes spFailsafe{to{visibility:hidden;opacity:0;pointer-events:none}}
-.sp-core{position:relative;display:grid;justify-items:center;text-align:center;padding:24px;transition:opacity .45s ease,transform .7s cubic-bezier(.76,0,.24,1)}
+.sp-core{position:relative;display:grid;justify-items:center;text-align:center;padding:24px;transition:opacity .6s ease,transform .9s cubic-bezier(.76,0,.24,1)}
 .sp.out .sp-core{opacity:0;transform:translateY(-60px) scale(.96)}
 .sp-stage{position:relative;width:clamp(170px,28vw,250px);aspect-ratio:1;display:grid;place-items:center}
-.sp-glow{position:absolute;inset:-25%;border-radius:50%;background:radial-gradient(circle,rgba(46,232,154,.32) 0,rgba(123,92,255,.18) 40%,rgba(11,11,16,0) 68%);opacity:0;animation:spGlow 2.2s ease-in-out 1.1s infinite alternate both;will-change:opacity}
+.sp-glow{position:absolute;inset:-25%;border-radius:50%;background:radial-gradient(circle,rgba(46,232,154,.32) 0,rgba(123,92,255,.18) 40%,rgba(11,11,16,0) 68%);opacity:0;animation:spGlow 2.6s ease-in-out 1.6s infinite alternate both;will-change:opacity}
 @keyframes spGlow{from{opacity:.3}to{opacity:.9}}
-.sp-orbit{position:absolute;inset:0;animation:spOrbitIn 1.7s cubic-bezier(.22,1,.36,1) .35s both;will-change:transform,opacity}
+.sp-orbit{position:absolute;inset:0;animation:spOrbitIn 2.4s cubic-bezier(.22,1,.36,1) .6s both;will-change:transform,opacity}
 @keyframes spOrbitIn{from{opacity:0;transform:scale(.3) rotate(-220deg)}}
-.sp-spin{position:absolute;inset:0;animation:spSpin 7s linear infinite;will-change:transform}
+.sp-spin{position:absolute;inset:0;animation:spSpin 9s linear infinite;will-change:transform}
 @keyframes spSpin{to{transform:rotate(360deg)}}
 .sp-dot{position:absolute;left:50%;top:50%;width:11px;height:11px;margin:-5.5px;border-radius:3px}
-.sp-cam{position:relative;width:64%;will-change:transform,opacity;animation:spArc 1.6s cubic-bezier(.22,1,.36,1) .1s both,spFloat 3.2s ease-in-out 1.9s infinite}
+.sp-cam{position:relative;width:64%;will-change:transform,opacity;animation:spArc 2.4s cubic-bezier(.22,1,.36,1) .15s both,spFloat 3.6s ease-in-out 2.6s infinite;backface-visibility:hidden}
 .sp-cam svg{display:block;width:100%;height:auto}
-@keyframes spArc{0%{opacity:0;transform:rotate(-260deg) translateX(-42vw) rotate(260deg) scale(.3)}45%{opacity:1}100%{opacity:1;transform:rotate(0deg) translateX(0) rotate(0deg) scale(1)}}
+@keyframes spArc{0%{opacity:0;transform:rotate(-260deg) translateX(-42vw) rotate(260deg) scale(.3)}35%{opacity:1}100%{opacity:1;transform:rotate(0deg) translateX(0) rotate(0deg) scale(1)}}
 @keyframes spFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
-.sp-code{stroke-dasharray:14;animation:spDraw .6s ease 1.6s both}
+.sp-code{stroke-dasharray:14;animation:spDraw .8s ease 2.3s both}
 @keyframes spDraw{from{stroke-dashoffset:14}}
 .sp-name{display:flex;margin-top:20px;font:700 clamp(40px,8vw,76px)/1.05 "Space Grotesk",sans-serif;letter-spacing:-.03em;white-space:nowrap}
-.sp-name span{display:inline-block;animation:spDrop .75s cubic-bezier(.22,1.35,.36,1) both;will-change:transform,opacity}
+.sp-name span{display:inline-block;animation:spDrop .9s cubic-bezier(.22,1.3,.36,1) both;will-change:transform,opacity}
 @keyframes spDrop{from{opacity:0;transform:translateY(-80px) rotate(-14deg)}}
-.sp-dig{display:flex;align-items:center;gap:14px;margin-top:12px;font:500 clamp(13px,1.6vw,16px) "Space Grotesk",sans-serif;letter-spacing:.5em;padding-left:.5em;color:#c9cfd6;animation:spFade .7s ease 2.8s both}
-.sp-dig::before,.sp-dig::after{content:"";width:clamp(30px,6vw,60px);height:2px;background:linear-gradient(90deg,#2ee89a,#a291ff);animation:spLine .8s cubic-bezier(.22,1,.36,1) 2.9s both}
+.sp-dig{display:flex;align-items:center;gap:14px;margin-top:12px;font:500 clamp(13px,1.6vw,16px) "Space Grotesk",sans-serif;letter-spacing:.5em;padding-left:.5em;color:#c9cfd6;animation:spFade .8s ease 3.9s both}
+.sp-dig::before,.sp-dig::after{content:"";width:clamp(30px,6vw,60px);height:2px;background:linear-gradient(90deg,#2ee89a,#a291ff);animation:spLine .9s cubic-bezier(.22,1,.36,1) 4s both}
 @keyframes spLine{from{transform:scaleX(0)}}
-.sp-tag{margin-top:18px;font-size:15px;color:#a9b3bd;animation:spFade .7s ease 3.3s both}
+.sp-tag{margin-top:18px;font-size:15px;color:#a9b3bd;animation:spFade .8s ease 4.5s both}
 @keyframes spFade{from{opacity:0;transform:translateY(12px)}}
 .sp-bar{position:absolute;left:50%;bottom:max(48px,env(safe-area-inset-bottom,0px));width:min(260px,60vw);height:4px;border-radius:4px;background:rgba(255,255,255,.12);transform:translateX(-50%);overflow:hidden}
-.sp-bar i{display:block;height:100%;background:linear-gradient(90deg,#2ee89a,#a291ff);transform-origin:left;animation:spLoad 5.2s cubic-bezier(.4,0,.2,1) both;will-change:transform}
+.sp-bar i{display:block;height:100%;background:linear-gradient(90deg,#2ee89a,#a291ff);transform-origin:left;animation:spLoad 6.8s cubic-bezier(.4,0,.2,1) both;will-change:transform}
 @keyframes spLoad{from{transform:scaleX(0)}}
 .sp-skip{position:absolute;top:max(18px,env(safe-area-inset-top,0px));right:max(18px,env(safe-area-inset-right,0px));background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.2);border-radius:30px;padding:8px 16px;font:600 14px Inter,sans-serif;cursor:pointer}
 .sp-skip:hover{background:rgba(255,255,255,.2)}
+@media(max-width:600px){.sp-stage{width:min(62vw,230px)}.sp-name{font-size:clamp(36px,11vw,52px);margin-top:16px}.sp-dig{letter-spacing:.4em;gap:10px}.sp-tag{font-size:13px;max-width:28ch;line-height:1.5}.sp-bar{bottom:max(36px,env(safe-area-inset-bottom,0px))}}
 </style>
 
 <div class="sp" id="splash" role="status" aria-label="Loading PixelNest Digital">
@@ -304,15 +312,15 @@ html.splashing body>header,html.splashing body>section,html.splashing body>.marq
   const root=document.documentElement,sp=document.getElementById("splash");
   root.classList.add("splashing");
   const mix=t=>{const a=[46,232,154],b=[162,145,255];return "rgb("+a.map((v,i)=>Math.round(v+(b[i]-v)*t)).join(",")+")"};
-  document.getElementById("spName").innerHTML="PixelNest".split("").map((c,i)=>'<span style="color:'+(i<5?mix(i/4):"#fff")+';animation-delay:'+(1.75+i*.07).toFixed(2)+'s">'+c+'</span>').join("");
+  document.getElementById("spName").innerHTML="PixelNest".split("").map((c,i)=>'<span style="color:'+(i<5?mix(i/4):"#fff")+';animation-delay:'+(2.6+i*.09).toFixed(2)+'s">'+c+'</span>').join("");
   const stage=document.getElementById("spStage"),spin=document.getElementById("spSpin");
   const R=Math.round(stage.offsetWidth*0.5);
   let dots="";for(let k=0;k<14;k++){const a=k*360/14,s=k%3===0?1:k%3===1?.7:.5;dots+='<i class="sp-dot" style="background:'+(k%2?"#a291ff":"#2ee89a")+';opacity:'+(.45+.5*s).toFixed(2)+';transform:rotate('+a+'deg) translateY(-'+R+'px) rotate(45deg) scale('+s+')"></i>'}
   spin.innerHTML=dots;
   let gone=false;
-  const hide=()=>{if(gone)return;gone=true;root.classList.remove("splashing");requestAnimationFrame(()=>requestAnimationFrame(()=>sp.classList.add("out")));setTimeout(()=>sp.remove(),1000);};
+  const hide=()=>{if(gone)return;gone=true;root.classList.remove("splashing");requestAnimationFrame(()=>requestAnimationFrame(()=>sp.classList.add("out")));setTimeout(()=>sp.remove(),1200);};
   let reduce=false;try{reduce=matchMedia("(prefers-reduced-motion: reduce)").matches}catch(e){}
-  setTimeout(hide,reduce?1500:5400);
+  setTimeout(hide,reduce?1500:7000);
   document.getElementById("spSkip").addEventListener("click",hide);
   document.addEventListener("keydown",e=>{if(e.key==="Escape")hide();});
 }
@@ -323,7 +331,9 @@ html.splashing body>header,html.splashing body>section,html.splashing body>.marq
     <a class="logo" href="#top" aria-label="PixelNest Digital home"><svg viewBox="0 0 68 58" aria-hidden="true"><defs><linearGradient id="lg-body" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7b5cff"/><stop offset="1" stop-color="#3b1fb5"/></linearGradient><linearGradient id="lg-ring" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2ee89a"/><stop offset="1" stop-color="#00894f"/></linearGradient><radialGradient id="lg-glass" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#34305a"/><stop offset=".6" stop-color="#110f1f"/><stop offset="1" stop-color="#05050a"/></radialGradient></defs><path d="M14 13h6l4-7a3 3 0 0 1 2.6-1.5h14.8a3 3 0 0 1 2.6 1.5l4 7h6a11 11 0 0 1 11 11v20a11 11 0 0 1-11 11h-40a11 11 0 0 1-11-11v-20a11 11 0 0 1 11-11z" fill="url(#lg-body)"/><path d="M10 19.5h48" stroke="#fff" stroke-opacity=".18" stroke-width="1.6" stroke-linecap="round"/><circle cx="10.5" cy="24.5" r="2" fill="#2ee89a"/><rect x="52" y="21" width="7" height="4.5" rx="2.2" fill="#fff" opacity=".9"/><circle cx="34" cy="34" r="16.5" fill="#fff"/><circle cx="34" cy="34" r="13.5" fill="url(#lg-ring)"/><circle cx="34" cy="34" r="9.7" fill="url(#lg-glass)"/><g fill="none" stroke="#2ee89a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="30.3,30.8 27.2,34 30.3,37.2"/><polyline points="37.7,30.8 40.8,34 37.7,37.2"/><line x1="35.1" y1="29.8" x2="32.9" y2="38.2"/></g><path d="M27 31.5a7.5 7.5 0 0 1 7-6" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".6"/><circle cx="40.5" cy="28.5" r="1.3" fill="#fff" opacity=".85"/></svg><span><span class="px">Pixel</span>Nest <span class="dg">Digital</span></span></a>
     <div class="links"><a href="#services">Services</a><a href="#process">Process</a><a href="#work">Work</a><a href="#packages">Packages</a></div>
     <a class="btn sm" href="#contact">Book a free call</a>
+    <button class="burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mnav"><span></span><span></span><span></span></button>
   </nav>
+  <div class="mnav" id="mnav" hidden><a href="#services">Services</a><a href="#process">Process</a><a href="#work">Work</a><a href="#packages">Packages</a><a href="#contact">Contact</a></div>
 </header>
 
 <section class="band" id="top">
@@ -550,6 +560,10 @@ html.splashing body>header,html.splashing body>section,html.splashing body>.marq
   const half=words.map(w=>"<span>"+w+"</span>").join("");
   document.getElementById("track").innerHTML=half+half;
   document.getElementById("yr").textContent=new Date().getFullYear();
+  const bg=document.getElementById("burger"),mn=document.getElementById("mnav");
+  const setMenu=o=>{mn.hidden=!o;bg.setAttribute("aria-expanded",String(o));bg.setAttribute("aria-label",o?"Close menu":"Open menu");};
+  bg.addEventListener("click",()=>setMenu(mn.hidden));
+  mn.addEventListener("click",e=>{if(e.target.closest("a"))setMenu(false);});
   const form=document.getElementById("form");
   const ok=document.getElementById("ok");
   const WA="919937800632",MAIL="pixelnestdigital55@gmail.com";
