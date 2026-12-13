@@ -260,6 +260,10 @@ button.wk:focus-visible{outline:3px solid var(--green);outline-offset:3px}
 .care{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:14px}
 .carecard{border:1px solid var(--line);border-radius:18px;padding:20px;background:var(--card)}
 .carecard .feat{margin:12px 0 0}
+.cgroup{font-size:13px;font-weight:700;color:var(--green);margin-top:16px}
+.plan.hot .cgroup{color:#0f9a5b}
+.feat.c{margin:6px 0 0}
+.feat.c li{font-size:14px;margin-bottom:5px}
 .pk-notes{display:flex;flex-wrap:wrap;gap:10px 24px;margin-top:24px;font-size:14px;color:var(--soft);align-items:center}
 .pk-notes .offer{background:var(--green);color:#fff;font-weight:700;padding:6px 14px;border-radius:30px}
 @media(max-width:1100px){.plans.four{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -497,12 +501,13 @@ html.splashing body>header,html.splashing body>section,html.splashing body>.marq
     {k:"Custom",t:"Built for you",p:"₹59,999+",per:"quoted",f:[["Bookings, portals, web apps",1],["Custom features",1],["Domain + hosting for year 1",1],["3 months free support",1]],fit:"Timeline quoted"}];
   const CARE=[{k:"Basic Care",p:"₹999",per:"/month",alt:"or ₹9,999/year",f:["Hosting kept running","Backups + security updates","2 small edits a month"]},{k:"Pro Care",p:"₹2,499",per:"/month",alt:"",f:["Everything in Basic Care","6 edits a month","Monthly speed & SEO check","Priority same-day support"]}];
   const COMBO=[
-    {k:"Starter Combo",t:"Get online",inc:"Basic website + Starter social media",up:{a:"₹5,999",an:"website (save ₹2,000)",b:"₹4,999",bn:"/month"},em:{a:"₹1,999",an:"setup",b:"₹5,999",bn:"/month for 12 months"},after:"₹4,999/month after year 1"},
-    {k:"Growth Combo",t:"Grow online",hot:1,inc:"Business website + Growth social media",up:{a:"₹11,999",an:"website (save ₹5,000)",b:"₹9,999",bn:"/month"},em:{a:"₹2,999",an:"setup",b:"₹11,499",bn:"/month for 12 months"},after:"₹9,999/month after year 1"},
-    {k:"Premium Combo",t:"Lead online",inc:"Online store + Premium social media",up:{a:"₹24,999",an:"website (save ₹10,000)",b:"₹17,999",bn:"/month"},em:{a:"₹4,999",an:"setup",b:"₹20,999",bn:"/month for 12 months"},after:"₹17,999/month after year 1"}];
+    {k:"Starter Combo",t:"Get online",inc:"Basic website + Starter social media",fw:["1–3 page website, mobile-friendly","WhatsApp button + Google Maps","Contact form","Domain + hosting for year 1"],fs:["8 designed posts + 2 edited Reels","Captions + hashtags","Instagram & Facebook profile setup","Basic monthly report"],fb:["Free website maintenance","Same look on website & Instagram"],up:{a:"₹5,999",an:"website (save ₹2,000)",b:"₹4,999",bn:"/month"},em:{a:"₹1,999",an:"setup",b:"₹5,999",bn:"/month for 12 months"},after:"₹4,999/month after year 1"},
+    {k:"Growth Combo",t:"Grow online",hot:1,inc:"Business website + Growth social media",fw:["5–7 pages, custom design","Basic SEO + Google Business","WhatsApp, Maps, contact form","Domain + hosting for year 1"],fs:["12 designed posts + 6 edited Reels","3 Stories a week","Content calendar","Comment & DM replies","Monthly report"],fb:["Free website maintenance","Brand kit: colours, fonts, post templates","2 website updates a month"],up:{a:"₹11,999",an:"website (save ₹5,000)",b:"₹9,999",bn:"/month"},em:{a:"₹2,999",an:"setup",b:"₹11,499",bn:"/month for 12 months"},after:"₹9,999/month after year 1"},
+    {k:"Premium Combo",t:"Lead online",inc:"Online store + Premium social media",fw:["Online store, up to 50 products","Razorpay / UPI payments","Order management + training","Domain + hosting for year 1"],fs:["15 designed posts + 10 edited Reels","Daily Stories","1 on-site shoot a month in Bhubaneswar","Ad campaign management","Report + strategy call"],fb:["Free Pro Care maintenance","Brand kit","Priority same-day support"],up:{a:"₹24,999",an:"website (save ₹10,000)",b:"₹17,999",bn:"/month"},em:{a:"₹4,999",an:"setup",b:"₹20,999",bn:"/month for 12 months"},after:"₹17,999/month after year 1"}];
   const ADD=[["Extra Reel","₹999"],["Half-day shoot","₹2,499"],["Google Business setup","₹1,499"],["Ads management","15% of ad budget (min ₹2,500)"]];
   const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   const feat=f=>'<ul class="feat">'+f.map(([x,ok])=>'<li class="'+(ok?"":"no")+'">'+esc(x)+'</li>').join("")+'</ul>';
+  const cfeat=o=>[["Website",o.fw],["Social media, every month",o.fs],["Bonus",o.fb]].map(([g,l])=>'<div class="cgroup">'+esc(g)+'</div><ul class="feat c">'+l.map(x=>'<li>'+esc(x)+'</li>').join("")+'</ul>').join("");
   const btn=(hot,svc,msg)=>'<a class="btn'+(hot?"":" ghost")+'" href="#contact" data-svc="'+esc(svc)+'" data-msg="'+esc(msg)+'">Get a quote</a>';
   const card=(o,svc,msg)=>'<div class="plan'+(o.hot?" hot":"")+'">'+(o.hot?'<span class="badge">Most popular</span>':'')+'<div class="tg">'+esc(o.k)+'</div><h3>'+esc(o.t)+'</h3><div class="price">'+esc(o.p)+'<span>'+esc(o.per)+'</span></div><div class="fit">'+esc(o.fit)+'</div>'+feat(o.f)+btn(o.hot,svc,msg)+'</div>';
   document.getElementById("pk-social").innerHTML='<div class="plans">'+SOC.map(o=>card(o,"Social media management","I'm interested in the "+o.k+" social media plan ("+o.p+"/month).")).join("")+'</div><div class="addons"><b>Add-ons</b>'+ADD.map(([a,b])=>'<span>'+esc(a)+' <em>'+esc(b)+'</em></span>').join("")+'</div>';
@@ -511,7 +516,7 @@ html.splashing body>header,html.splashing body>section,html.splashing body>.marq
   const drawCombo=mode=>{
     comboPanel.innerHTML='<div class="paytoggle" role="group" aria-label="Payment option"><button type="button" data-mode="up" aria-pressed="'+(mode==="up")+'">Pay upfront</button><button type="button" data-mode="em" aria-pressed="'+(mode==="em")+'">Easy monthly</button></div>'
     +'<p class="paynote">'+(mode==="up"?"Pay for the website once at a combo discount, then a monthly fee for social media. Minimum 6 months.":"No big payment at the start: the website cost is spread over 12 months. After year 1 the website is fully paid and the price drops.")+'</p>'
-    +'<div class="plans">'+COMBO.map(o=>{const x=o[mode];return '<div class="plan'+(o.hot?" hot":"")+'">'+(o.hot?'<span class="badge">Most popular</span>':'')+'<div class="tg">'+esc(o.k)+'</div><h3>'+esc(o.t)+'</h3><div class="fit">'+esc(o.inc)+'</div><div class="pline"><span class="big">'+esc(x.a)+'</span> '+esc(x.an)+'</div><div class="pline plus">+ <span class="big">'+esc(x.b)+'</span> '+esc(x.bn)+'</div>'+(mode==="em"?'<div class="after">'+esc(o.after)+'</div>':'<div class="after">Website maintenance free while on social media</div>')
+    +'<div class="plans">'+COMBO.map(o=>{const x=o[mode];return '<div class="plan'+(o.hot?" hot":"")+'">'+(o.hot?'<span class="badge">Most popular</span>':'')+'<div class="tg">'+esc(o.k)+'</div><h3>'+esc(o.t)+'</h3><div class="fit">'+esc(o.inc)+'</div><div class="pline"><span class="big">'+esc(x.a)+'</span> '+esc(x.an)+'</div><div class="pline plus">+ <span class="big">'+esc(x.b)+'</span> '+esc(x.bn)+'</div>'+cfeat(o)+(mode==="em"?'<div class="after">'+esc(o.after)+'</div>':'<div class="after">Minimum 6 months of social media</div>')
       +btn(o.hot,"Both","I'm interested in the "+o.k+" ("+(mode==="up"?"Pay upfront: "+x.a+" website + "+x.b+"/month":"Easy monthly: "+x.a+" setup + "+x.b+"/month for 12 months")+").")+'</div>'}).join("")+'</div>';
   };
   drawCombo("up");
