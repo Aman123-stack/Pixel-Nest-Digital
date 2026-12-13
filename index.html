@@ -230,6 +230,41 @@ button.wk:focus-visible{outline:3px solid var(--green);outline-offset:3px}
 .plan .btn{margin-top:auto}
 .plan.hot .btn{background:var(--green);border-color:var(--green);color:#fff}
 .badge{align-self:flex-start;background:var(--green);color:#fff;font-size:12px;font-weight:600;padding:3px 10px;border-radius:20px;margin-bottom:10px}
+.tabs{display:inline-flex;flex-wrap:wrap;gap:6px;padding:6px;border-radius:40px;background:var(--card);border:1px solid var(--line);margin-top:22px}
+.tab{border:none;background:none;font:600 16px Inter,sans-serif;color:var(--soft);padding:11px 20px;border-radius:30px;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.tab[aria-selected=true]{background:var(--ink);color:var(--bg)}
+.tabtag{font-size:11px;font-weight:700;background:var(--green);color:#fff;padding:2px 8px;border-radius:20px}
+.plans.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+.price{font:700 34px/1.1 "Space Grotesk",sans-serif;margin:12px 0 4px;white-space:nowrap}
+.price span{font:500 14px Inter,sans-serif;color:var(--soft);margin-left:6px}
+.plan.hot .price span,.plan.hot .fit,.plan.hot .after{color:color-mix(in srgb,var(--bg) 70%,transparent)}
+.price.sm{font-size:26px;margin-top:6px}
+.fit{font-size:14px;color:var(--soft);margin-bottom:6px}
+.feat{list-style:none;padding:0;margin:14px 0 22px}
+.feat li{padding-left:26px;position:relative;margin-bottom:8px;font-size:15px}
+.feat li::before{content:"✓";position:absolute;left:0;top:0;color:var(--green);font-weight:700}
+.feat li.no{opacity:.45}.feat li.no::before{content:"–";color:var(--soft)}
+.pline{font-size:15px;margin-top:12px}
+.pline .big{font:700 30px "Space Grotesk",sans-serif;white-space:nowrap}
+.pline.plus{margin-top:4px}
+.after{font-size:14px;color:var(--soft);margin:10px 0 22px;padding-top:10px;border-top:1px dashed var(--line)}
+.plan.hot .after{border-color:color-mix(in srgb,var(--bg) 30%,transparent)}
+.paytoggle{display:inline-flex;gap:4px;padding:5px;border-radius:30px;background:var(--card);border:1px solid var(--line);margin-top:22px}
+.paytoggle button{border:none;background:none;font:600 15px Inter,sans-serif;color:var(--soft);padding:9px 18px;border-radius:24px;cursor:pointer}
+.paytoggle button[aria-pressed=true]{background:var(--green);color:#fff}
+.paynote{color:var(--soft);font-size:15px;margin:12px 0 0;max-width:70ch}
+.addons{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:22px;font-size:15px}
+.addons span{background:var(--card);border:1px solid var(--line);border-radius:30px;padding:8px 14px}
+.addons em{font-style:normal;font-weight:700;color:var(--green);margin-left:4px}
+.subh{margin-top:34px;font-size:22px}
+.care{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:14px}
+.carecard{border:1px solid var(--line);border-radius:18px;padding:20px;background:var(--card)}
+.carecard .feat{margin:12px 0 0}
+.pk-notes{display:flex;flex-wrap:wrap;gap:10px 24px;margin-top:24px;font-size:14px;color:var(--soft);align-items:center}
+.pk-notes .offer{background:var(--green);color:#fff;font-weight:700;padding:6px 14px;border-radius:30px}
+@media(max-width:1100px){.plans.four{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.care{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.plans.four{grid-template-columns:minmax(0,1fr)}.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%}.tab{justify-content:center;padding:11px 6px;font-size:15px}.tabtag{display:none}.paytoggle{display:grid;grid-template-columns:1fr 1fr;width:100%}}
 .why{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:18px;margin-top:28px}
 .why div{border-top:3px solid var(--green);padding-top:14px}
 .why div:nth-child(even){border-color:var(--vio)}
@@ -433,15 +468,61 @@ html.splashing body>header,html.splashing body>section,html.splashing body>.marq
 
 <section class="band" id="packages" style="background:var(--vmist)">
   <div class="wrap">
-    <h2>Packages</h2>
-    <p class="intro">Pick a bundle or a single service. Every plan starts with a free call.</p>
-    <div class="plans">
-      <div class="plan"><div class="tg">Starter</div><h3>Get online</h3><ul><li>Basic website, up to 5 pages</li><li>8 posts a month</li><li>Profile setup</li></ul><a class="btn ghost" href="#contact">Get a quote</a></div>
-      <div class="plan hot"><span class="badge">Most popular</span><div class="tg">Growth</div><h3>Grow online</h3><ul><li>Full website</li><li>12 posts + 4 Reels a month</li><li>Complete page management</li><li>Monthly report</li></ul><a class="btn" href="#contact">Get a quote</a></div>
-      <div class="plan"><div class="tg">Single service</div><h3>Just what you need</h3><ul><li>Website only, or</li><li>Social media management only</li></ul><a class="btn ghost" href="#contact">Get a quote</a></div>
+    <h2>Packages &amp; pricing</h2>
+    <p class="intro">Simple, affordable plans for businesses in Bhubaneswar and across Odisha. Every plan starts with a free call.</p>
+    <div class="tabs" role="tablist" aria-label="Package type">
+      <button class="tab" role="tab" id="tab-social" aria-controls="pk-social" aria-selected="false" data-tab="social">Social media</button>
+      <button class="tab" role="tab" id="tab-web" aria-controls="pk-web" aria-selected="false" data-tab="web">Website</button>
+      <button class="tab" role="tab" id="tab-combo" aria-controls="pk-combo" aria-selected="true" data-tab="combo">Combo <span class="tabtag">Best value</span></button>
+    </div>
+    <div class="pk" id="pk-social" role="tabpanel" aria-labelledby="tab-social" hidden></div>
+    <div class="pk" id="pk-web" role="tabpanel" aria-labelledby="tab-web" hidden></div>
+    <div class="pk" id="pk-combo" role="tabpanel" aria-labelledby="tab-combo"></div>
+    <div class="pk-notes">
+      <span class="offer">Launch offer: 20% off for our first 5 clients</span>
+      <span>Prices in ₹. Ad budget for paid promotions is paid separately to Meta.</span>
     </div>
   </div>
 </section>
+<script>
+{
+  const SOC=[
+    {k:"Starter",t:"Get noticed",p:"₹4,999",per:"/month",f:[["8 designed posts",1],["2 edited Reels",1],["Captions + hashtags",1],["Content calendar",0],["Comment & DM replies",0],["Monthly report (basic)",1]],fit:"Small shops & new businesses"},
+    {k:"Growth",t:"Grow your following",p:"₹9,999",per:"/month",hot:1,f:[["12 designed posts",1],["6 edited Reels",1],["3 Stories a week",1],["Content calendar",1],["Comment & DM replies",1],["Monthly report",1]],fit:"Cafés, salons, clinics, gyms"},
+    {k:"Premium",t:"Lead your market",p:"₹17,999",per:"/month",f:[["15 designed posts",1],["10 edited Reels",1],["Daily Stories",1],["1 on-site shoot in Bhubaneswar",1],["Ad campaign management",1],["Report + strategy call",1]],fit:"Restaurants, showrooms, institutes"}];
+  const WEB=[
+    {k:"Basic",t:"One-page website",p:"₹7,999",per:"one-time",f:[["1–3 pages",1],["Mobile-friendly",1],["WhatsApp button + Google Maps",1],["Contact form",1],["Domain + hosting (about ₹3,500/yr extra)",0],["15 days free support",1]],fit:"Ready in 5–7 days"},
+    {k:"Business",t:"Professional website",p:"₹16,999",per:"one-time",hot:1,f:[["5–7 pages, custom design",1],["Basic SEO + Google Business",1],["WhatsApp, Maps, contact form",1],["Domain + hosting for year 1",1],["1 month free support",1]],fit:"Ready in 2–3 weeks"},
+    {k:"Online Store",t:"Sell online",p:"₹34,999",per:"one-time",f:[["Up to 50 products",1],["Razorpay / UPI payments",1],["Order management + training",1],["Domain + hosting for year 1",1],["2 months free support",1]],fit:"Ready in 3–4 weeks"},
+    {k:"Custom",t:"Built for you",p:"₹59,999+",per:"quoted",f:[["Bookings, portals, web apps",1],["Custom features",1],["Domain + hosting for year 1",1],["3 months free support",1]],fit:"Timeline quoted"}];
+  const CARE=[{k:"Basic Care",p:"₹999",per:"/month",alt:"or ₹9,999/year",f:["Hosting kept running","Backups + security updates","2 small edits a month"]},{k:"Pro Care",p:"₹2,499",per:"/month",alt:"",f:["Everything in Basic Care","6 edits a month","Monthly speed & SEO check","Priority same-day support"]}];
+  const COMBO=[
+    {k:"Starter Combo",t:"Get online",inc:"Basic website + Starter social media",up:{a:"₹5,999",an:"website (save ₹2,000)",b:"₹4,999",bn:"/month"},em:{a:"₹1,999",an:"setup",b:"₹5,999",bn:"/month for 12 months"},after:"₹4,999/month after year 1"},
+    {k:"Growth Combo",t:"Grow online",hot:1,inc:"Business website + Growth social media",up:{a:"₹11,999",an:"website (save ₹5,000)",b:"₹9,999",bn:"/month"},em:{a:"₹2,999",an:"setup",b:"₹11,499",bn:"/month for 12 months"},after:"₹9,999/month after year 1"},
+    {k:"Premium Combo",t:"Lead online",inc:"Online store + Premium social media",up:{a:"₹24,999",an:"website (save ₹10,000)",b:"₹17,999",bn:"/month"},em:{a:"₹4,999",an:"setup",b:"₹20,999",bn:"/month for 12 months"},after:"₹17,999/month after year 1"}];
+  const ADD=[["Extra Reel","₹999"],["Half-day shoot","₹2,499"],["Google Business setup","₹1,499"],["Ads management","15% of ad budget (min ₹2,500)"]];
+  const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const feat=f=>'<ul class="feat">'+f.map(([x,ok])=>'<li class="'+(ok?"":"no")+'">'+esc(x)+'</li>').join("")+'</ul>';
+  const btn=(hot,svc,msg)=>'<a class="btn'+(hot?"":" ghost")+'" href="#contact" data-svc="'+esc(svc)+'" data-msg="'+esc(msg)+'">Get a quote</a>';
+  const card=(o,svc,msg)=>'<div class="plan'+(o.hot?" hot":"")+'">'+(o.hot?'<span class="badge">Most popular</span>':'')+'<div class="tg">'+esc(o.k)+'</div><h3>'+esc(o.t)+'</h3><div class="price">'+esc(o.p)+'<span>'+esc(o.per)+'</span></div><div class="fit">'+esc(o.fit)+'</div>'+feat(o.f)+btn(o.hot,svc,msg)+'</div>';
+  document.getElementById("pk-social").innerHTML='<div class="plans">'+SOC.map(o=>card(o,"Social media management","I'm interested in the "+o.k+" social media plan ("+o.p+"/month).")).join("")+'</div><div class="addons"><b>Add-ons</b>'+ADD.map(([a,b])=>'<span>'+esc(a)+' <em>'+esc(b)+'</em></span>').join("")+'</div>';
+  document.getElementById("pk-web").innerHTML='<div class="plans four">'+WEB.map(o=>card(o,"Website building","I'm interested in the "+o.k+" website ("+o.p+").")).join("")+'</div><h3 class="subh">Website maintenance</h3><div class="care">'+CARE.map(c=>'<div class="carecard"><div><div class="tg">'+esc(c.k)+'</div><div class="price sm">'+esc(c.p)+'<span>'+esc(c.per)+'</span></div>'+(c.alt?'<div class="fit">'+esc(c.alt)+'</div>':'')+'</div><ul class="feat">'+c.f.map(x=>'<li>'+esc(x)+'</li>').join("")+'</ul></div>').join("")+'<div class="carecard renew"><div class="tg">Domain + hosting renewal</div><div class="price sm">₹3,999<span>/year</span></div><div class="fit">From year 2, free on any care plan</div></div></div>';
+  const comboPanel=document.getElementById("pk-combo");
+  const drawCombo=mode=>{
+    comboPanel.innerHTML='<div class="paytoggle" role="group" aria-label="Payment option"><button type="button" data-mode="up" aria-pressed="'+(mode==="up")+'">Pay upfront</button><button type="button" data-mode="em" aria-pressed="'+(mode==="em")+'">Easy monthly</button></div>'
+    +'<p class="paynote">'+(mode==="up"?"Pay for the website once at a combo discount, then a monthly fee for social media. Minimum 6 months.":"No big payment at the start: the website cost is spread over 12 months. After year 1 the website is fully paid and the price drops.")+'</p>'
+    +'<div class="plans">'+COMBO.map(o=>{const x=o[mode];return '<div class="plan'+(o.hot?" hot":"")+'">'+(o.hot?'<span class="badge">Most popular</span>':'')+'<div class="tg">'+esc(o.k)+'</div><h3>'+esc(o.t)+'</h3><div class="fit">'+esc(o.inc)+'</div><div class="pline"><span class="big">'+esc(x.a)+'</span> '+esc(x.an)+'</div><div class="pline plus">+ <span class="big">'+esc(x.b)+'</span> '+esc(x.bn)+'</div>'+(mode==="em"?'<div class="after">'+esc(o.after)+'</div>':'<div class="after">Website maintenance free while on social media</div>')
+      +btn(o.hot,"Both","I'm interested in the "+o.k+" ("+(mode==="up"?"Pay upfront: "+x.a+" website + "+x.b+"/month":"Easy monthly: "+x.a+" setup + "+x.b+"/month for 12 months")+").")+'</div>'}).join("")+'</div>';
+  };
+  drawCombo("up");
+  comboPanel.addEventListener("click",e=>{const b=e.target.closest("[data-mode]");if(b)drawCombo(b.dataset.mode);});
+  const tabs=[...document.querySelectorAll(".tab")];
+  const show=name=>{tabs.forEach(t=>{const on=t.dataset.tab===name;t.setAttribute("aria-selected",String(on));document.getElementById("pk-"+name.replace("social","social")).hidden=false;});["social","web","combo"].forEach(n=>document.getElementById("pk-"+n).hidden=n!==name);};
+  tabs.forEach(t=>t.addEventListener("click",()=>show(t.dataset.tab)));
+  show("combo");
+  document.getElementById("packages").addEventListener("click",e=>{const a=e.target.closest("a[data-svc]");if(!a)return;const s=document.getElementById("f-svc"),m=document.getElementById("f-msg");if(s)s.value=a.dataset.svc;if(m)m.value=a.dataset.msg;});
+}
+</script>
 
 <section class="band">
   <div class="wrap">
