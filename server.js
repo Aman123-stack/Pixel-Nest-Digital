@@ -17,16 +17,20 @@ app.use(express.json({ limit: "20kb" }));
 
 // ---------- database ----------
 let enquiries = null;
+let lastDbError = "", dbAttempts = 0;
 async function connectDb() {
   if (!MONGODB_URI) { console.warn("MONGODB_URI not set: enquiries will not be saved"); return; }
+  dbAttempts++;
   try {
     const client = new MongoClient(MONGODB_URI, { serverSelectionTimeoutMS: 8000 });
     await client.connect();
     enquiries = client.db(DB_NAME).collection("enquiries");
     await enquiries.createIndex({ createdAt: -1 });
+    lastDbError = "";
     console.log("Connected to MongoDB database:", DB_NAME);
   } catch (err) {
-    console.error("MongoDB connection failed:", err.message);
+    lastDbError = String(err.message || err).replace(/mongodb(\+srv)?:\/\/[^\s@]*@/g, "mongodb://***@").slice(0, 300);
+    console.error("MongoDB connection failed (attempt " + dbAttempts + "):", lastDbError);
     setTimeout(connectDb, 30000); // retry in 30 s
   }
 }
@@ -49,7 +53,7 @@ function isAdmin(req) {
 }
 
 // ---------- API ----------
-app.get("/api/health", (req, res) => res.json({ ok: true, database: !!enquiries }));
+app.get("/api/health", (req, res) => res.json({ ok: true, database: !!enquiries, uriSet: !!MONGODB_URI, uriScheme: MONGODB_URI.split("://")[0] || null, attempts: dbAttempts, lastError: enquiries ? null : (lastDbError || null) }));
 
 app.post("/api/enquiries", async (req, res) => {
   if (!enquiries) return res.status(503).json({ ok: false, error: "Database not connected" });
