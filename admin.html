@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>PixelNest Enquiries</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<style>
+:root{--bg:#0b0b10;--card:#14141c;--line:#262633;--ink:#eef0f4;--soft:#9aa1ad;--green:#2ee89a;--vio:#a291ff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:18px max(4vw,16px);border-bottom:1px solid var(--line)}
+h1{margin:0;font-size:22px}
+main{padding:20px max(4vw,16px)}
+.login{max-width:380px;margin:12vh auto;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:26px}
+input,select,button{font:inherit;border-radius:10px;border:1px solid var(--line);background:#0e0e15;color:var(--ink);padding:10px 12px}
+input{width:100%;margin:10px 0 14px}
+button{cursor:pointer;background:var(--green);color:#06301a;border-color:var(--green);font-weight:700}
+button.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.stats{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:16px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 16px}
+.stat b{display:block;font-size:22px}
+.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+table{width:100%;border-collapse:collapse;min-width:900px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--card);font-size:13px;color:var(--soft);position:sticky;top:0}
+td.msg{max-width:320px;white-space:pre-wrap;overflow-wrap:anywhere}
+.err{color:#ff8a9c;min-height:1.4em}
+.muted{color:var(--soft)}
+a{color:var(--vio)}
+</style>
+</head>
+<body>
+<header><h1>PixelNest enquiries</h1><div id="tools" hidden><button class="ghost" id="refresh" type="button">Refresh</button> <button class="ghost" id="csv" type="button">Download CSV</button> <button class="ghost" id="logout" type="button">Log out</button></div></header>
+<main>
+  <form class="login" id="login">
+    <b>Admin login</b>
+    <p class="muted">Enter the admin key set in Render (ADMIN_KEY).</p>
+    <label for="key">Admin key</label>
+    <input id="key" type="password" autocomplete="current-password" required>
+    <button type="submit">Open enquiries</button>
+    <p class="err" id="lerr"></p>
+  </form>
+  <section id="list" hidden>
+    <div class="stats" id="stats"></div>
+    <div class="scroll"><table><thead><tr><th>Date</th><th>Name</th><th>Phone</th><th>Email</th><th>Business</th><th>Needs</th><th>Message</th><th>Status</th></tr></thead><tbody id="rows"></tbody></table></div>
+    <p class="muted" id="empty" hidden>No enquiries yet.</p>
+  </section>
+</main>
+<script>
+{
+  let KEY = ""; try { KEY = sessionStorage.getItem("pn_admin") || ""; } catch (e) {}
+  let DATA = [];
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const api = (url, opt = {}) => fetch(url, { ...opt, headers: { "Content-Type": "application/json", "x-admin-key": KEY, ...(opt.headers || {}) } }).then(r => r.json().then(j => ({ status: r.status, j })));
+  async function load() {
+    const { status, j } = await api("/api/enquiries");
+    if (status === 401) { $("lerr").textContent = "Wrong admin key."; KEY = ""; try { sessionStorage.removeItem("pn_admin"); } catch (e) {} showLogin(); return; }
+    if (!j.ok) { $("lerr").textContent = j.error || "Could not load enquiries."; showLogin(); return; }
+    DATA = j.enquiries; render();
+    $("login").hidden = true; $("list").hidden = false; $("tools").hidden = false;
+  }
+  function showLogin() { $("login").hidden = false; $("list").hidden = true; $("tools").hidden = true; }
+  function render() {
+    const count = s => DATA.filter(d => (d.status || "new") === s).length;
+    $("stats").innerHTML = [["Total", DATA.length], ["New", count("new")], ["Contacted", count("contacted")], ["Won", count("won")], ["Lost", count("lost")]].map(([a, b]) => '<div class="stat">' + esc(a) + "<b>" + b + "</b></div>").join("");
+    $("empty").hidden = DATA.length > 0;
+    $("rows").innerHTML = DATA.map(d => {
+      const st = d.status || "new", tel = String(d.phone || "").replace(/[^\d+]/g, "");
+      return "<tr><td>" + esc(new Date(d.createdAt).toLocaleString("en-IN")) + "</td><td>" + esc(d.name) + '</td><td><a href="https://wa.me/' + esc(tel.replace(/^\+/, "")) + '" target="_blank" rel="noopener">' + esc(d.phone) + "</a></td><td>" + esc(d.email) + "</td><td>" + esc(d.business) + "</td><td>" + esc(d.service) + '</td><td class="msg">' + esc(d.message) + '</td><td><select data-id="' + esc(d._id) + '">' + ["new", "contacted", "won", "lost"].map(s => "<option" + (s === st ? " selected" : "") + ">" + s + "</option>").join("") + "</select></td></tr>";
+    }).join("");
+  }
+  $("rows").addEventListener("change", async e => {
+    const sel = e.target.closest("select[data-id]"); if (!sel) return;
+    const { j } = await api("/api/enquiries/" + sel.dataset.id, { method: "PATCH", body: JSON.stringify({ status: sel.value }) });
+    if (j.ok) { const d = DATA.find(x => x._id === sel.dataset.id); if (d) d.status = sel.value; render(); }
+  });
+  $("login").addEventListener("submit", e => { e.preventDefault(); KEY = $("key").value.trim(); try { sessionStorage.setItem("pn_admin", KEY); } catch (er) {} $("lerr").textContent = ""; load(); });
+  $("refresh").addEventListener("click", load);
+  $("logout").addEventListener("click", () => { KEY = ""; try { sessionStorage.removeItem("pn_admin"); } catch (e) {} showLogin(); });
+  $("csv").addEventListener("click", () => {
+    const cols = ["createdAt", "name", "phone", "email", "business", "service", "message", "status"];
+    const q = v => '"' + String(v ?? "").replace(/"/g, '""') + '"';
+    const csv = [cols.join(",")].concat(DATA.map(d => cols.map(c => q(d[c])).join(","))).join("\r\n");
+    const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv" })); a.download = "pixelnest-enquiries.csv"; a.click();
+  });
+  if (KEY) load();
+}
+</script>
+</body>
+</html>

@@ -566,6 +566,7 @@ html.splashing body>header,html.splashing body>section,html.splashing body>.marq
       <label for="f-biz">Business name<input id="f-biz" name="business" placeholder="Sharma Bakery"></label>
       <label for="f-svc">What do you need?<select id="f-svc"><option>Social media management</option><option>Website building</option><option selected>Both</option></select></label>
       <label for="f-msg">Message<textarea id="f-msg" placeholder="Tell us a little about your business"></textarea></label>
+      <input type="text" id="f-hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
       <button class="btn" type="submit" id="f-send">Send enquiry</button>
       <div class="ok" id="ok" hidden></div>
     </form>
@@ -681,14 +682,20 @@ html.splashing body>header,html.splashing body>section,html.splashing body>.marq
       return r.ok&&j.success===true;
     }catch(err){return false}finally{clearTimeout(t)}
   };
+  const saveIt=async d=>{
+    if(!/^https?:$/.test(location.protocol))return false;
+    const ctl=new AbortController();const t=setTimeout(()=>ctl.abort(),12000);
+    try{const r=await fetch("/api/enquiries",{method:"POST",signal:ctl.signal,headers:{"Content-Type":"application/json"},body:JSON.stringify({...d,website:v("f-hp")})});const j=await r.json().catch(()=>({}));return r.ok&&j.ok===true}
+    catch(err){return false}finally{clearTimeout(t)}
+  };
   form.addEventListener("submit",async e=>{
     e.preventDefault();
     const d={name:v("f-name"),phone:v("f-phone"),email:v("f-email"),business:v("f-biz"),service:v("f-svc"),message:v("f-msg")};
     const waText="New website enquiry (PixelNest Digital)\nName: "+d.name+"\nPhone: "+d.phone+(d.email?"\nEmail: "+d.email:"")+(d.business?"\nBusiness: "+d.business:"")+"\nNeeds: "+d.service+(d.message?"\nMessage: "+d.message:"");
     send.disabled=true;send.textContent="Sending...";
-    const [emailed,waSent]=await Promise.all([emailIt(d),whatsappIt(waText)]);
+    const [emailed,waSent,saved]=await Promise.all([emailIt(d),whatsappIt(waText),saveIt(d)]);
     send.disabled=false;send.textContent="Send enquiry";
-    if(emailed||waSent){
+    if(emailed||waSent||saved){
       form.reset();
       show("Thank you, "+d.name+"! Your enquiry has been sent. We'll contact you within one working day.");
     }else{

@@ -1,0 +1,17 @@
+{
+  "name": "pixelnest-website",
+  "version": "1.0.0",
+  "private": true,
+  "description": "PixelNest Digital website with MongoDB-backed enquiries",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "express": "^4.22.3",
+    "mongodb": "^6.22.0"
+  }
+}
