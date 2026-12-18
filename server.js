@@ -15,6 +15,21 @@ app.disable("x-powered-by");
 app.set("trust proxy", 1);
 app.use(express.json({ limit: "20kb" }));
 
+// Let the static site (pixel-nest-digital.onrender.com) send enquiries here.
+const ALLOWED_ORIGINS = new Set(["https://pixel-nest-digital.onrender.com", "https://pixel-nest-digital-1.onrender.com"]);
+app.use(["/api/enquiries", "/api/health"], (req, res, next) => {
+  const origin = req.get("origin");
+  if (origin && ALLOWED_ORIGINS.has(origin)) {
+    res.set("Access-Control-Allow-Origin", origin);
+    res.set("Vary", "Origin");
+    res.set("Access-Control-Allow-Methods", "GET, POST");
+    res.set("Access-Control-Allow-Headers", "Content-Type");
+    res.set("Access-Control-Max-Age", "86400");
+  }
+  if (req.method === "OPTIONS") return res.sendStatus(204);
+  next();
+});
+
 // ---------- database ----------
 let enquiries = null;
 let lastDbError = "", dbAttempts = 0;

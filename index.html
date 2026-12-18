@@ -682,10 +682,12 @@ html.splashing body>header,html.splashing body>section,html.splashing body>.marq
       return r.ok&&j.success===true;
     }catch(err){return false}finally{clearTimeout(t)}
   };
+  const API=location.hostname==="pixel-nest-digital.onrender.com"?"https://pixel-nest-digital-1.onrender.com":"";
+  if(API)fetch(API+"/api/health").catch(()=>{});
   const saveIt=async d=>{
     if(!/^https?:$/.test(location.protocol))return false;
-    const ctl=new AbortController();const t=setTimeout(()=>ctl.abort(),12000);
-    try{const r=await fetch("/api/enquiries",{method:"POST",signal:ctl.signal,headers:{"Content-Type":"application/json"},body:JSON.stringify({...d,website:v("f-hp")})});const j=await r.json().catch(()=>({}));return r.ok&&j.ok===true}
+    const ctl=new AbortController();const t=setTimeout(()=>ctl.abort(),20000);
+    try{const r=await fetch(API+"/api/enquiries",{method:"POST",signal:ctl.signal,headers:{"Content-Type":"application/json"},body:JSON.stringify({...d,website:v("f-hp")})});const j=await r.json().catch(()=>({}));return r.ok&&j.ok===true}
     catch(err){return false}finally{clearTimeout(t)}
   };
   form.addEventListener("submit",async e=>{
