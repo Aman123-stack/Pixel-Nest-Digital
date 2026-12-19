@@ -348,20 +348,10 @@ html.splashing body>header,html.splashing body>section,html.splashing body>.mqwr
 .sp-skip:hover{background:rgba(255,255,255,.2)}
 @media(max-width:600px){.sp-stage{width:min(62vw,230px)}.sp-name{font-size:clamp(36px,11vw,52px);margin-top:16px}.sp-dig{letter-spacing:.4em;gap:10px}.sp-tag{font-size:13px;max-width:28ch;line-height:1.5}.sp-bar{bottom:max(36px,env(safe-area-inset-bottom,0px))}}
 /* ---- splash v3: pixels assemble -> 3D flip -> doors open ---- */
-.sp{perspective:1100px;background:transparent!important;transition:none!important;will-change:auto!important}
-.sp.out{transform:none!important;pointer-events:none}
-.sp-door{position:absolute;top:0;bottom:0;width:50.5%;background:radial-gradient(circle at 28% 22%,#2c2163 0,rgba(44,33,99,0) 55%),radial-gradient(circle at 78% 82%,#0f3b2b 0,rgba(15,59,43,0) 50%),#0b0b10;background-size:100vw 100%;transition:transform 1.15s cubic-bezier(.7,0,.2,1);backface-visibility:hidden}
-.sp-door.l{left:0;transform-origin:0 50%;background-position:0 0}
-.sp-door.r{right:0;transform-origin:100% 50%;background-position:-49.5vw 0}
-.sp-door::after{content:"";position:absolute;top:0;bottom:0;width:2px;background:linear-gradient(transparent,rgba(46,232,154,.6),rgba(162,145,255,.6),transparent);opacity:0;transition:opacity .3s}
-.sp-door.l::after{right:0}.sp-door.r::after{left:0}
-.sp.out .sp-door::after{opacity:1}
-.sp.out .sp-door.l{transform:rotateY(96deg)}
-.sp.out .sp-door.r{transform:rotateY(-96deg)}
+.sp{perspective:1100px}
 .sp.out .sp-bar,.sp.out .sp-skip{opacity:0;transition:opacity .3s}
 .sp-skip,.sp-bar{z-index:3}.sp-core{z-index:2}
 .sp-core,.sp-stage{transform-style:preserve-3d}
-.sp.out .sp-core{opacity:0;transform:translateZ(360px);transition:opacity .55s ease,transform .9s cubic-bezier(.7,0,.2,1)}
 .sp-cam{animation:none!important;transform-style:preserve-3d}
 .sp-float{position:relative;transform-style:preserve-3d;animation:spFloat3 5s ease-in-out 2.7s infinite}
 @keyframes spFloat3{0%,100%{transform:none}25%{transform:rotateY(-12deg) rotateX(5deg) translateY(-6px)}75%{transform:rotateY(12deg) rotateX(-4deg) translateY(4px)}}
@@ -621,7 +611,6 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--green);b
 
 <div class="sp" id="splash" role="status" aria-label="Loading PixelNest Digital">
   <button class="sp-skip" id="spSkip" type="button">Skip</button>
-  <div class="sp-door l" aria-hidden="true"></div><div class="sp-door r" aria-hidden="true"></div>
   <div class="sp-core" aria-hidden="true">
     <div class="sp-stage" id="spStage">
       <div class="sp-glow"></div>
