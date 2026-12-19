@@ -342,11 +342,45 @@ html.splashing body>header,html.splashing body>section,html.splashing body>.mqwr
 .sp-tag{margin-top:18px;font-size:15px;color:#a9b3bd;animation:spFade .6s ease 2.5s both}
 @keyframes spFade{from{opacity:0;transform:translateY(12px)}}
 .sp-bar{position:absolute;left:50%;bottom:max(48px,env(safe-area-inset-bottom,0px));width:min(260px,60vw);height:4px;border-radius:4px;background:rgba(255,255,255,.12);transform:translateX(-50%);overflow:hidden}
-.sp-bar i{display:block;height:100%;background:linear-gradient(90deg,#2ee89a,#a291ff);transform-origin:left;animation:spLoad 3.2s cubic-bezier(.4,0,.2,1) both;will-change:transform}
+.sp-bar i{display:block;height:100%;background:linear-gradient(90deg,#2ee89a,#a291ff);transform-origin:left;animation:spLoad 3.6s cubic-bezier(.4,0,.2,1) both;will-change:transform}
 @keyframes spLoad{from{transform:scaleX(0)}}
 .sp-skip{position:absolute;top:max(18px,env(safe-area-inset-top,0px));right:max(18px,env(safe-area-inset-right,0px));background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.2);border-radius:30px;padding:8px 16px;font:600 14px Inter,sans-serif;cursor:pointer}
 .sp-skip:hover{background:rgba(255,255,255,.2)}
 @media(max-width:600px){.sp-stage{width:min(62vw,230px)}.sp-name{font-size:clamp(36px,11vw,52px);margin-top:16px}.sp-dig{letter-spacing:.4em;gap:10px}.sp-tag{font-size:13px;max-width:28ch;line-height:1.5}.sp-bar{bottom:max(36px,env(safe-area-inset-bottom,0px))}}
+/* ---- 3D splash ---- */
+.sp{perspective:1000px}
+.sp-core,.sp-stage{transform-style:preserve-3d}
+.sp-floor{position:absolute;left:-60%;right:-60%;bottom:-6%;height:60%;transform-origin:50% 100%;transform:rotateX(78deg);overflow:hidden;pointer-events:none;-webkit-mask-image:linear-gradient(to top,#000,rgba(0,0,0,.55) 45%,transparent 92%);mask-image:linear-gradient(to top,#000,rgba(0,0,0,.55) 45%,transparent 92%);opacity:0;animation:spShow 1.2s ease .1s forwards}
+.sp-floor i{position:absolute;left:0;right:0;top:-160px;bottom:0;background-image:linear-gradient(rgba(46,232,154,.4) 2px,transparent 2px),linear-gradient(90deg,rgba(162,145,255,.34) 2px,transparent 2px);background-size:80px 80px;animation:spGrid 1.1s linear infinite;will-change:transform}
+@keyframes spGrid{to{transform:translate3d(0,80px,0)}}
+@keyframes spShow{to{opacity:1}}
+.sp .cube{position:absolute;opacity:0;animation:cube 12s linear infinite,spShow 1s ease .4s forwards}
+.sp .cube i{border-color:rgba(162,145,255,.55);background:rgba(123,92,255,.08)}
+.sp .spc1{left:11%;top:16%;scale:.75}
+.sp .spc2{right:10%;top:24%;scale:.5;animation-duration:9s,1s;animation-direction:reverse,normal}
+.sp .spc3{left:20%;bottom:20%;scale:.42;animation-duration:10s,1s}
+.sp .spc4{right:18%;bottom:16%;scale:.6;animation-duration:14s,1s;animation-direction:reverse,normal}
+.sp-star{position:absolute;bottom:-10px;border-radius:50%;background:#fff;opacity:.7;animation:spRise linear infinite;will-change:transform}
+@keyframes spRise{to{transform:translate3d(0,-115vh,0)}}
+.sp-cam{transform-style:preserve-3d;backface-visibility:visible;animation:spIn3d 1.6s cubic-bezier(.22,1,.36,1) .05s both}
+@keyframes spIn3d{0%{opacity:0;transform:translate3d(0,40px,-900px) rotateY(-320deg) rotateX(25deg)}30%{opacity:1}100%{opacity:1;transform:none}}
+.sp-cam3d{position:relative;transform-style:preserve-3d;animation:spSway 3s ease-in-out 1.6s infinite alternate both}
+@keyframes spSway{from{transform:rotateY(-22deg) rotateX(7deg)}to{transform:rotateY(22deg) rotateX(-5deg)}}
+.sp-l{position:absolute;left:0;top:0;width:100%;height:auto}
+.sp-orbit{transform-style:preserve-3d;animation:spOrbA 1.5s cubic-bezier(.22,1,.36,1) .2s both}
+.sp-orbit.o2{animation-delay:.35s}
+@keyframes spOrbA{from{opacity:0;transform:scale(.3)}}
+.sp-spin{transform-style:preserve-3d;animation:none!important}
+.sp-dot{width:12px!important;height:12px!important;margin:-6px!important;background:none!important;border-radius:0!important;animation:spRing1 9s linear infinite;will-change:transform}
+.o2 .sp-dot{animation-name:spRing2;animation-duration:6s}
+.sp-dot b{display:block;width:100%;height:100%;border-radius:3px}
+@keyframes spRing1{from{transform:rotateX(74deg) rotateZ(0deg) translateY(calc(var(--r) * -1)) rotateZ(0deg) rotateX(-74deg) rotate(45deg)}to{transform:rotateX(74deg) rotateZ(360deg) translateY(calc(var(--r) * -1)) rotateZ(-360deg) rotateX(-74deg) rotate(45deg)}}
+@keyframes spRing2{from{transform:rotateZ(-40deg) rotateX(74deg) rotateZ(0deg) translateY(calc(var(--r) * -1)) rotateZ(0deg) rotateX(-74deg) rotateZ(40deg) rotate(45deg)}to{transform:rotateZ(-40deg) rotateX(74deg) rotateZ(-360deg) translateY(calc(var(--r) * -1)) rotateZ(360deg) rotateX(-74deg) rotateZ(40deg) rotate(45deg)}}
+.sp-name{perspective:700px}
+.sp-name span{animation-name:spFlip;animation-duration:1s;transform-origin:50% 100%;text-shadow:0 1px 0 rgba(0,0,0,.35),0 2px 0 rgba(0,0,0,.3),0 3px 0 rgba(0,0,0,.25),0 4px 0 rgba(0,0,0,.2),0 14px 26px rgba(0,0,0,.5)}
+@keyframes spFlip{0%{opacity:0;transform:translateY(30px) translateZ(-160px) rotateX(-110deg)}55%{opacity:1}100%{opacity:1;transform:none}}
+.sp.out .sp-core{opacity:0;transform:translateZ(320px)}
+@media(max-width:600px){.sp .spc1{left:4%;top:12%;scale:.55}.sp .spc2{right:4%;top:20%;scale:.4}.sp .spc3{display:none}.sp .spc4{right:8%;bottom:12%;scale:.45}}
 
 /* ================= 3D + MOTION LAYER (same palette) ================= */
 :root{--ease:cubic-bezier(.22,1,.36,1)}
@@ -585,10 +619,13 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--green);b
 
 <div class="sp" id="splash" role="status" aria-label="Loading PixelNest Digital">
   <button class="sp-skip" id="spSkip" type="button">Skip</button>
+  <div class="sp-floor" aria-hidden="true"><i></i></div>
+  <div aria-hidden="true" id="spBg"><div class="cube spc1"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="cube spc2"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="cube spc3"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="cube spc4"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
   <div class="sp-core" aria-hidden="true">
     <div class="sp-stage" id="spStage">
       <div class="sp-glow"></div>
       <div class="sp-orbit"><div class="sp-spin" id="spSpin"></div></div>
+      <div class="sp-orbit o2"><div class="sp-spin" id="spSpin2"></div></div>
       <div class="sp-cam"><svg viewBox="0 0 68 58"><defs><linearGradient id="sp-body" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7b5cff"/><stop offset="1" stop-color="#3b1fb5"/></linearGradient><linearGradient id="sp-ring" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2ee89a"/><stop offset="1" stop-color="#00894f"/></linearGradient><radialGradient id="sp-glass" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#34305a"/><stop offset=".6" stop-color="#110f1f"/><stop offset="1" stop-color="#05050a"/></radialGradient></defs><path d="M14 13h6l4-7a3 3 0 0 1 2.6-1.5h14.8a3 3 0 0 1 2.6 1.5l4 7h6a11 11 0 0 1 11 11v20a11 11 0 0 1-11 11h-40a11 11 0 0 1-11-11v-20a11 11 0 0 1 11-11z" fill="url(#sp-body)"/><path d="M10 19.5h48" stroke="#fff" stroke-opacity=".18" stroke-width="1.6" stroke-linecap="round"/><circle cx="10.5" cy="24.5" r="2" fill="#2ee89a"/><rect x="52" y="21" width="7" height="4.5" rx="2.2" fill="#fff" opacity=".9"/><circle cx="34" cy="34" r="16.5" fill="#fff"/><circle cx="34" cy="34" r="13.5" fill="url(#sp-ring)"/><circle cx="34" cy="34" r="9.7" fill="url(#sp-glass)"/><g fill="none" stroke="#2ee89a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline class="sp-code" points="30.3,30.8 27.2,34 30.3,37.2"/><polyline class="sp-code" points="37.7,30.8 40.8,34 37.7,37.2"/><line class="sp-code" x1="35.1" y1="29.8" x2="32.9" y2="38.2"/></g><path d="M27 31.5a7.5 7.5 0 0 1 7-6" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".6"/><circle cx="40.5" cy="28.5" r="1.3" fill="#fff" opacity=".85"/></svg></div>
     </div>
     <div class="sp-name" id="spName"></div>
@@ -610,11 +647,28 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--green);b
   const R=Math.round(stage.offsetWidth*0.5);
   let dots="";for(let k=0;k<14;k++){const a=k*360/14,s=k%3===0?1:k%3===1?.7:.5;dots+='<i class="sp-dot" style="background:'+(k%2?"#a291ff":"#2ee89a")+';opacity:'+(.45+.5*s).toFixed(2)+';transform:rotate('+a+'deg) translateY(-'+R+'px) rotate(45deg) scale('+s+')"></i>'}
   spin.innerHTML=dots;
+  const ring=(el,r,n,dur)=>{let d="";for(let k=0;k<n;k++){const s=k%3===0?1:k%3===1?.75:.55,c=k%2?"#a291ff":"#2ee89a";d+='<i class="sp-dot" style="--r:'+r+'px;animation-delay:-'+(k/n*dur).toFixed(2)+'s"><b style="background:'+c+';box-shadow:0 0 10px '+c+';opacity:'+(.55+.45*s).toFixed(2)+';scale:'+s+'"></b></i>'}el.innerHTML=d};
+  ring(spin,R,16,9);ring(document.getElementById("spSpin2"),Math.round(R*.82),12,6);
+  /* camera logo: give it real thickness and pop the lens forward */
+  const cam=sp.querySelector(".sp-cam"),svg=cam.querySelector("svg"),NS="http://www.w3.org/2000/svg";
+  const w3=document.createElement("div");w3.className="sp-cam3d";cam.insertBefore(w3,svg);
+  const bodyD=svg.querySelector("path").getAttribute("d");
+  for(let k=10;k>=1;k--){const l=document.createElementNS(NS,"svg");l.setAttribute("viewBox","0 0 68 58");l.setAttribute("class","sp-l");l.style.transform="translateZ(-"+(k*1.5)+"px)";
+    l.innerHTML='<path d="'+bodyD+'" fill="'+(k===10?"#140a4a":"#2a168f")+'"/>';w3.append(l)}
+  w3.append(svg);
+  const pop=(sel,z)=>{const l=document.createElementNS(NS,"svg");l.setAttribute("viewBox","0 0 68 58");l.setAttribute("class","sp-l");l.style.transform="translateZ("+z+"px)";
+    sel.forEach(n=>l.append(n.cloneNode(true)));w3.append(l)};
+  const circ=[...svg.querySelectorAll("circle")].filter(c=>c.getAttribute("cx")==="34");
+  pop(circ.slice(1),5);pop([svg.querySelector("g"),...[...svg.querySelectorAll("path")].slice(2),...[...svg.querySelectorAll("circle")].filter(c=>c.getAttribute("cx")==="40.5")],10);
+  /* rising sparkles */
+  const bg=document.getElementById("spBg");let st="";
+  for(let k=0;k<22;k++){const sz=(1+Math.random()*2.5).toFixed(1),dur=(4+Math.random()*5).toFixed(1);st+='<span class="sp-star" style="left:'+(Math.random()*100).toFixed(1)+'%;width:'+sz+'px;height:'+sz+'px;background:'+(k%3?"#fff":k%2?"#2ee89a":"#a291ff")+';animation-duration:'+dur+'s;animation-delay:-'+(Math.random()*dur).toFixed(1)+'s"></span>'}
+  bg.insertAdjacentHTML("beforeend",st);
   let gone=false;
   const hide=()=>{if(gone)return;gone=true;root.classList.remove("splashing");requestAnimationFrame(()=>requestAnimationFrame(()=>{sp.classList.add("out");setTimeout(()=>{root.classList.add("ready");document.dispatchEvent(new Event("pn:ready"))},350)}));setTimeout(()=>sp.remove(),1200);};
   let reduce=false;try{reduce=matchMedia("(prefers-reduced-motion: reduce)").matches}catch(e){}
   let seen=false;try{seen=sessionStorage.getItem("pnSplash")==="1";sessionStorage.setItem("pnSplash","1")}catch(e){}
-  setTimeout(hide,reduce||seen?(seen?250:1200):3400);
+  setTimeout(hide,reduce||seen?(seen?250:1200):3800);
   document.getElementById("spSkip").addEventListener("click",hide);
   document.addEventListener("keydown",e=>{if(e.key==="Escape")hide();});
 }
