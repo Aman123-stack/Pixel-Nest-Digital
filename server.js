@@ -121,6 +121,7 @@ const send = file => (req, res) => res.sendFile(path.join(__dirname, file));
 app.get("/", send("index.html"));
 app.get("/index.html", send("index.html"));
 app.get("/favicon.svg", send("favicon.svg"));
+app.get("/og-image.png", send("og-image.png"));
 app.get("/admin", send("admin.html"));
 app.use((req, res) => res.status(404).sendFile(path.join(__dirname, "index.html")));
 
