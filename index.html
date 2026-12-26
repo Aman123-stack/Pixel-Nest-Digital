@@ -142,6 +142,16 @@ header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:co
 @keyframes dash{to{background-position:28px 0}}
 .step p{color:var(--soft);font-size:15px}
 .work{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:28px}
+.reelfeat{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:clamp(24px,5vw,56px);align-items:center;margin-top:28px;padding:clamp(18px,3vw,32px);border-radius:22px;background:var(--vmist);border:1px solid var(--line)}
+.phone{position:relative;aspect-ratio:9/16;border-radius:30px;overflow:hidden;border:8px solid var(--ink);background:#000;box-shadow:0 24px 50px -28px rgba(0,0,0,.6)}
+.phone video{width:100%;height:100%;object-fit:cover;display:block}
+.snd{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);border:none;border-radius:30px;padding:8px 14px;font:600 13px Inter,sans-serif;background:rgba(0,0,0,.6);color:#fff;cursor:pointer;white-space:nowrap}
+.reeltxt .k{font-size:13px;font-weight:600;color:var(--green)}
+.reeltxt h3{font:700 clamp(22px,3vw,30px)/1.2 "Space Grotesk",sans-serif;margin:8px 0 12px}
+.reeltxt p{color:var(--soft);margin:0 0 14px}
+.reeltxt ul{margin:0 0 22px;padding-left:18px;color:var(--soft)}
+.reeltxt li{margin:4px 0}
+@media (max-width:760px){.reelfeat{grid-template-columns:1fr}.phone{max-width:300px;margin:0 auto;width:100%}}
 .wk{border-radius:16px;overflow:hidden;border:1px solid var(--line);background:var(--card);transition:transform .3s}
 .wk:hover{transform:translateY(-4px)}
 .thumb{height:190px;position:relative;overflow:hidden}
@@ -780,6 +790,23 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--green);b
   <div class="wrap">
     <h2>Recent work</h2>
     <p class="intro">Feeds, Reels and websites, made to fit each brand.</p>
+    <div class="reelfeat">
+      <div class="phone">
+        <video id="cafeReel" src="media/cafe-reel.mp4" poster="media/cafe-reel-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Sample cafe Reel shot by PixelNest Digital"></video>
+        <button class="snd" id="reelSnd" type="button" aria-label="Turn sound on">🔇 Tap for sound</button>
+      </div>
+      <div class="reeltxt">
+        <span class="k">Reel · Cafe shoot · Bhubaneswar</span>
+        <h3>A cafe Reel, shot and edited by us</h3>
+        <p>We filmed this at a cafe in Acharya Vihar: the space, the drinks and the gift boxes, cut to music in a vertical Reel ready for Instagram.</p>
+        <ul>
+          <li>On-location shoot with phone-ready vertical framing</li>
+          <li>Edit, music and on-screen titles</li>
+          <li>Delivered ready to post as a Reel or Story</li>
+        </ul>
+        <a class="btn" href="#contact">Get a Reel like this</a>
+      </div>
+    </div>
     <div class="work" id="workGrid"></div>
     <p class="note">Sample projects that show the kind of work we do. Click any project to see it up close.</p>
   </div>
@@ -1282,6 +1309,16 @@ function start(THREE,RBox){
   const go=async()=>{resize();try{if(renderer.compileAsync)await renderer.compileAsync(scene,cam)}catch(e){}born=(performance.now()-t0)/1000;host.classList.add("on");if(reduce)draw(99999);else play()};
   if(document.documentElement.classList.contains("ready")||!document.getElementById("splash"))go();else document.addEventListener("pn:ready",go,{once:true});
   addEventListener("pagehide",()=>{pause();ro.disconnect();renderer.dispose();scene.traverse(o=>{if(o.geometry)o.geometry.dispose()});[mG,mV,mW,mGlass,pmat].forEach(m=>m.dispose())});
+}
+</script>
+<script>
+{
+  const v=document.getElementById("cafeReel"),b=document.getElementById("reelSnd");
+  if(v&&b){
+    b.addEventListener("click",()=>{v.muted=!v.muted;if(!v.muted)v.play().catch(()=>{});b.textContent=v.muted?"🔇 Tap for sound":"🔊 Sound on";b.setAttribute("aria-label",v.muted?"Turn sound on":"Turn sound off")});
+    if(matchMedia("(prefers-reduced-motion: reduce)").matches){v.removeAttribute("autoplay");v.pause()}
+    new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){if(!matchMedia("(prefers-reduced-motion: reduce)").matches)v.play().catch(()=>{})}else v.pause()}),{threshold:.25}).observe(v);
+  }
 }
 </script>
 

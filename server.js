@@ -123,6 +123,7 @@ app.get("/index.html", send("index.html"));
 app.get("/favicon.svg", send("favicon.svg"));
 app.get("/og-image.png", send("og-image.png"));
 app.get("/admin", send("admin.html"));
+app.use("/media", express.static(path.join(__dirname, "media"), { maxAge: "7d" }));
 app.use((req, res) => res.status(404).sendFile(path.join(__dirname, "index.html")));
 
 app.listen(PORT, () => console.log("PixelNest site running on port " + PORT));
