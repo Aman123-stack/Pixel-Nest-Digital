@@ -143,15 +143,28 @@ header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:co
 .step p{color:var(--soft);font-size:15px}
 .work{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:28px}
 .reelfeat{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:clamp(24px,5vw,56px);align-items:center;margin-top:28px;padding:clamp(18px,3vw,32px);border-radius:22px;background:var(--vmist);border:1px solid var(--line)}
-.phone{position:relative;aspect-ratio:9/16;border-radius:30px;overflow:hidden;border:8px solid var(--ink);background:#000;box-shadow:0 24px 50px -28px rgba(0,0,0,.6)}
-.phone video{width:100%;height:100%;object-fit:cover;display:block}
+.rphone{position:relative;aspect-ratio:9/16;border-radius:30px;overflow:hidden;border:8px solid var(--ink);background:#000;box-shadow:0 24px 50px -28px rgba(0,0,0,.6)}
+.rphone video{width:100%;height:100%;object-fit:cover;display:block}
 .snd{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);border:none;border-radius:30px;padding:8px 14px;font:600 13px Inter,sans-serif;background:rgba(0,0,0,.6);color:#fff;cursor:pointer;white-space:nowrap}
 .reeltxt .k{font-size:13px;font-weight:600;color:var(--green)}
 .reeltxt h3{font:700 clamp(22px,3vw,30px)/1.2 "Space Grotesk",sans-serif;margin:8px 0 12px}
 .reeltxt p{color:var(--soft);margin:0 0 14px}
 .reeltxt ul{margin:0 0 22px;padding-left:18px;color:var(--soft)}
 .reeltxt li{margin:4px 0}
-@media (max-width:760px){.reelfeat{grid-template-columns:1fr}.phone{max-width:300px;margin:0 auto;width:100%}}
+.rphone{cursor:zoom-in;transition:transform .3s}
+.rphone:hover{transform:scale(1.02)}
+.rphone:focus-visible{outline:3px solid var(--green);outline-offset:4px}
+.zoomhint{position:absolute;top:10px;right:10px;width:32px;height:32px;display:grid;place-items:center;border-radius:50%;font:700 17px Inter,sans-serif;background:rgba(0,0,0,.55);color:#fff;pointer-events:none}
+.reelbox{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:16px;background:rgba(0,0,0,.85);opacity:0;transition:opacity .25s}
+.reelbox.on{opacity:1}
+.reelbox[hidden]{display:none}
+.reelbig{position:relative;height:min(90vh,calc((100vw - 32px)*16/9));aspect-ratio:9/16;transform:scale(.92);transition:transform .25s}
+.reelbox.on .reelbig{transform:none}
+.reelbig video{width:100%;height:100%;border-radius:18px;background:#000;display:block}
+.reelclose{position:absolute;top:-6px;right:-58px;width:44px;height:44px;border-radius:50%;border:none;background:#fff;color:#000;font-size:26px;line-height:1;cursor:pointer}
+@media (max-width:760px){.reelclose{top:10px;right:10px}}
+@media (prefers-reduced-motion:reduce){.reelbox,.reelbig,.rphone{transition:none}}
+@media (max-width:760px){.reelfeat{grid-template-columns:1fr}.rphone{max-width:300px;margin:0 auto;width:100%}}
 .wk{border-radius:16px;overflow:hidden;border:1px solid var(--line);background:var(--card);transition:transform .3s}
 .wk:hover{transform:translateY(-4px)}
 .thumb{height:190px;position:relative;overflow:hidden}
@@ -791,9 +804,16 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--green);b
     <h2>Recent work</h2>
     <p class="intro">Feeds, Reels and websites, made to fit each brand.</p>
     <div class="reelfeat">
-      <div class="phone">
+      <div class="rphone" id="reelPhone" role="button" tabindex="0" aria-label="Play the Reel full screen">
         <video id="cafeReel" src="media/cafe-reel.mp4" poster="media/cafe-reel-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Sample cafe Reel shot by PixelNest Digital"></video>
         <button class="snd" id="reelSnd" type="button" aria-label="Turn sound on">🔇 Tap for sound</button>
+        <span class="zoomhint" aria-hidden="true" title="Tap to enlarge">⤢</span>
+      </div>
+      <div class="reelbox" id="reelBox" hidden role="dialog" aria-modal="true" aria-label="Cafe Reel">
+        <div class="reelbig">
+          <video id="reelBig" src="media/cafe-reel.mp4" poster="media/cafe-reel-poster.jpg" loop playsinline controls preload="none"></video>
+          <button class="reelclose" id="reelClose" type="button" aria-label="Close video">×</button>
+        </div>
       </div>
       <div class="reeltxt">
         <span class="k">Reel · Cafe shoot · Bhubaneswar</span>
@@ -1313,11 +1333,38 @@ function start(THREE,RBox){
 </script>
 <script>
 {
-  const v=document.getElementById("cafeReel"),b=document.getElementById("reelSnd");
+  const v=document.getElementById("cafeReel"),b=document.getElementById("reelSnd"),ph=document.getElementById("reelPhone");
+  const box=document.getElementById("reelBox"),bv=document.getElementById("reelBig"),bx=document.getElementById("reelClose");
+  const rm=matchMedia("(prefers-reduced-motion: reduce)");
+  let open=false,lastFocus=null;
   if(v&&b){
-    b.addEventListener("click",()=>{v.muted=!v.muted;if(!v.muted)v.play().catch(()=>{});b.textContent=v.muted?"🔇 Tap for sound":"🔊 Sound on";b.setAttribute("aria-label",v.muted?"Turn sound on":"Turn sound off")});
-    if(matchMedia("(prefers-reduced-motion: reduce)").matches){v.removeAttribute("autoplay");v.pause()}
-    new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){if(!matchMedia("(prefers-reduced-motion: reduce)").matches)v.play().catch(()=>{})}else v.pause()}),{threshold:.25}).observe(v);
+    b.addEventListener("click",e=>{e.stopPropagation();v.muted=!v.muted;if(!v.muted)v.play().catch(()=>{});b.textContent=v.muted?"🔇 Tap for sound":"🔊 Sound on";b.setAttribute("aria-label",v.muted?"Turn sound on":"Turn sound off")});
+    if(rm.matches){v.removeAttribute("autoplay");v.pause()}
+    new IntersectionObserver(es=>es.forEach(e=>{if(open)return;if(e.isIntersecting){if(!rm.matches)v.play().catch(()=>{})}else v.pause()}),{threshold:.25}).observe(v);
+  }
+  if(ph&&box&&bv){
+    document.body.appendChild(box);
+    const show=()=>{
+      open=true;lastFocus=document.activeElement;
+      bv.currentTime=v.currentTime||0;v.pause();
+      box.hidden=false;document.body.style.overflow="hidden";
+      requestAnimationFrame(()=>box.classList.add("on"));
+      bv.muted=false;bv.play().catch(()=>{bv.muted=true;bv.play().catch(()=>{})});
+      bx.focus();
+    };
+    const hide=()=>{
+      if(!open)return;open=false;
+      bv.pause();v.currentTime=bv.currentTime||0;
+      box.classList.remove("on");document.body.style.overflow="";
+      setTimeout(()=>{box.hidden=true},250);
+      if(!rm.matches)v.play().catch(()=>{});
+      if(lastFocus)lastFocus.focus();
+    };
+    ph.addEventListener("click",show);
+    ph.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();show()}});
+    bx.addEventListener("click",hide);
+    box.addEventListener("click",e=>{if(e.target===box)hide()});
+    addEventListener("keydown",e=>{if(open&&e.key==="Escape")hide()});
   }
 }
 </script>
