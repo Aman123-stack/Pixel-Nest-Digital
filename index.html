@@ -9,7 +9,7 @@
 <meta property="og:site_name" content="PixelNest Digital">
 <meta property="og:title" content="PixelNest Digital | Social media management & website building">
 <meta property="og:description" content="One team for Reels, posts and page management, and for websites that turn visitors into customers. Based in Bhubaneswar, Odisha.">
-<meta property="og:image" content="https://pixel-nest-digital-1.onrender.com/og-image.png">
+<meta property="og:image" content="https://pixel-nest-digital.onrender.com/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -71,7 +71,7 @@ header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:co
 .btn.sm{padding:9px 16px;font-size:14px}
 .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:48px;align-items:center}
 .hero h1{font-size:clamp(40px,6vw,72px);font-weight:700}
-.hero h1 .g{color:var(--green)}.hero h1 .v{color:var(--vio)}
+#top h1 .g{color:var(--green)}#top h1 .v{color:var(--vio)}
 .hero .intro{margin:20px 0 28px}
 .cta{display:flex;gap:12px;flex-wrap:wrap}
 .stage{position:relative;height:clamp(380px,42vw,500px)}
@@ -144,41 +144,18 @@ header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:co
 .work{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:28px}
 .mega{font-size:clamp(46px,10.5vw,150px);line-height:.92;letter-spacing:-.055em;margin:0}
 .mega.m2{font-size:clamp(42px,8vw,112px);margin-bottom:20px}
-.crew{position:relative;overflow:hidden;isolation:isolate;color-scheme:light;color:var(--ink);background:linear-gradient(180deg,#4fb3ff,#a9dcff 55%,#e6f6ff)}
-.crew-sky i{position:absolute;z-index:-1;border-radius:50%;background:#fff;filter:blur(28px);opacity:.8;animation:cloud 26s ease-in-out infinite alternate}
-.crew-sky i:nth-child(1){width:46vw;height:15vw;left:-12vw;top:24%}
-.crew-sky i:nth-child(2){width:38vw;height:12vw;right:-8vw;top:10%;animation-duration:34s}
-.crew-sky i:nth-child(3){width:58vw;height:14vw;left:24vw;top:66%;animation-duration:40s}
-@keyframes cloud{to{transform:translateX(7vw)}}
-.crew-in{max-width:1300px;margin:0 auto;padding:clamp(40px,5vw,72px) max(5vw,16px) clamp(36px,4vw,60px);text-align:center}
-.crew .mega{color:#1b1147;font-size:clamp(46px,min(10.5vw,21vh),150px)}
-.crew-sub{font-size:clamp(17px,1.7vw,22px);font-weight:500;color:#1b1147;margin:14px auto 0;max-width:62ch}
-.crew3d{height:clamp(230px,min(34vw,50vh),440px);margin-top:4px;touch-action:pan-y}
-.crew3d canvas{width:100%;height:100%;display:block;opacity:0;transition:opacity .6s}
-.crew3d.on canvas{opacity:1}
-.crew3d:not(.on){height:24px}
-.crew-cap{font-size:clamp(17px,2vw,22px);min-height:1.6em;max-width:64ch;margin:0 auto 14px;color:var(--ink)}
-.crew-btns{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-bottom:26px}
-.crew-btns button{display:inline-flex;align-items:center;gap:9px;padding:8px 16px 8px 8px;border-radius:40px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:600 15px Inter,sans-serif;cursor:pointer;transition:transform .2s,border-color .2s}
-.crew-btns button:hover{transform:translateY(-2px)}
-.crew-btns button[aria-pressed=true]{border-color:var(--c);box-shadow:0 0 0 2px var(--c)}
-.crew-btns button:focus-visible{outline:3px solid var(--green);outline-offset:3px}
-.crew-btns button>i{width:30px;height:30px;border-radius:10px;background:var(--c);display:flex;align-items:center;justify-content:center;gap:5px}
-.crew-btns s{width:4px;height:9px;border-radius:3px;background:#1b1530}
-@media (max-width:760px){.crew3d{height:min(96vw,430px)}.crew-cap{min-height:3.2em}}
-@media (prefers-reduced-motion:reduce){.crew-sky i{animation:none}}
 .reelfeat{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:clamp(24px,5vw,56px);align-items:center;margin-top:28px;padding:clamp(18px,3vw,32px);border-radius:22px;background:var(--vmist);border:1px solid var(--line)}
-.rphone{position:relative;aspect-ratio:9/16;border-radius:30px;overflow:hidden;border:8px solid var(--ink);background:#000;box-shadow:0 24px 50px -28px rgba(0,0,0,.6)}
-.rphone video{width:100%;height:100%;object-fit:cover;display:block}
+.cphone{position:relative;aspect-ratio:9/16;border-radius:30px;overflow:hidden;border:8px solid var(--ink);background:#000;box-shadow:0 24px 50px -28px rgba(0,0,0,.6)}
+.cphone video{width:100%;height:100%;object-fit:cover;display:block}
 .snd{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);border:none;border-radius:30px;padding:8px 14px;font:600 13px Inter,sans-serif;background:rgba(0,0,0,.6);color:#fff;cursor:pointer;white-space:nowrap}
 .reeltxt .k{font-size:13px;font-weight:600;color:var(--green)}
 .reeltxt h3{font:700 clamp(22px,3vw,30px)/1.2 "Space Grotesk",sans-serif;margin:8px 0 12px}
 .reeltxt p{color:var(--soft);margin:0 0 14px}
 .reeltxt ul{margin:0 0 22px;padding-left:18px;color:var(--soft)}
 .reeltxt li{margin:4px 0}
-.rphone{cursor:zoom-in;transition:transform .3s}
-.rphone:hover{transform:scale(1.02)}
-.rphone:focus-visible{outline:3px solid var(--green);outline-offset:4px}
+.cphone{cursor:zoom-in;transition:transform .3s}
+.cphone:hover{transform:scale(1.02)}
+.cphone:focus-visible{outline:3px solid var(--green);outline-offset:4px}
 .zoomhint{position:absolute;top:10px;right:10px;width:32px;height:32px;display:grid;place-items:center;border-radius:50%;font:700 17px Inter,sans-serif;background:rgba(0,0,0,.55);color:#fff;pointer-events:none}
 .reelbox{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:16px;background:rgba(0,0,0,.85);opacity:0;transition:opacity .25s}
 .reelbox.on{opacity:1}
@@ -188,8 +165,8 @@ header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:co
 .reelbig video{width:100%;height:100%;border-radius:18px;background:#000;display:block}
 .reelclose{position:absolute;top:-6px;right:-58px;width:44px;height:44px;border-radius:50%;border:none;background:#fff;color:#000;font-size:26px;line-height:1;cursor:pointer}
 @media (max-width:760px){.reelclose{top:10px;right:10px}}
-@media (prefers-reduced-motion:reduce){.reelbox,.reelbig,.rphone{transition:none}}
-@media (max-width:760px){.reelfeat{grid-template-columns:1fr}.rphone{max-width:300px;margin:0 auto;width:100%}}
+@media (prefers-reduced-motion:reduce){.reelbox,.reelbig,.cphone{transition:none}}
+@media (max-width:760px){.reelfeat{grid-template-columns:1fr}.cphone{max-width:300px;margin:0 auto;width:100%}}
 .wk{border-radius:16px;overflow:hidden;border:1px solid var(--line);background:var(--card);transition:transform .3s}
 .wk:hover{transform:translateY(-4px)}
 .thumb{height:190px;position:relative;overflow:hidden}
@@ -655,6 +632,120 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--green);b
 @keyframes mpop{from{opacity:0;transform:perspective(1200px) rotateX(14deg) translateY(40px) scale(.95)}}
 
 @media(prefers-reduced-motion:reduce){.js-anim [data-r],.js-anim [data-h],.js-anim .hw>span,.js-anim .hero .stage{opacity:1!important;translate:none!important;rotate:none!important;scale:none!important;transform:none!important}.tstep .orb,.tstep .sn,.tstep h3,.tstep p{opacity:1;transform:none;filter:none;translate:none}}
+
+/* ================= FULL-SCREEN SCENES (3D drawn by media/scenes.js) ================= */
+body{position:relative}
+#x3d{position:absolute;inset:0;z-index:1;overflow:clip;pointer-events:none}
+#x3d canvas{position:absolute;left:0;top:0;display:block}
+.x{position:relative;overflow:clip;--hv:min(100svh,1100px)}
+.x-stage{position:absolute;inset:0;pointer-events:none}
+.x-in{position:relative;z-index:2}
+.x h1,.x h2,.x-big{font-family:"Space Grotesk",Inter,sans-serif;font-weight:700;letter-spacing:-.055em;line-height:.9;margin:0}
+html:not(.has3d) .x-slot,html:not(.has3d) .x-pile{display:none}
+.js-anim .x-r[data-r]{rotate:none;translate:0 60px}
+.js-anim .x-r[data-r].in{rotate:none;translate:0 0}
+
+/* 1 hero */
+#top.x{isolation:auto;display:block;padding:0;min-height:max(560px,calc(100svh - 69px));height:calc(100svh - 69px);max-height:980px;background:linear-gradient(180deg,light-dark(#cfc3ff,#24135e),light-dark(#e7f9ef,#0c2a20) 78%,light-dark(#d3f6e4,#0a1d16))}
+#top .x-in{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:clamp(110px,25vh,230px) 16px clamp(70px,13vh,120px)}
+#top h1{font-size:clamp(38px,min(5.6vw,10.4vh),92px);max-width:17ch;line-height:.95}
+.x-rot{height:1.35em;overflow:hidden;font:700 clamp(18px,min(2vw,3.6vh),28px)/1.35 "Space Grotesk",sans-serif;margin:clamp(12px,2.4vh,24px) 0 clamp(14px,2.8vh,28px)}
+.x-rot span{display:inline-block}
+.x-rot b{color:var(--vio)}
+.x-rot b.go{animation:rotIn .55s var(--ease)}
+@keyframes rotIn{from{opacity:0;translate:0 .9em}}
+.x-rot b{display:inline-block}
+#top .cta{justify-content:center}
+
+/* 2 pick ring */
+.x-pin{position:relative;height:250svh}
+.x-stick{position:sticky;top:0;height:100svh;overflow:clip;display:grid;place-items:center;padding-top:60px;background:var(--bg)}
+#pickHead{text-align:center;will-change:transform}
+#pickHead h2{font-size:clamp(54px,min(10.5vw,20vh),168px)}
+#pickCap{display:inline-block;margin:clamp(14px,3vh,28px) 0 0;padding:9px 18px;border-radius:40px;background:var(--ink);color:var(--bg);font-weight:600;font-size:clamp(14px,1.3vw,17px)}
+html:not(.has3d) .x-pin,html:not(.has3d) .x-stick{height:auto}
+html:not(.has3d) .x-stick{padding:80px 16px 20px}
+
+/* 3 crew */
+#crew{background:light-dark(#eafaf2,#0f2a20)}
+#crew .x-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:max(600px,var(--hv));pointer-events:none}
+#crew .x-in button,#crew .x-in a{pointer-events:auto}
+.crew-r{display:flex;flex-direction:column;justify-content:center;padding:82px max(4vw,16px) 24px clamp(16px,3vw,48px)}
+.crew-r h2{font:700 clamp(18px,1.7vw,24px)/1.2 "Space Grotesk",sans-serif;letter-spacing:-.02em}
+#crewSlot{height:clamp(130px,28vh,330px);width:min(100%,460px);margin:0}
+#crewName{font-size:clamp(60px,min(9.6vw,20vh),156px);color:var(--vio);white-space:nowrap;padding-bottom:.08em}
+#crewText{font-size:clamp(17px,1.5vw,21px);max-width:34ch;margin:6px 0 14px}
+.x-chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.x-chips button{border:2px solid color-mix(in srgb,var(--ink) 22%,transparent);background:transparent;color:var(--ink);border-radius:40px;padding:9px 16px;min-height:44px;font:600 15px Inter,sans-serif;cursor:pointer;transition:background .25s,color .25s}
+.x-chips button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.x-chips button:focus-visible,.x-q button:focus-visible{outline:3px solid var(--green);outline-offset:3px}
+.go-up{animation:goUp .6s var(--ease)}
+@keyframes goUp{from{opacity:0;translate:0 40px}}
+
+/* 4 prices */
+#prices{background:#5b3fd6;color:#fff}
+#prices .x-in{display:flex;flex-direction:column;min-height:max(620px,var(--hv));padding:clamp(84px,13vh,130px) max(4vw,16px) 0}
+#prices h2{font-size:clamp(60px,min(13vw,24vh),210px)}
+#priceRow{flex:1;display:grid;grid-template-columns:1fr 1.15fr 1.5fr;gap:clamp(12px,2.5vw,40px);margin-top:clamp(14px,3vh,32px)}
+#priceRow>div{display:flex;flex-direction:column}
+#priceRow a{color:inherit;text-decoration:none;font:700 clamp(22px,2.7vw,42px)/1.05 "Space Grotesk",sans-serif;letter-spacing:-.04em}
+#priceRow a:hover b{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:5px}
+#priceRow a span{font-weight:500;margin-left:.2em;white-space:nowrap}
+#priceRow small{font-size:.42em;letter-spacing:0;margin-left:.15em}
+#priceRow p{margin:8px 0 0;font-size:15px;max-width:34ch;color:#eee9ff}
+#priceRow .x-slot{flex:1;min-height:150px}
+
+/* 5 questions */
+#faq{background:var(--bg)}
+#faq .x-in{height:100%;width:100%;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px;padding:24px max(4vw,16px) clamp(20px,4vh,44px)}
+.faq-l{display:flex;flex-direction:column;justify-content:space-between;gap:16px}
+.x-q{display:grid;justify-items:start;gap:2px}
+.x-q button{all:unset;cursor:pointer;font:700 clamp(22px,min(2.9vw,5.4vh),44px)/1.18 "Space Grotesk",sans-serif;letter-spacing:-.035em;color:color-mix(in srgb,var(--ink) 58%,var(--bg));transition:color .35s;min-height:36px}
+.x-q button[aria-pressed=true]{color:var(--ink)}
+.faq-a{display:flex;align-items:flex-end;gap:clamp(14px,2vw,30px);flex-wrap:wrap}
+#faqBig{font-size:clamp(84px,min(17vw,33vh),280px);color:var(--vio);white-space:nowrap}
+#faqBig.long{font-size:clamp(58px,min(11vw,24vh),190px)}
+#faqTxt{font-size:clamp(16px,1.4vw,20px);max-width:28ch;margin:0 0 .9em}
+#faq .x-pin{height:320svh}
+#faqSlot{align-self:center;height:min(62vh,540px)}
+
+/* 6 finale */
+#finale{background:linear-gradient(180deg,light-dark(#cfc3ff,#24135e),light-dark(#e7f9ef,#0c2a20))}
+#finale .x-in{min-height:max(600px,var(--hv));display:flex;flex-direction:column;align-items:center;text-align:center;padding:clamp(84px,13vh,130px) 0 clamp(18px,4vh,40px)}
+#finale h2{font-size:clamp(40px,min(6.6vw,12vh),104px);padding:0 16px;max-width:15ch;line-height:.95}
+#finale .btn{margin-top:clamp(16px,3vh,30px)}
+#endPile{flex:1;width:100%;min-height:290px;display:flex;align-items:flex-end;justify-content:center}
+#endSlot{width:min(92vw,1240px);height:clamp(90px,26vh,270px)}
+
+@media(max-width:780px){
+#top.x{height:calc(100svh - 69px);min-height:600px}
+#top .x-in{padding:clamp(150px,27vh,220px) 16px 92px}
+#top h1{font-size:clamp(35px,10.6vw,54px)}
+.x-pin{height:210svh}
+#pickHead h2{font-size:clamp(50px,15.5vw,92px)}
+#crew .x-in{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(300px,44svh)}
+.crew-r{order:-1;padding:84px 16px 0}
+#crewSlot{height:170px}
+#crewName{font-size:clamp(60px,19vw,100px)}
+#prices h2{font-size:clamp(58px,17.5vw,110px)}
+#priceRow{grid-template-columns:minmax(0,1fr);gap:0}
+#priceRow>div{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:center;gap:10px;border-top:2px solid rgba(255,255,255,.28)}
+#priceRow a{font-size:25px}#priceRow a span{display:block;margin:2px 0 0}
+#priceRow .x-slot{height:168px;min-height:0}
+#faq .x-in{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(120px,1fr);padding-top:14px}
+.faq-l{gap:22px}
+#faqBig{font-size:clamp(84px,30vw,150px)}#faqBig.long{font-size:clamp(54px,17vw,96px)}
+#faqSlot{height:100%;min-height:0}
+#faq .x-pin{height:260svh}
+#finale .x-in{min-height:500px}
+}
+html:not(.has3d) #crew .x-in{grid-template-columns:minmax(0,1fr);grid-template-rows:auto;min-height:0;max-width:900px;margin:0 auto}
+html:not(.has3d) #prices .x-in,html:not(.has3d) #finale .x-in{min-height:0;padding-bottom:clamp(56px,9vh,96px)}
+html:not(.has3d) #faq .x-pin,html:not(.has3d) #services .x-pin{height:auto}
+html:not(.has3d) #faq .x-in{grid-template-columns:minmax(0,1fr)}
+html:not(.has3d) #pickCap{display:none}
+html:not(.has3d) #priceRow>div{padding:16px 0}
+@media(prefers-reduced-motion:reduce){.x-rot b.go,.go-up{animation:none}}
 </style>
 
 <div class="sp" id="splash" role="status" aria-label="Loading PixelNest Digital">
@@ -675,6 +766,8 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--green);b
 {
   const root=document.documentElement,sp=document.getElementById("splash");
   root.classList.add("splashing");
+  {const c=navigator.connection||{};let gl=false;try{gl=!!document.createElement("canvas").getContext("webgl2")}catch(e){}
+  if(gl&&!c.saveData&&!/2g/.test(c.effectiveType||"")&&!(navigator.deviceMemory<3))root.classList.add("has3d")}
   let rm=false;try{rm=matchMedia("(prefers-reduced-motion: reduce)").matches}catch(e){}
   if(!rm)root.classList.add("js-anim");
   setTimeout(()=>{if(!window.__pnMotion)root.classList.remove("js-anim")},12000);
@@ -731,64 +824,29 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--green);b
   <div class="mnav" id="mnav" hidden><a href="#services">Services</a><a href="#process">Process</a><a href="#work">Work</a><a href="#packages">Packages</a><a href="#contact">Contact</a></div>
 </header>
 
-<section class="band" id="top">
-  <div class="aura" aria-hidden="true"></div>
-  <div class="hero3d" id="hero3d" aria-hidden="true"></div>
-  <div class="wrap hero">
-    <div>
-      <div class="eyebrow" data-h style="--d:.05s"><i></i>Digital growth agency<span class="loc">&nbsp;· Bhubaneswar</span></div>
-      <h1>We grow your brand on <span class="g">social media</span> and build your <span class="v">website</span>.</h1>
-      <p class="intro" data-h style="--d:.75s">One team for Reels, posts and page management, and for websites that turn visitors into customers. You focus on your business. We handle being online.</p>
-      <div class="cta" data-h style="--d:.95s"><a class="btn mag" href="#contact">Book a free call <span class="arr">→</span></a><a class="btn ghost mag" href="#services">Explore our services</a></div>
-    </div>
-    <div class="stage" aria-hidden="true"><div class="stage3d" id="stage3d">
-      <div class="blob b1"></div><div class="blob b2"></div>
-      <div class="browser">
-        <div class="bar"><i></i><i></i><i></i><span>pixelnest.in</span></div>
-        <div class="site">
-          <div class="blk nav1"></div>
-          <div class="blk hero1"></div>
-          <div class="blk t1"></div>
-          <div class="blk t2"></div>
-          <div class="cards3"><div class="blk"></div><div class="blk"></div><div class="blk"></div></div>
-          <div class="blk btn1"></div>
-        </div>
-      </div>
-      <div class="phone"><div class="screen">
-        <div class="prog"><i></i></div>
-        <div class="hook"><span>3 hooks</span><span>that stop</span><span>the scroll</span></div>
-        <div class="heart"></div><div class="heart h2"></div><div class="heart h3"></div>
-        <div class="side"><i></i><i></i><i></i></div>
-        <div class="cap"><b>@pix_<wbr>elnestdigital</b><br>Save this for your next Reel</div>
-      </div></div>
-      <div class="chip c1"><b></b>Reel scheduled for 7 PM</div>
-      <div class="chip c2"><b></b>Website is live</div>
-    </div></div>
+<div id="x3d" aria-hidden="true"></div>
+<section class="x" id="top">
+  <div class="x-stage" id="st-hero" aria-hidden="true"></div>
+  <div class="x-in">
+    <h1>We grow your brand on <span class="g">social media</span> and build your <span class="v">website</span>.</h1>
+    <p class="x-rot" data-h style="--d:.75s"><b id="rot">We shoot it.</b> <span>You run your business.</span></p>
+    <div class="cta" data-h style="--d:.95s"><a class="btn mag" href="#contact">Book a free call <span class="arr">→</span></a><a class="btn ghost mag" href="#services">Explore our services</a></div>
   </div>
-  <a class="scrollcue" href="#services" aria-label="Scroll to services"><i></i>Scroll</a>
 </section>
 
 <div class="mqwrap" aria-hidden="true"><div class="marquee"><div class="track" id="track"></div></div></div>
 
-<section class="crew" id="crew" aria-label="Meet the PixelNest crew">
-  <div class="crew-sky" aria-hidden="true"><i></i><i></i><i></i></div>
-  <div class="crew-in">
-    <h2 class="mega">Meet the crew.</h2>
-    <p class="crew-sub">Five little helpers. One job each: getting your business seen.</p>
-    <div class="crew3d" id="crew3d" aria-hidden="true"></div>
-    <p class="crew-cap" id="crewCap" aria-live="polite"><b>Tap a helper</b> to see what they do.</p>
-    <div class="crew-btns" id="crewBtns" role="group" aria-label="What each helper does">
-      <button type="button" data-i="0" style="--c:#ff6b3d"><i><s></s><s></s></i>Reels</button>
-      <button type="button" data-i="1" style="--c:var(--green)"><i><s></s><s></s></i>Posts</button>
-      <button type="button" data-i="2" style="--c:var(--vio)"><i><s></s><s></s></i>Website</button>
-      <button type="button" data-i="3" style="--c:#ffc53d"><i><s></s><s></s></i>Replies</button>
-      <button type="button" data-i="4" style="--c:#ff5fa2"><i><s></s><s></s></i>Growth</button>
+<section class="x" id="services">
+<div class="x-pin" id="pickPin">
+  <div class="x-stick">
+    <div class="x-stage" id="st-pick" aria-hidden="true"></div>
+    <div class="x-in" id="pickHead">
+      <h2>Pick what<br>you need.</h2>
+      <p id="pickCap" aria-hidden="true">Tap anything. We do it.</p>
     </div>
-    <a class="btn" href="#contact">Put the crew to work</a>
   </div>
-</section>
-
-<section class="band" id="services">
+</div>
+<div class="band">
   <div class="wrap">
     <h2 class="mega m2">Two services. One team.</h2>
     <p class="intro">Take just one, or combine both. Your Instagram and your website will look and sound like the same brand.</p>
@@ -826,6 +884,24 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--green);b
       </div>
     </div>
   </div>
+</div>
+</section>
+
+<section class="x" id="crew">
+  <div class="x-stage" id="st-crew" aria-hidden="true"></div>
+  <div class="x-in">
+    <div class="x-pile" id="crewPile" aria-hidden="true"></div>
+    <div class="crew-r">
+      <h2>Meet the crew. Everyone has a job.</h2>
+      <div class="x-slot" id="crewSlot" aria-hidden="true"></div>
+      <div aria-live="polite">
+        <div class="x-big" id="crewName">Reels</div>
+        <p id="crewText">Edits your clips with hooks and captions that stop the scroll.</p>
+      </div>
+      <div class="x-chips" id="crewChips" role="group" aria-label="Choose a helper"></div>
+      <div><a class="btn" href="#contact">Put the crew to work</a></div>
+    </div>
+  </div>
 </section>
 
 <section class="band" id="process" style="background:var(--mist)">
@@ -847,7 +923,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--green);b
     <h2 class="mega m2">Recent work</h2>
     <p class="intro">Feeds, Reels and websites, made to fit each brand.</p>
     <div class="reelfeat">
-      <div class="rphone" id="reelPhone" role="button" tabindex="0" aria-label="Play the Reel full screen">
+      <div class="cphone" id="reelPhone" role="button" tabindex="0" aria-label="Play the Reel full screen">
         <video id="cafeReel" src="media/cafe-reel.mp4" poster="media/cafe-reel-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Sample cafe Reel shot by PixelNest Digital"></video>
         <button class="snd" id="reelSnd" type="button" aria-label="Turn sound on">🔇 Tap for sound</button>
         <span class="zoomhint" aria-hidden="true" title="Tap to enlarge">⤢</span>
@@ -875,9 +951,21 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--green);b
   </div>
 </section>
 
+<section class="x" id="prices" aria-label="Social media plans at a glance">
+  <div class="x-stage" id="st-price" aria-hidden="true"></div>
+  <div class="x-in">
+    <h2 class="x-r">How much?</h2>
+    <div id="priceRow">
+      <div><div class="x-r"><a href="#packages" data-plan><b>Starter</b> <span>₹4,999<small>/month</small></span></a><p>8 posts and 2 Reels a month. For small shops getting noticed.</p></div><div class="x-slot" aria-hidden="true"></div></div>
+      <div><div class="x-r"><a href="#packages" data-plan><b>Growth</b> <span>₹9,999<small>/month</small></span></a><p>12 posts, 6 Reels, Stories and replies. For cafés, salons, clinics and gyms.</p></div><div class="x-slot" aria-hidden="true"></div></div>
+      <div><div class="x-r"><a href="#packages" data-plan><b>Premium</b> <span>₹17,999<small>/month</small></span></a><p>15 posts, 10 Reels, daily Stories, an on-site shoot and ads. The whole crew.</p></div><div class="x-slot" aria-hidden="true"></div></div>
+    </div>
+  </div>
+</section>
+
 <section class="band" id="packages" style="background:var(--vmist)">
   <div class="wrap">
-    <h2 class="mega m2">How much?</h2>
+    <h2>Packages &amp; pricing</h2>
     <p class="intro">Simple, affordable plans for businesses in Bhubaneswar and across Odisha. Every plan starts with a free call.</p>
     <div class="tabs" role="tablist" aria-label="Package type">
       <button class="tab" role="tab" id="tab-social" aria-controls="pk-social" aria-selected="false" data-tab="social">Social media</button>
@@ -944,13 +1032,30 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--green);b
       <div><span class="wi" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg></span><h3>Easy to reach</h3><p>Talk to us directly on WhatsApp. No ticket systems.</p></div>
       <div><span class="wi" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 5h10M7 9h10M7 5c5 0 7 2 7 4s-2 4-7 4l7 7"/></svg></span><h3>Affordable plans</h3><p>Prices made for local businesses, with a launch offer for our first 5 clients.</p></div>
     </div>
-    <h3 class="mega m2" style="margin-top:clamp(48px,7vw,96px)">Questions?</h3>
-    <div class="faq">
-      <details class="qa"><summary>Do I need both services?<span class="pm" aria-hidden="true"></span></summary><div class="qa-b"><p>No. Many clients start with one, and we can add the other later.</p></div></details>
-      <details class="qa"><summary>How long does a website take?<span class="pm" aria-hidden="true"></span></summary><div class="qa-b"><p>Usually 1 to 3 weeks, depending on the number of pages and features.</p></div></details>
-      <details class="qa"><summary>Do I need to shoot the videos myself?<span class="pm" aria-hidden="true"></span></summary><div class="qa-b"><p>You can send us raw clips from your phone, and we guide you on what to shoot.</p></div></details>
-      <details class="qa"><summary>Can you fix my existing website?<span class="pm" aria-hidden="true"></span></summary><div class="qa-b"><p>Yes. We redesign old sites and keep your domain.</p></div></details>
+  </div>
+</section>
+
+<section class="x" id="faq" aria-label="Common questions">
+<div class="x-pin" id="faqPin">
+  <div class="x-stick">
+    <div class="x-stage" id="st-faq" aria-hidden="true"></div>
+    <div class="x-in">
+      <div class="faq-l">
+        <div class="x-q" id="faqQ" role="group" aria-label="Common questions"></div>
+        <div class="faq-a" aria-live="polite"><div class="x-big" id="faqBig">No.</div><p id="faqTxt">Many clients start with one, and we can add the other later.</p></div>
+      </div>
+      <div class="x-slot" id="faqSlot" aria-hidden="true"></div>
     </div>
+  </div>
+</div>
+</section>
+
+<section class="x" id="finale">
+  <div class="x-stage" id="st-end" aria-hidden="true"></div>
+  <div class="x-in">
+    <h2 class="x-r">Your crew is ready. Are you?</h2>
+    <a class="btn x-r" href="#contact">Book a free call <span class="arr">→</span></a>
+    <div class="x-pile" id="endPile" aria-hidden="true"><div id="endSlot"></div></div>
   </div>
 </section>
 
@@ -1133,11 +1238,11 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--green);b
   const split=node=>{[...node.childNodes].forEach(n=>{
     if(n.nodeType===3){const f=document.createDocumentFragment();n.textContent.split(/(\s+)/).forEach(p=>{if(!p)return;if(/^\s+$/.test(p)){f.append(document.createTextNode(p));return}const w=document.createElement("span");w.className="hw";const s=document.createElement("span");s.textContent=p;w.append(s);f.append(w)});n.replaceWith(f)}
     else if(n.nodeType===1&&!n.classList.contains("hw"))split(n)})};
-  const h1=document.querySelector(".hero h1");
+  const h1=document.querySelector("#top h1");
   if(h1){split(h1);h1.querySelectorAll(".hw>span").forEach((s,i)=>s.style.setProperty("--i",i+2))}
 
   /* scroll reveals */
-  const groups=[".band:not(#top) h2",".band:not(#top) .intro",".band .subh",".sv",".wk",".why>div",".qa",".cinfo>div",".contact .btn.wa",".contact form",".pk-notes",".tabs",".note"];
+  const groups=[".x-r",".band:not(#top) h2",".band:not(#top) .intro",".band .subh",".sv",".wk",".why>div",".qa",".cinfo>div",".contact .btn.wa",".contact form",".pk-notes",".tabs",".note"];
   const tagged=new Set();
   groups.forEach(sel=>document.querySelectorAll(sel).forEach(el=>{if(tagged.has(el))return;tagged.add(el);el.setAttribute("data-r","");
     const sib=[...el.parentElement.children].filter(c=>c.matches(sel));const i=sib.indexOf(el);if(i>0)el.style.setProperty("--d",(Math.min(i,6)*.09).toFixed(2)+"s")}));
@@ -1233,266 +1338,38 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--green);b
 }
 </script>
 
-<script type="module">
-/* ---------- hero 3D scene (Three.js), lazy and optional ---------- */
-const host=document.getElementById("hero3d");
-const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
-const conn=navigator.connection||{};
-const weak=conn.saveData||/2g/.test(conn.effectiveType||"")||(navigator.hardwareConcurrency&&navigator.hardwareConcurrency<=2)||(navigator.deviceMemory&&navigator.deviceMemory<3);
-const glOK=()=>{try{const c=document.createElement("canvas");return !!(c.getContext("webgl2")||c.getContext("webgl"))}catch(e){return false}};
-const afterSplash=()=>new Promise(r=>{const idle=()=>("requestIdleCallback"in window)?requestIdleCallback(()=>r(),{timeout:1200}):setTimeout(r,300);
-  if(document.documentElement.classList.contains("ready")||!document.getElementById("splash"))idle();else document.addEventListener("pn:ready",()=>setTimeout(idle,600),{once:true})});
-if(host&&!weak&&glOK()){
-  try{
-    await afterSplash();
-    const THREE=await import("three");
-    const {RoundedBoxGeometry}=await import("three/addons/geometries/RoundedBoxGeometry.js");
-    start(THREE,RoundedBoxGeometry);
-  }catch(e){/* CDN blocked or old browser: the CSS hero stays as it is */}
-}
-
-function start(THREE,RBox){
-  const small=()=>innerWidth<781;
-  let mobile=small();
-  const renderer=new THREE.WebGLRenderer({antialias:!mobile,alpha:true,powerPreference:"low-power"});
-  let dpr=Math.min(devicePixelRatio||1,mobile?1:1.5);renderer.setPixelRatio(dpr);
-  renderer.setClearColor(0x000000,0);
-  host.appendChild(renderer.domElement);
-  const scene=new THREE.Scene();
-  const cam=new THREE.PerspectiveCamera(34,1,.1,100);cam.position.set(0,0,16);
-
-  /* palette taken from the page's own colours (light or dark) */
-  const probe=document.createElement("i");probe.style.display="none";document.body.append(probe);
-  const css=v=>{probe.style.color="var("+v+")";return new THREE.Color(getComputedStyle(probe).color)};
-  let G=css("--green"),V=css("--vio");
-  const dark=()=>matchMedia("(prefers-color-scheme: dark)").matches;
-
-  scene.add(new THREE.HemisphereLight(0xffffff,0x1a1630,1.6));
-  const key=new THREE.DirectionalLight(0xffffff,2.2);key.position.set(5,8,7);scene.add(key);
-  const pg=new THREE.PointLight(G,60,40,1.6);pg.position.set(-7,-4,6);scene.add(pg);
-  const pv=new THREE.PointLight(V,60,40,1.6);pv.position.set(7,5,5);scene.add(pv);
-
-  const phys=(c,o={})=>new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:.22,metalness:.12},o));
-  const mG=phys(G),mV=phys(V),mW=phys(0xf5f6ff,{roughness:.35}),mGlass=phys(V,{transparent:true,opacity:.55,roughness:.1});
-  const center=g=>{g.computeBoundingBox();const c=new THREE.Vector3();g.boundingBox.getCenter(c);g.translate(-c.x,-c.y,-c.z);return g};
-
-  /* heart tile (social / likes) */
-  const heartShape=new THREE.Shape();
-  heartShape.moveTo(0,-.55);heartShape.bezierCurveTo(-.15,-.4,-.75,-.05,-.75,.3);heartShape.bezierCurveTo(-.75,.62,-.42,.78,-.2,.72);heartShape.bezierCurveTo(-.08,.68,0,.58,0,.5);
-  heartShape.bezierCurveTo(0,.58,.08,.68,.2,.72);heartShape.bezierCurveTo(.42,.78,.75,.62,.75,.3);heartShape.bezierCurveTo(.75,-.05,.15,-.4,0,-.55);
-  const extr=(shape,d)=>center(new THREE.ExtrudeGeometry(shape,{depth:d,bevelEnabled:true,bevelSize:.05,bevelThickness:.05,bevelSegments:3,curveSegments:16}));
-  const mkHeartTile=()=>{const g=new THREE.Group();g.add(new THREE.Mesh(new RBox(1.7,1.7,.46,5,.3),mG));const h=new THREE.Mesh(extr(heartShape,.12),mW);h.scale.setScalar(.95);h.position.z=.3;g.add(h);return g};
-  /* play coin (Reels) */
-  const tri=new THREE.Shape();tri.moveTo(-.28,-.38);tri.lineTo(.42,0);tri.lineTo(-.28,.38);tri.closePath();
-  const mkPlay=()=>{const g=new THREE.Group();const c=new THREE.Mesh(new THREE.CylinderGeometry(.9,.9,.32,32),mW);c.rotation.x=Math.PI/2;g.add(c);const t=new THREE.Mesh(extr(tri,.1),mV);t.position.z=.2;g.add(t);return g};
-  /* chat bubble (engagement) */
-  const mkChat=()=>{const g=new THREE.Group();g.add(new THREE.Mesh(new RBox(1.9,1.25,.42,5,.3),mV));const tail=new THREE.Mesh(new THREE.ConeGeometry(.22,.5,16),mV);tail.position.set(-.55,-.72,0);tail.rotation.z=.6;g.add(tail);
-    for(let i=0;i<3;i++){const d=new THREE.Mesh(new THREE.SphereGeometry(.13,20,14),mW);d.position.set((i-1)*.42,0,.24);g.add(d)}return g};
-  /* growth bars */
-  const bars=[];
-  const mkBars=()=>{const g=new THREE.Group();const base=new THREE.Mesh(new RBox(1.9,.14,.9,3,.06),mW);base.position.y=-.8;g.add(base);
-    [.55,.95,1.45].forEach((h,i)=>{const b=new THREE.Mesh(new RBox(.42,1,.42,3,.1),i===2?mG:mV);b.userData.h=h;b.position.set((i-1)*.58,-.73,0);g.add(b);bars.push(b)});return g};
-  /* browser window (websites) */
-  const mkBrowser=()=>{const g=new THREE.Group();g.add(new THREE.Mesh(new RBox(2.3,1.6,.16,4,.12),mGlass));
-    const top=new THREE.Mesh(new RBox(2.3,.3,.18,3,.08),mV);top.position.set(0,.65,.02);g.add(top);
-    [0,1,2].forEach(i=>{const d=new THREE.Mesh(new THREE.SphereGeometry(.06,12,10),mW);d.position.set(-.95+i*.2,.65,.13);g.add(d)});
-    const hero=new THREE.Mesh(new RBox(1.9,.5,.06,2,.04),mG);hero.position.set(0,.15,.1);g.add(hero);
-    [[-.45,.6],[.0,.6],[.45,.6]].forEach(([x])=>{const c=new THREE.Mesh(new RBox(.5,.42,.06,2,.04),mW);c.position.set(x,-.42,.1);g.add(c)});return g};
-  const mkTorus=()=>new THREE.Mesh(new THREE.TorusGeometry(.85,.3,20,56),mG);
-  const mkIco=()=>new THREE.Mesh(new THREE.IcosahedronGeometry(.85,0),phys(V,{flatShading:true}));
-  const mkSphere=m=>new THREE.Mesh(new THREE.SphereGeometry(.32,20,14),m);
-
-  /* layout: x,y are fractions of the visible half-width/height at that depth */
-  const desk=[
-    {f:mkHeartTile,x:.8,y:.62,z:0,s:.95,face:1},{f:mkPlay,x:.84,y:-.6,z:.5,s:.9,face:1},{f:mkChat,x:.42,y:.8,z:-1.5,s:.85,face:1},
-    {f:mkBars,x:.3,y:-.78,z:-.5,s:.95},{f:mkTorus,x:.04,y:.78,z:-3,s:1.25},{f:mkIco,x:-.62,y:-.86,z:-3,s:1},
-    {f:mkBrowser,x:.95,y:.05,z:-7,s:1.1},
-    {f:()=>mkSphere(mG),x:-.55,y:.95,z:-4,s:1},{f:()=>mkSphere(mV),x:.68,y:.02,z:-5,s:1.2},{f:()=>mkSphere(mW),x:-.12,y:-.95,z:-3,s:.8},{f:()=>mkSphere(mV),x:1.05,y:.12,z:-2,s:.7},{f:()=>mkSphere(mG),x:.2,y:.35,z:-7,s:1}
-  ];
-  const mob=[
-    {f:mkHeartTile,x:.78,y:.93,z:-2,s:.5,face:1},{f:mkTorus,x:-.25,y:.97,z:-4,s:.45},{f:mkPlay,x:.82,y:-.47,z:-1,s:.5,face:1},
-    {f:mkBars,x:-.7,y:-.9,z:-1,s:.55},{f:mkChat,x:-.82,y:-.52,z:-3,s:.45,face:1},
-    {f:()=>mkSphere(mV),x:.25,y:.98,z:-4,s:.8},{f:()=>mkSphere(mG),x:-.4,y:-.98,z:-3,s:.7}
-  ];
-  const items=[];const world=new THREE.Group();scene.add(world);
-  (mobile?mob:desk).forEach((d,i)=>{const o=d.f();o.userData={...d,ph:i*1.7,rs:(i%2?1:-1)*(.12+.05*(i%3)),base:new THREE.Vector3(),k:0};world.add(o);items.push(o)});
-
-  /* particles */
-  const N=mobile?90:300,pos=new Float32Array(N*3),col=new Float32Array(N*3);
-  for(let i=0;i<N;i++){pos[i*3]=(Math.random()*2-1)*14;pos[i*3+1]=(Math.random()*2-1)*9;pos[i*3+2]=-Math.random()*10+2;const c=Math.random()<.5?G:V;col[i*3]=c.r;col[i*3+1]=c.g;col[i*3+2]=c.b}
-  const pgeo=new THREE.BufferGeometry();pgeo.setAttribute("position",new THREE.BufferAttribute(pos,3));pgeo.setAttribute("color",new THREE.BufferAttribute(col,3));
-  const pmat=new THREE.PointsMaterial({size:mobile?.07:.06,vertexColors:true,transparent:true,opacity:.85,depthWrite:false,blending:dark()?THREE.AdditiveBlending:THREE.NormalBlending});
-  const points=new THREE.Points(pgeo,pmat);scene.add(points);
-
-  const place=()=>{const a=cam.aspect;items.forEach(o=>{const d=o.userData,hh=Math.tan(THREE.MathUtils.degToRad(cam.fov/2))*(cam.position.z-d.z),hw=hh*a;d.base.set(d.x*hw,d.y*hh,d.z);o.position.copy(d.base)})};
-  const resize=()=>{const w=host.clientWidth,h=host.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();place();if(!running)draw(0)};
-  const ro=new ResizeObserver(resize);ro.observe(host);
-
-  /* colour scheme changes */
-  const recolor=()=>{G=css("--green");V=css("--vio");mG.color.copy(G);mV.color.copy(V);mGlass.color.copy(V);pg.color.copy(G);pv.color.copy(V);pmat.blending=dark()?THREE.AdditiveBlending:THREE.NormalBlending;pmat.needsUpdate=true};
-  matchMedia("(prefers-color-scheme: dark)").addEventListener("change",recolor);
-
-  /* hover: raycast the floating objects */
-  const ray=new THREE.Raycaster(),ndc=new THREE.Vector2(9,9);let hovered=null;
-  host.parentElement.addEventListener("pointermove",e=>{const r=host.getBoundingClientRect();ndc.set((e.clientX-r.left)/r.width*2-1,-((e.clientY-r.top)/r.height*2-1))},{passive:true});
-  host.parentElement.addEventListener("pointerleave",()=>ndc.set(9,9));
-
-  let running=false,visible=true,t0=performance.now(),born=0,px=0,py=0;
-  const P=window.__pnPointer||{x:0,y:0};
-  const draw=t=>{
-    const s=t/1000;
-    px+=(P.x-px)*.05;py+=(P.y-py)*.05;
-    world.rotation.y=px*.22;world.rotation.x=-py*.12;
-    const sc=Math.min(1,scrollY/Math.max(1,host.clientHeight));world.position.y=sc*2.2;
-    if(!reduce&&!mobile){ray.setFromCamera(ndc,cam);const hit=ray.intersectObjects(items,true)[0];let top=hit?hit.object:null;while(top&&!items.includes(top))top=top.parent;hovered=top}
-    items.forEach((o,i)=>{const d=o.userData;
-      const grow=reduce?1:Math.min(1,Math.max(0,(s-born-i*.12)/1.1));const e=grow<1?1-Math.pow(1-grow,3)*Math.cos(grow*4):1;
-      d.k+=((o===hovered?1:0)-d.k)*.08;
-      o.scale.setScalar(d.s*Math.max(0,e)*(1+d.k*.18));
-      o.position.x=d.base.x+px*(d.z+6)*.06;
-      o.position.y=d.base.y+(reduce?0:Math.sin(s*.8+d.ph)*.22)+py*(d.z+6)*.04;
-      o.rotation.x=reduce?.2:Math.sin(s*.5+d.ph)*(d.face?.22:.35)+(d.face?.05:.2);
-      o.rotation.y=reduce?-.3:d.face?Math.sin(s*.45+d.ph)*.55-.25+d.k*Math.sin(s*3)*.6:s*d.rs*(1+d.k*6)+d.ph;
-      o.rotation.z=reduce?0:Math.cos(s*.4+d.ph)*.12;});
-    bars.forEach((b,i)=>{const h=b.userData.h*(reduce?1:.75+.25*Math.sin(s*1.4+i));b.scale.y=h;b.position.y=-.73+h/2});
-    points.rotation.y=s*.015;points.position.y=reduce?0:Math.sin(s*.2)*.3;
-    renderer.render(scene,cam);
-  };
-  /* frame budget: mobile 30fps; auto-lower quality, then switch off, if the device struggles */
-  let last=0,acc=0,frames=0,level=0,dead=false;const minGap=mobile?32:0;
-  const kill=()=>{dead=true;running=false;host.classList.remove("on");setTimeout(()=>{renderer.dispose();renderer.domElement.remove()},1500)};
-  const loop=t=>{if(!running)return;requestAnimationFrame(loop);
-    const dt=t-last;if(dt<minGap)return;last=t;draw(t-t0);
-    if(frames<90&&dt<500){frames++;acc+=dt;if(frames===45||frames===90){const avg=acc/45;acc=0;
-      if(avg>(mobile?45:28)){if(level===0){level=1;dpr=Math.max(.75,dpr*.66);renderer.setPixelRatio(dpr);points.visible=false;resize();frames=45}else kill()}}}};
-  const play=()=>{if(dead||running||reduce||!visible||document.hidden)return;running=true;last=performance.now();requestAnimationFrame(loop)};
-  const pause=()=>{running=false};
-  new IntersectionObserver(([e])=>{visible=e.isIntersecting;visible?play():pause()}).observe(host);
-  document.addEventListener("visibilitychange",()=>document.hidden?pause():play());
-  const go=async()=>{resize();try{if(renderer.compileAsync)await renderer.compileAsync(scene,cam)}catch(e){}born=(performance.now()-t0)/1000;host.classList.add("on");if(reduce)draw(99999);else play()};
-  if(document.documentElement.classList.contains("ready")||!document.getElementById("splash"))go();else document.addEventListener("pn:ready",go,{once:true});
-  addEventListener("pagehide",()=>{pause();ro.disconnect();renderer.dispose();scene.traverse(o=>{if(o.geometry)o.geometry.dispose()});[mG,mV,mW,mGlass,pmat].forEach(m=>m.dispose())});
+<script>
+/* ---------- scene text and controls: these work with or without the 3D ---------- */
+{
+  const $=id=>document.getElementById(id),fire=(n,d)=>dispatchEvent(new CustomEvent(n,{detail:d}));
+  const calm=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const again=(el,c)=>{el.classList.remove(c);void el.offsetWidth;el.classList.add(c)};
+  /* hero: what we do, one line at a time */
+  const lines=["We shoot it.","We edit it.","We post it.","We build it.","We reply to it.","We grow it."],rot=$("rot");let r=0;
+  if(!calm)setInterval(()=>{if(document.hidden||scrollY>innerHeight)return;rot.textContent=lines[r=(r+1)%lines.length];again(rot,"go")},2200);
+  /* crew */
+  const JOB=[["Reels","Edits your clips with hooks and captions that stop the scroll."],["Posts","Designs posts and carousels in your brand's own style."],["Websites","Builds fast, mobile-friendly sites that bring you enquiries."],["Replies","Answers comments and messages, so no customer is left waiting."],["Growth","Tracks your reach every month and does more of what works."]];
+  const chips=$("crewChips");let cur=0;
+  JOB.forEach(([n],i)=>{const b=document.createElement("button");b.type="button";b.textContent=n;b.setAttribute("aria-pressed",String(!i));b.onclick=()=>window.__pnCrew(i);chips.append(b)});
+  window.__pnCrew=i=>{cur=i;[...chips.children].forEach((b,k)=>b.setAttribute("aria-pressed",String(k===i)));$("crewName").textContent=JOB[i][0];$("crewText").textContent=JOB[i][1];again($("crewName"),"go-up");fire("x:crew",i)};
+  /* questions: scrolling moves through them, clicking jumps */
+  const QA=[["Do I need both services?","No.","Many clients start with one, and we can add the other later.","no"],["How long does a website take?","1–3 weeks.","It depends on the number of pages and features.","wait"],["Do I have to shoot the videos myself?","No.","Send raw clips from your phone and we'll guide you on what to film. On-site shoots are available too.","no"],["Can you fix my existing website?","Yes.","We redesign old sites and keep your domain.","yes"]];
+  const list=$("faqQ"),pin=$("faqPin"),big=$("faqBig");let q=-1;
+  const show=i=>{if(i===q)return;q=i;[...list.children].forEach((b,k)=>b.setAttribute("aria-pressed",String(k===i)));big.textContent=QA[i][1];big.classList.toggle("long",QA[i][1].length>5);$("faqTxt").textContent=QA[i][2];again(big,"go-up");fire("x:faq",QA[i][3])};
+  const span=()=>pin.offsetHeight-innerHeight;
+  QA.forEach(([t],i)=>{const b=document.createElement("button");b.type="button";b.textContent=t;b.onclick=()=>{if(span()<200)return show(i);scrollTo({top:pin.getBoundingClientRect().top+scrollY+span()*(i+.5)/QA.length,behavior:calm?"auto":"smooth"})};list.append(b)});
+  show(0);
+  addEventListener("scroll",()=>{const s=span();if(s<200)return;const p=-pin.getBoundingClientRect().top/s;if(p>-.5&&p<1.5)show(Math.max(0,Math.min(QA.length-1,Math.floor(p*QA.length))))},{passive:true});
+  /* price names open the social media plans */
+  document.querySelectorAll("[data-plan]").forEach(a=>a.addEventListener("click",()=>$("tab-social").click()));
 }
 </script>
 <script type="module">
-/* ---------- "Meet the crew": five 3D helpers, one per service (Three.js, lazy) ---------- */
-const host=document.getElementById("crew3d"),cap=document.getElementById("crewCap"),btns=[...document.querySelectorAll("#crewBtns button")];
-const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
-const TXT=[["Reels","I edit Reels with hooks and captions that stop the scroll."],["Posts","I design posts and carousels in your brand's style."],["Website","I build fast, mobile-friendly websites that bring you enquiries."],["Replies","I answer comments and messages so no customer is left waiting."],["Growth","I track your reach every month and do more of what works."]];
-let jump=()=>{};
-const pick=i=>{btns.forEach((b,k)=>b.setAttribute("aria-pressed",String(k===i)));const b=document.createElement("b");b.textContent=TXT[i][0]+": ";cap.replaceChildren(b,TXT[i][1]);jump(i)};
-btns.forEach((b,i)=>{b.setAttribute("aria-pressed","false");b.addEventListener("click",()=>pick(i))});
-
-const conn=navigator.connection||{};
-const weak=conn.saveData||/2g/.test(conn.effectiveType||"")||(navigator.deviceMemory&&navigator.deviceMemory<3);
-const glOK=()=>{try{return !!document.createElement("canvas").getContext("webgl2")}catch(e){return false}};
-if(host&&!weak&&glOK()){
-  const near=new IntersectionObserver(async([e])=>{
-    if(!e.isIntersecting)return;near.disconnect();
-    try{
-      const THREE=await import("three");
-      const {RoundedBoxGeometry}=await import("three/addons/geometries/RoundedBoxGeometry.js");
-      const {RoomEnvironment}=await import("three/addons/environments/RoomEnvironment.js");
-      crew(THREE,RoundedBoxGeometry,RoomEnvironment);
-    }catch(err){/* no 3D: the buttons still explain each job */}
-  },{rootMargin:"500px"});
-  near.observe(document.getElementById("crew"));
-}
-
-function crew(THREE,RBox,Room){
-  host.classList.add("on");
-  const mobile=innerWidth<781;
-  const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true,powerPreference:"low-power"});
-  renderer.setPixelRatio(Math.min(devicePixelRatio||1,mobile?1.5:2));
-  renderer.toneMapping=THREE.NeutralToneMapping;
-  host.appendChild(renderer.domElement);
-  const scene=new THREE.Scene();
-  const pm=new THREE.PMREMGenerator(renderer);scene.environment=pm.fromScene(new Room(),.04).texture;scene.environmentIntensity=.75;pm.dispose();
-  const cam=new THREE.PerspectiveCamera(30,1,.1,100);
-  const key=new THREE.DirectionalLight(0xffffff,1.8);key.position.set(3,6,6);scene.add(key);
-
-  const probe=document.createElement("i");probe.style.display="none";document.body.append(probe);
-  const css=v=>{probe.style.color=v;return new THREE.Color(getComputedStyle(probe).color)};
-  const colors=["#ff6b3d","var(--green)","var(--vio)","#ffc53d","#ff5fa2"].map(css);probe.remove();
-
-  const M=(c,o={})=>new THREE.MeshStandardMaterial({color:c,roughness:.32,metalness:.02,...o});
-  const ink=M(0x1b1530,{roughness:.2}),white=M(0xffffff,{roughness:.4}),blush=M(0xff8fa8,{roughness:.8});
-  const bodyGeo=new RBox(1.25,1.25,1.15,6,.36),eyeGeo=new THREE.CapsuleGeometry(.075,.17,6,14);
-  const smileGeo=new THREE.TorusGeometry(.11,.028,8,18,Math.PI),cheekGeo=new THREE.SphereGeometry(.075,14,10);
-  /* soft fake shadow */
-  const sc=document.createElement("canvas");sc.width=sc.height=128;const sx=sc.getContext("2d"),gr=sx.createRadialGradient(64,64,4,64,64,62);
-  gr.addColorStop(0,"rgba(20,10,50,.42)");gr.addColorStop(1,"rgba(20,10,50,0)");sx.fillStyle=gr;sx.fillRect(0,0,128,128);
-  const shTex=new THREE.CanvasTexture(sc),shGeo=new THREE.PlaneGeometry(1.9,.62);
-
-  const shape=(fn)=>{const s=new THREE.Shape();fn(s);const g=new THREE.ExtrudeGeometry(s,{depth:.12,bevelEnabled:true,bevelSize:.03,bevelThickness:.03,bevelSegments:3,curveSegments:14});g.center();return g};
-  const heart=shape(s=>{s.moveTo(0,-.3);s.bezierCurveTo(-.08,-.22,-.41,-.03,-.41,.16);s.bezierCurveTo(-.41,.36,-.13,.44,0,.27);s.bezierCurveTo(.13,.44,.41,.36,.41,.16);s.bezierCurveTo(.41,-.03,.08,-.22,0,-.3)});
-  const tri=shape(s=>{s.moveTo(-.2,-.27);s.lineTo(.3,0);s.lineTo(-.2,.27);s.closePath()});
-  const icon=i=>{const g=new THREE.Group(),add=(geo,m,x=0,y=0,z=0)=>{const o=new THREE.Mesh(geo,m);o.position.set(x,y,z);g.add(o);return o};
-    if(i===0)add(tri,white);
-    if(i===1)add(heart,white);
-    if(i===2){add(new RBox(.9,.62,.12,3,.06),white);add(new RBox(.9,.14,.14,2,.05),ink,0,.24,.01);add(new RBox(.6,.12,.06,2,.03),M(colors[2]),0,.02,.07);add(new RBox(.4,.08,.06,2,.03),M(colors[1]),0,-.16,.07)}
-    if(i===3){add(new RBox(.86,.54,.16,4,.14),white);const t=add(new THREE.ConeGeometry(.1,.22,12),white,-.22,-.32);t.rotation.z=2.6;[-.2,0,.2].forEach(x=>add(new THREE.SphereGeometry(.055,12,10),ink,x,0,.1))}
-    if(i===4)[.2,.36,.54].forEach((h,k)=>add(new RBox(.2,h,.2,2,.05),k===2?M(colors[1]):white,(k-1)*.27,h/2-.28));
-    return g};
-
-  const folk=colors.map((c,i)=>{
-    const root=new THREE.Group(),body=new THREE.Group(),face=new THREE.Group();
-    body.add(new THREE.Mesh(bodyGeo,M(c)));
-    const eyes=[-.22,.22].map(x=>{const e=new THREE.Mesh(eyeGeo,ink);e.position.set(x,.1,0);face.add(e);return e});
-    const sm=new THREE.Mesh(smileGeo,ink);sm.rotation.z=Math.PI;sm.position.y=-.12;face.add(sm);
-    [-.4,.4].forEach(x=>{const k=new THREE.Mesh(cheekGeo,blush);k.scale.z=.35;k.position.set(x,-.1,-.02);face.add(k)});
-    face.position.z=.575;body.add(face);
-    const ic=icon(i);ic.position.y=1.12;body.add(ic);
-    const sh=new THREE.Mesh(shGeo,new THREE.MeshBasicMaterial({map:shTex,transparent:true,depthWrite:false}));sh.position.set(0,-.72,.1);
-    root.add(body,sh);scene.add(root);
-    return {root,body,face,eyes,ic,sh,i,ph:i*1.3,blink:1+Math.random()*4,jt:9,rx:0,ry:0,x:0,y:0,s:1};
-  });
-  jump=i=>{folk[i].jt=0;if(!running)draw(0)};
-
-  const layout=()=>{const w=host.clientWidth,h=host.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);cam.aspect=w/h;
-    const two=cam.aspect<1.5; /* narrow phones: 3 on top, 2 below */
-    folk.forEach((f,i)=>{if(two){const top=i<3;f.x=top?(i-1)*1.75:(i-3.5)*1.75;f.y=top?1.15:-1.35}else{f.x=(i-2)*1.72;f.y=0}});
-    const hw=two?2.75:4.6,hh=two?2.75:1.55,t=Math.tan(THREE.MathUtils.degToRad(15));
-    cam.position.set(0,two?.35:.55,Math.max(hh/t,hw/(t*cam.aspect)));cam.lookAt(0,two?.1:.25,0);cam.updateProjectionMatrix();if(!running)draw(0)};
-
-  /* pointer: helpers look at it; hover or tap makes them jump */
-  const ray=new THREE.Raycaster(),ndc=new THREE.Vector2(9,9),look=new THREE.Vector3(0,0,6);let hot=null;
-  const aim=e=>{const r=host.getBoundingClientRect();ndc.set((e.clientX-r.left)/r.width*2-1,-((e.clientY-r.top)/r.height*2-1));};
-  const hitTest=()=>{ray.setFromCamera(ndc,cam);const h=ray.intersectObjects(folk.map(f=>f.body),true)[0];if(!h)return null;let o=h.object;while(o&&!folk.some(f=>f.body===o))o=o.parent;return folk.find(f=>f.body===o)||null};
-  document.getElementById("crew").addEventListener("pointermove",aim,{passive:true});
-  host.addEventListener("pointerdown",e=>{aim(e);const f=hitTest();if(f)pick(f.i)});
-
-  let running=false,visible=false,born=0,last=0,slow=0,n=0;
-  const {damp}=THREE.MathUtils;
-  const draw=dt=>{
-    const s=performance.now()/1000;
-    if(!mobile){const f=Math.abs(ndc.x)<=1&&Math.abs(ndc.y)<=1?hitTest():null;if(f!==hot){hot=f;host.style.cursor=f?"pointer":"";if(f&&f.jt>1)f.jt=0}}
-    look.set(Math.max(-1.4,Math.min(1.4,ndc.x))*cam.position.z*.27*cam.aspect,Math.max(-1.4,Math.min(1.4,ndc.y))*2,5);
-    if(ndc.x>8)look.set(Math.sin(s*.5)*3,.4,5);
-    folk.forEach(f=>{
-      f.jt+=dt*1.6;const p=Math.min(1,f.jt),up=reduce?0:Math.sin(Math.PI*p)*.55,sq=reduce||p>=1?0:Math.sin(p*Math.PI*2)*.12;
-      const g=reduce?1:Math.max(0,Math.min(1,(s-born-f.i*.13)/.7)),pop=g<1?1-Math.pow(1-g,3)*Math.cos(g*5):1;
-      f.root.position.set(f.x,f.y,0);f.root.scale.setScalar(Math.max(.001,pop));
-      const bob=reduce?0:Math.sin(s*1.7+f.ph)*.05;
-      f.body.position.y=bob+up;f.body.scale.set(1-sq*.6,1+sq,1-sq*.6);
-      const ty=Math.atan2(look.x-f.x,look.z)*.75,tx=-Math.atan2(look.y-f.y,look.z)*.5;
-      f.ry=dt?damp(f.ry,ty,5,dt):ty;f.rx=dt?damp(f.rx,tx,5,dt):tx;
-      f.body.rotation.set(f.rx,f.ry,reduce?0:Math.sin(s*1.1+f.ph)*.04);
-      f.face.position.x=f.ry*.12;f.face.position.y=-f.rx*.12;
-      f.blink-=dt;if(f.blink<-.13)f.blink=2+Math.random()*4;const b=f.blink<0?.12:1;f.eyes.forEach(e=>e.scale.y=b);
-      f.ic.rotation.y=reduce?0:Math.sin(s*1.3+f.ph)*.5+(p<1?p*Math.PI*2:0);f.ic.position.y=1.12+(reduce?0:Math.sin(s*2+f.ph)*.05);
-      f.sh.material.opacity=1-up*.9;f.sh.scale.setScalar(1-up*.45);
-    });
-    renderer.render(scene,cam);
-  };
-  const loop=t=>{if(!running)return;requestAnimationFrame(loop);const dt=Math.min((t-last)/1000,.1);last=t;draw(dt);
-    if(n<60){n++;slow+=dt;if(n===60&&slow/60>.034){renderer.setPixelRatio(1);layout()}}};
-  const play=()=>{if(running||reduce||!visible||document.hidden)return;running=true;last=performance.now();requestAnimationFrame(loop)};
-  const pause=()=>{running=false};
-  new ResizeObserver(layout).observe(host);
-  new IntersectionObserver(([e])=>{visible=e.isIntersecting;if(visible&&!born)born=performance.now()/1000;visible?play():pause()},{threshold:.15}).observe(host);
-  document.addEventListener("visibilitychange",()=>document.hidden?pause():play());
-  layout();if(reduce)draw(0);
+/* ---------- load the 3D after the splash; if anything fails the page stays complete without it ---------- */
+const root=document.documentElement,off=()=>{root.classList.remove("has3d")};
+if(root.classList.contains("has3d")){
+  if(!root.classList.contains("ready")&&document.getElementById("splash"))await new Promise(r=>document.addEventListener("pn:ready",r,{once:true}));
+  import("./media/scenes.js?v=1").catch(e=>{console.warn("3D off:",e);off()});
 }
 </script>
 <script>
