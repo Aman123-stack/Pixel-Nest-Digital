@@ -115,7 +115,12 @@ class Stage {
   slot(el) { const r = el.getBoundingClientRect(), a = this.at(r.left, r.bottom), b = this.at(r.right, r.top); return { l: a.x, b: a.y, r: b.x, t: b.y, w: b.x - a.x, h: b.y - a.y, x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 }; }
   eye() { if (mouse.live) return this.at(mouse.cx, mouse.cy); return { x: Math.sin(this.t * .6) * this.w * .3, y: Math.sin(this.t * .43) * this.h * .25 }; }
 }
-const progress = pin => { const r = pin.getBoundingClientRect(), d = r.height - innerHeight; return d > 0 ? clamp(-r.top / d, 0, 1) : 0; };
+/* point on a rounded frame, evenly spaced by distance: u is 0..1 clockwise from the top middle */
+const framePoint = (u, a, b) => {
+  const P = 4 * (a + b), d = ((u % 1 + 1) % 1) * P;
+  if (d < a) return [d, b]; if (d < a + 2 * b) return [a, b - (d - a)]; if (d < 3 * a + 2 * b) return [a - (d - a - 2 * b), -b]; if (d < 3 * a + 4 * b) return [-a, -b + (d - 3 * a - 2 * b)]; return [-a + (d - 3 * a - 4 * b), b];
+};
+const progress = pin => { const r = pin.getBoundingClientRect(), d = r.height - pin.firstElementChild.offsetHeight; return d > 0 ? clamp(-r.top / d, 0, 1) : 0; };
 const ease = x => 1 - Math.pow(1 - clamp(x, 0, 1), 3);
 const pop = x => x >= 1 ? 1 : x <= 0 ? .001 : 1 - Math.pow(1 - x, 3) * Math.cos(x * 7);
 
@@ -129,7 +134,7 @@ class Pile {
     });
   }
   bounds() { this.s = this.st.slot(this.slotEl); }
-  spawn(b) { const s = this.s, m = b.r; b.live = true; b.h.root.visible = true; b.x = clamp(s.x + rnd(-.5, .5) * s.w, s.l + m, Math.max(s.l + m, s.r - m)); b.y = Math.max(this.st.h / 2, s.t) + m + rnd(.2, 1.4); b.vy = -3; b.vx = rnd(-1, 1); }
+  spawn(b) { const s = this.s, m = b.r; b.live = true; b.h.root.visible = true; b.x = clamp(s.x + rnd(-.5, .5) * s.w, s.l + m, Math.max(s.l + m, s.r - m)); b.y = this.near ? s.t - m * .6 : Math.max(this.st.h / 2, s.t) + m + rnd(.2, 1.4); b.t0 = this.time; b.vy = -3; b.vx = rnd(-1, 1); }
   sim(dt) {
     this.time += dt; const s = this.s, I = this.items, n = 3, h = dt / n;
     for (const b of I) if (!b.live && this.time > b.born) this.spawn(b);
@@ -166,9 +171,9 @@ class Pile {
     for (const b of this.items) {
       if (!b.live) continue;
       b.a = Math.atan2(Math.sin(b.a), Math.cos(b.a)); if (b.hit) b.a = damp(b.a, b.tilt, 2.2, dt);
-      b.q = damp(b.q, 0, 7, dt); const w = b.q * Math.cos(t * 26);
+      b.q = damp(b.q, 0, 7, dt); const w = b.q * Math.cos(t * 26), z = this.near && !reduce ? b.r * pop((t - b.t0) / .3) : b.r;
       b.h.root.position.set(b.x, b.y - b.q * b.r * .4, b.z); b.h.root.rotation.z = b.a;
-      b.h.root.scale.set(b.r * (1 + w * .5), b.r * (1 - w), b.r * (1 + w * .5));
+      b.h.root.scale.set(z * (1 + w * .5), z * (1 - w), z * (1 + w * .5));
       b.h.look(e.x, e.y, b.x, b.y, dt, .8);
     }
   }
@@ -192,23 +197,23 @@ const face = (icon, bg, fg) => {
 };
 new Stage("#st-hero", st => {
   const skin = [["heart", "c", "w"], ["code", "k", "mint"], ["play", "g", "w"], ["star", "w", "v"], ["chat", "v", "w"], ["bars", "mint", "k"], ["cam", "lilac", "k"], ["cursor", "w", "g"], ["bag", "g", "w"], ["pin", "k", "c"]];
-  const geo = new RBox(.92, .92, .2, 5, .1), n = mobile ? 18 : 30;
+  const geo = new RBox(.92, .92, .2, 5, .1), n = mobile ? 17 : 30;
   const sm = skin.map(([i, b, f]) => { const s = mat(b), m = new THREE.MeshStandardMaterial({ map: face(i, C[b], C[f]), roughness: .34 }); return [s, s, s, s, m, m]; });
   const tiles = Array.from({ length: n }, (_, i) => { const o = new THREE.Mesh(geo, sm[i % sm.length]); st.scene.add(o); return { o, k: 0 }; });
   const peek = (mobile ? [0, 2, 4] : [3, 0, 2, 1, 4]).map((j, i) => { const h = job(j); st.scene.add(h.root); return { h, i, up: 0 }; });
   return dt => {
     const W = st.w, H = st.h, t = st.t, e = st.eye(), sc = clamp(scrollY / innerHeight, 0, 1);
-    const size = clamp(W * .078, .5, 1.12), rx = Math.max(W * .47, 2.05), ry = H * (mobile ? .5 : .66), cy = H / 2 - ry - size * .86;
+    const size = mobile ? clamp(W * .2, .68, 1) : clamp(W * .078, .5, 1.12), rx = mobile ? W * .7 : W * .47, ry = mobile ? W * .8 : H * .66, cy = H / 2 - ry - size * .86;
     tiles.forEach((d, i) => {
       const u = ((i / n + t * .018 + sc * .22) % 1 + 1) % 1, a = Math.PI * (1.12 - u * 1.24), born = pop((t - .1 - i * .03) / .9);
       const x = Math.cos(a) * rx, y = cy + Math.sin(a) * ry + sc * 1.2, top = Math.exp(-Math.pow((u - .5) * 15, 2)), near = mouse.live ? Math.exp(-((x - e.x) ** 2 + (y - e.y) ** 2) * 1.3) : 0;
       d.k = damp(d.k, Math.max(top, near), 8, dt);
       d.o.position.set(x, y + 0, d.k * .8); d.o.rotation.set(0, .95 * (1 - d.k), (a - Math.PI / 2) * (1 - d.k * .8), "ZYX"); d.o.scale.setScalar(size * born * (1 + d.k * .18));
     });
-    const r = clamp(Math.min(W * .05, H * .085), .4, .7), sp = mobile ? W / 3.3 : r * 2.5;
+    const r = mobile ? clamp(W * .108, .36, .5) : clamp(Math.min(W * .05, H * .085), .4, .7), sp = mobile ? W / 3.3 : r * 2.5;
     peek.forEach(p => {
       p.up = damp(p.up, t > .9 + p.i * .14 ? 1 : 0, 5, dt);
-      const x = (p.i - (peek.length - 1) / 2) * sp, y = -H / 2 - r * 1.3 + p.up * r * ((mobile ? 1.95 : 1.5) + (p.i % 2) * .22) + Math.sin(t * 1.6 + p.i * 1.4) * .05 - sc * 1.5;
+      const x = (p.i - (peek.length - 1) / 2) * sp, y = -H / 2 - r * 1.3 + p.up * r * ((mobile ? 2.3 : 1.5) + (p.i % 2) * .22) + Math.sin(t * 1.6 + p.i * 1.4) * .05 - sc * 1.5;
       p.h.root.position.set(x, y, .6); p.h.root.scale.setScalar(r); p.h.root.rotation.z = Math.sin(t * 1.1 + p.i) * .06; p.h.look(e.x, mouse.live ? e.y : H * .3, x, y, dt);
     });
   };
@@ -233,7 +238,7 @@ const THINGS = [
 ];
 new Stage("#st-pick", st => {
   const pin = $("#pickPin"), cap = $("#pickCap"), head = $("#pickHead"), ray = new THREE.Raycaster(), v2 = new THREE.Vector2();
-  const it = THINGS.map(([name, f], i) => { const o = f(), g = new THREE.Group(); g.add(o); st.scene.add(g); return { g, name, i, k: 0, ph: i * 1.9 }; });
+  const portrait = innerWidth < innerHeight * .8, it = THINGS.slice(0, portrait ? 12 : 14).map(([name, f], i) => { const o = f(), g = new THREE.Group(); g.add(o); st.scene.add(g); return { g, name, i, k: 0, ph: i * 1.9 }; });
   let hot = null, held = 0;
   const hit = (cx, cy) => { v2.set((cx - st.r.left) / st.r.width * 2 - 1, -((cy - st.r.top) / st.r.height) * 2 + 1); ray.setFromCamera(v2, st.cam); let o = (ray.intersectObjects(it.map(x => x.g), true)[0] || {}).object; while (o && !it.some(x => x.g === o)) o = o.parent; return it.find(x => x.g === o) || null; };
   const set = x => { if (x === hot) return; hot = x; if (x) cap.textContent = x.name; st.el.parentElement.style.cursor = x ? "pointer" : ""; };
@@ -241,12 +246,14 @@ new Stage("#st-pick", st => {
   return dt => {
     const p = reduce ? .5 : progress(pin), W = st.w, H = st.h, t = st.t;
     const open = ease(p / .42), out = ease((p - .78) / .22), pre = clamp(1 - st.r.top / innerHeight, 0, 1);
-    const size = clamp(Math.min(W, H * 1.5) * .046, .27, .52);
+    const size = portrait ? clamp(W * .088, .3, .5) : clamp(Math.min(W, H * 1.5) * .046, .27, .52);
     const rx = (W / 2 - size * 1.5) * (.42 + .52 * open) * (1 + out * .9), ry = (H / 2 - size * 1.35 - .3) * (.45 + .52 * open) * (1 + out * .9);
     if (mouse.live && held <= 0) set(hit(mouse.cx, mouse.cy)); held -= dt;
     it.forEach(x => {
-      const a = x.i / it.length * Math.PI * 2 + (reduce ? 0 : t * .07) + (1 - open) * 2.6 + p * .7; x.k = damp(x.k, x === hot ? 1 : 0, 9, dt);
-      x.g.position.set(Math.cos(a) * rx, (W < H ? Math.tanh(2.8 * Math.sin(a)) : Math.sin(a)) * ry - .25 + (reduce ? 0 : Math.sin(t * 1.3 + x.ph) * .06), Math.sin(a * 2) * .3 + x.k);
+      let fx, fy; const a = x.i / it.length * Math.PI * 2 + (reduce ? 0 : t * .07) + (1 - open) * 2.6 + p * .7; x.k = damp(x.k, x === hot ? 1 : 0, 9, dt);
+      if (portrait) { [fx, fy] = framePoint(-a / Math.PI / 2, W / 2 - size * 1.02, H / 2 - size * 1.15 - .36); const m = (.3 + .7 * open) * (1 + out * .9); fx *= m; fy = fy * m - .34; const c = Math.min(1, (Math.abs(fx) / (W / 2)) ** 6 + (Math.abs(fy + .34) / (H / 2)) ** 10); fx *= 1 - c * .05; }
+      else { fx = Math.cos(a) * rx; fy = Math.sin(a) * ry - .25; }
+      x.g.position.set(fx, fy + (reduce ? 0 : Math.sin(t * 1.3 + x.ph) * .06), Math.sin(a * 2) * .3 + x.k);
       x.g.rotation.set(reduce ? .1 : Math.sin(t * .7 + x.ph) * .22 + .1, reduce ? -.3 : Math.sin(t * .6 + x.ph) * .5 + (1 - open) * 4 + x.k * Math.sin(t * 5) * .3, Math.sin(x.ph) * .2);
       x.g.scale.setScalar(size * ease(pre * 1.6) * (1 + x.k * .35));
     });
@@ -274,10 +281,12 @@ new Stage("#st-crew", st => {
 
 /* ---------- 4. prices: bigger plan, bigger crew ---------- */
 new Stage("#st-price", st => {
-  const tones = ["w", "mint", "g", "c", "lilac", "k"], counts = mobile ? [1, 3, 7] : [1, 4, 12]; let q = 0;
-  const piles = [...document.querySelectorAll("#priceRow .x-slot")].map((el, i) => new Pile(st, el, Array.from({ length: counts[i] }, (_, j) => ({ h: job(q, tones[q++ % 6]), r: (j % 3 ? .38 : .47) * (i === 0 ? 1.25 : 1) * (mobile ? .62 : 1) })), .14));
+  const tones = ["w", "mint", "g", "c", "lilac", "k"], counts = mobile ? [1, 4, 9] : [1, 4, 12]; let q = 0;
+  const piles = [...document.querySelectorAll("#priceRow .x-slot")].map((el, i) => new Pile(st, el, Array.from({ length: counts[i] }, (_, j) => ({ h: job(q, tones[q++ % 6]), r: (j % 3 ? .38 : .47) * (i === 0 ? 1.25 : 1) * (mobile ? .84 : 1) })), .14));
   st.el.parentElement.addEventListener("pointerdown", e => { if (!e.target.closest("a,button")) piles.forEach(p => p.pick(st.at(e.clientX, e.clientY))); });
-  return dt => { if (st.r.top < innerHeight * .55) piles.forEach(p => p.step(dt)); };
+  /* phones: the plans are stacked, so each pile drops inside its own plan once it is on screen */
+  if (mobile) piles.forEach(p => p.near = true);
+  return dt => { if (mobile) piles.forEach(p => { if (p.on || p.slotEl.getBoundingClientRect().top < innerHeight * .8) p.step(dt); }); else if (st.r.top < innerHeight * .55) piles.forEach(p => p.step(dt)); };
 });
 
 /* ---------- 5. questions: one helper answers by nodding or shaking ---------- */
@@ -296,10 +305,11 @@ new Stage("#st-end", st => {
   const slot = $("#endSlot"), word = new THREE.Group(), L = []; st.scene.add(word); let ready = false, W0 = 1, H0 = 1, k = 0;
   const pile = new Pile(st, $("#endPile"), Array.from({ length: mobile ? 11 : 18 }, (_, i) => ({ h: job(i, ["g", "c", "k", "lilac", "mint", "w", "v"][i % 7]), r: 1 })), .11);
   new FontLoader().load("https://cdn.jsdelivr.net/npm/three@0.170.0/examples/fonts/helvetiker_bold.typeface.json", font => {
-    let x = 0; [..."PixelNest"].forEach((ch, i) => {
+    let x = 0, row = 0; W0 = 0; [..."PixelNest"].forEach((ch, i) => {
+      if (mobile && i === 5) { W0 = x - .07; x = 0; L.forEach(l => { l.m.position.y = l.y = 1.12; }); row = 1; }
       const g = new TextGeometry(ch, { font, size: 1, depth: .3, curveSegments: mobile ? 5 : 9, bevelEnabled: true, bevelThickness: .09, bevelSize: .045, bevelSegments: 4 });
-      g.computeBoundingBox(); const b = g.boundingBox, m = mesh(g, i < 5 ? "g" : "v", x - b.min.x, 0); word.add(m); L.push({ m, l: x, r: x + b.max.x - b.min.x, t: b.max.y }); x += b.max.x - b.min.x + .07;
-    }); W0 = x - .07; H0 = Math.max(...L.map(l => l.t)); ready = true;
+      g.computeBoundingBox(); const b = g.boundingBox, m = mesh(g, i < 5 ? "g" : "v", x - b.min.x, 0); word.add(m); L.push({ m, row, y: 0, l: x, r: x + b.max.x - b.min.x, t: b.max.y }); x += b.max.x - b.min.x + .07;
+    }); const w1 = x - .07; if (row) { const o = (W0 - w1) / 2; L.filter(l => l.row).forEach(l => { l.l += o; l.r += o; l.m.position.x += o; }); W0 = Math.max(W0, w1); } else W0 = w1; H0 = Math.max(...L.map(l => l.y + l.t)); ready = true;
   });
   st.el.parentElement.addEventListener("pointerdown", e => { if (!e.target.closest("a")) pile.pick(st.at(e.clientX, e.clientY)); });
   return dt => {
@@ -307,15 +317,16 @@ new Stage("#st-end", st => {
     word.visible = true; k += dt; const s = st.slot(slot), z = Math.min(s.w / W0, s.h / H0), x0 = s.x - W0 * z / 2, y0 = s.b + .06;
     word.position.set(x0, y0, -.15 * z); word.scale.setScalar(z);
     L.forEach((l, i) => { const p = reduce ? 1 : pop((k - i * .06) / .8); l.m.scale.set(1, p, 1); });
-    pile.boxes = L.map(l => ({ l: x0 + l.l * z, r: x0 + l.r * z, b: y0 - 2, t: y0 + l.t * z }));
-    const r = clamp(z * .24, .16, .5); pile.items.forEach((b, i) => b.r = r * (.8 + (i % 4) * .13));
+    pile.boxes = L.map(l => ({ l: x0 + l.l * z, r: x0 + l.r * z, b: y0 - 2, t: y0 + (l.y + l.t) * z }));
+    const r = clamp(z * .24, mobile ? .24 : .16, .5); pile.items.forEach((b, i) => b.r = r * (.8 + (i % 4) * .13));
     if (k > .7 || reduce) pile.step(dt);
   };
 });
 
 /* ---------- main loop ---------- */
 let vw = 0, vh = 0, last = 0, slow = 0, n = 0, level = 0, dead = false;
-const fit = () => { const w = root.clientWidth, h = innerHeight; if (w === vw && h === vh) return; vw = w; vh = h; renderer.setSize(w, h); };
+const tall = document.createElement("i"); tall.style.cssText = "position:absolute;top:0;width:0;height:100lvh;visibility:hidden"; layer.append(tall);
+const fit = () => { const w = root.clientWidth, h = mobile ? Math.max(innerHeight, tall.offsetHeight) : innerHeight; if (w === vw && h === vh) return; vw = w; vh = h; renderer.setSize(w, h); };
 const frame = dt => {
   fit(); renderer.domElement.style.transform = "translate3d(0," + scrollY + "px,0)";
   renderer.setScissorTest(false); renderer.clear(); renderer.setScissorTest(true);

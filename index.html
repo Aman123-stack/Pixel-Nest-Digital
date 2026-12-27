@@ -35,7 +35,7 @@
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#08100c);--ink:light-dark(#0b0b10,#eef4f0);--soft:light-dark(#50565e,#a7b3ac);--green:light-dark(#00a862,#1fcf82);--mist:light-dark(#eafaf2,#0f2219);--vio:light-dark(#5b3fd6,#a291ff);--vmist:light-dark(#f1eefe,#191431);--line:light-dark(#e1e6e3,#22352c);--card:light-dark(#ffffff,#0d1913)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;margin:0}
 h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;letter-spacing:-.02em;line-height:1.08;margin:0}
 h2{font-size:clamp(28px,4vw,44px);margin-bottom:12px}
@@ -61,7 +61,8 @@ header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:co
 :root[data-theme=dark] .logo .px{background-image:linear-gradient(90deg,#2ee89a,#a291ff)}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .logo .px{background-image:linear-gradient(90deg,#2ee89a,#a291ff)}}
 .logo .dg{font-weight:500;color:var(--soft);margin-left:2px}
-@media(max-width:400px){.logo .dg{display:none}}
+@media(max-width:520px){.logo .dg{display:none}}
+@media(max-width:350px){.nav .btn.sm{display:none}.nav .burger{margin-left:auto}}
 .links{display:flex;gap:22px;margin-left:auto;font-weight:500;font-size:15px}
 .links a{text-decoration:none;color:var(--soft)}
 .links a:hover{color:var(--ink)}
@@ -718,26 +719,35 @@ html:not(.has3d) .x-stick{padding:80px 16px 20px}
 #endSlot{width:min(92vw,1240px);height:clamp(90px,26vh,270px)}
 
 @media(max-width:780px){
-#top.x{height:calc(100svh - 69px);min-height:600px}
-#top .x-in{padding:clamp(150px,27vh,220px) 16px 92px}
-#top h1{font-size:clamp(35px,10.6vw,54px)}
+#top.x{height:auto;min-height:calc(100svh - 69px);max-height:none;display:grid}
+#top .x-in{height:auto;justify-content:center;padding:calc(46vw + 14px) 20px calc(27vw + 26px)}
+html:not(.has3d) #top .x-in{padding:72px 20px;justify-content:center}
+#top h1{font-size:clamp(37px,11.6vw,60px)}
+#top .cta{width:100%;max-width:340px;flex-direction:column}
+#top .cta .btn{width:100%}
+#top .x-rot{height:auto;font-size:clamp(18px,5.2vw,23px)}
 .x-pin{height:210svh}
-#pickHead h2{font-size:clamp(50px,15.5vw,92px)}
+#pickHead h2{font-size:clamp(42px,13vw,84px)}
 #crew .x-in{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(300px,44svh)}
 .crew-r{order:-1;padding:84px 16px 0}
 #crewSlot{height:170px}
 #crewName{font-size:clamp(60px,19vw,100px)}
 #prices h2{font-size:clamp(58px,17.5vw,110px)}
 #priceRow{grid-template-columns:minmax(0,1fr);gap:0}
-#priceRow>div{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:center;gap:10px;border-top:2px solid rgba(255,255,255,.28)}
-#priceRow a{font-size:25px}#priceRow a span{display:block;margin:2px 0 0}
-#priceRow .x-slot{height:168px;min-height:0}
+#priceRow>div{border-top:2px solid rgba(255,255,255,.28);padding-top:20px}
+#priceRow a{font-size:clamp(26px,7.8vw,34px);display:flex;justify-content:space-between;align-items:baseline}#priceRow a span{margin:0}
+#priceRow p{font-size:16px;max-width:none}
+#priceRow .x-slot{flex:none;height:150px;min-height:0}#priceRow>div:nth-child(2) .x-slot{height:165px}#priceRow>div:nth-child(3) .x-slot{height:250px}
 #faq .x-in{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(120px,1fr);padding-top:14px}
 .faq-l{gap:22px}
 #faqBig{font-size:clamp(84px,30vw,150px)}#faqBig.long{font-size:clamp(54px,17vw,96px)}
 #faqSlot{height:100%;min-height:0}
 #faq .x-pin{height:260svh}
-#finale .x-in{min-height:500px}
+#finale .x-in{min-height:0}
+#finale h2{font-size:clamp(42px,12.6vw,66px)}
+#endPile{flex:none;min-height:0;height:calc(100vw + 60px)}
+#endSlot{width:86vw;height:62vw}
+.x-stick{padding-top:69px}
 }
 html:not(.has3d) #crew .x-in{grid-template-columns:minmax(0,1fr);grid-template-rows:auto;min-height:0;max-width:900px;margin:0 auto}
 html:not(.has3d) #prices .x-in,html:not(.has3d) #finale .x-in{min-height:0;padding-bottom:clamp(56px,9vh,96px)}
@@ -1368,8 +1378,10 @@ html:not(.has3d) #priceRow>div{padding:16px 0}
 /* ---------- load the 3D after the splash; if anything fails the page stays complete without it ---------- */
 const root=document.documentElement,off=()=>{root.classList.remove("has3d")};
 if(root.classList.contains("has3d")){
+  /* download during the splash so the scene is ready when it lifts */
+  ["three","three/addons/geometries/RoundedBoxGeometry.js","three/addons/environments/RoomEnvironment.js","three/addons/loaders/FontLoader.js","three/addons/geometries/TextGeometry.js"].forEach(m=>import(m).catch(()=>{}));
   if(!root.classList.contains("ready")&&document.getElementById("splash"))await new Promise(r=>document.addEventListener("pn:ready",r,{once:true}));
-  import("./media/scenes.js?v=1").catch(e=>{console.warn("3D off:",e);off()});
+  import("./media/scenes.js?v=2").catch(e=>{console.warn("3D off:",e);off()});
 }
 </script>
 <script>
