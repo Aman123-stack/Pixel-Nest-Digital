@@ -754,6 +754,82 @@ html:not(.has3d) #prices .x-in,html:not(.has3d) #finale .x-in{min-height:0;paddi
 html:not(.has3d) #faq .x-pin,html:not(.has3d) #services .x-pin{height:auto}
 html:not(.has3d) #faq .x-in{grid-template-columns:minmax(0,1fr)}
 html:not(.has3d) #pickCap{display:none}
+
+/* personal greeting (?for=Name) */
+.x-rot,.x-for{flex:none}
+@media(min-width:781px){.x-for:not([hidden])+h1{font-size:clamp(36px,min(4.9vw,9vh),80px)}}
+.x-for{margin:0 0 14px;padding:8px 18px;border-radius:40px;background:var(--ink);color:var(--bg);font-size:clamp(15px,1.3vw,18px);font-weight:500}
+
+/* 7 shop builder */
+#build{background:linear-gradient(180deg,light-dark(#f1eefe,#191431),light-dark(#dcd4ff,#2a1d63))}
+#build .x-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);grid-template-rows:auto auto;align-content:center;column-gap:clamp(12px,2vw,36px);min-height:max(620px,var(--hv));padding:84px max(4vw,16px) 24px;pointer-events:none}
+#build .x-in input,#build .x-in button,#build .x-in a{pointer-events:auto}
+#build h2{font-size:clamp(42px,min(5.8vw,11.5vh),98px)}
+#buildSlot{grid-column:2;grid-row:1/3;height:min(78svh,760px);align-self:center}
+.build-f{margin-top:clamp(16px,3.4vh,34px);max-width:480px}
+.build-f>div:nth-child(2){display:flex;gap:8px;margin:6px 0 14px}
+.build-f input{border:2px solid color-mix(in srgb,var(--ink) 35%,transparent);border-radius:40px;padding:13px 20px;font-size:18px;font-weight:600;background:var(--bg)}
+.build-f .x-chips{margin:0}
+.build-r{align-self:start;margin-top:clamp(14px,2.6vh,26px)}
+.build-r p{max-width:36ch;margin:0 0 14px;overflow-wrap:anywhere}
+.build-b,.crew-b{display:flex;flex-wrap:wrap;gap:10px}
+html:not(.has3d) #build{display:none}
+html:not(.has3d) #whyList li{color:var(--ink)}
+
+/* 8 how we work */
+#process .x-pin{height:400svh}
+#process .x-stick{background:light-dark(#eafaf2,#0f2219);place-items:stretch}
+#process .x-in{display:grid;grid-template-rows:auto auto minmax(0,1fr);padding:clamp(14px,3vh,30px) max(4vw,16px) 0}
+#process h2{font-size:clamp(18px,1.7vw,24px);letter-spacing:-.02em;line-height:1.2}
+#lineSteps{list-style:none;margin:0;padding:0;display:grid}
+#lineSteps li{grid-area:1/1;display:flex;align-items:flex-end;flex-wrap:wrap;gap:6px clamp(14px,2.4vw,38px);opacity:0;visibility:hidden;translate:0 40px;transition:opacity .3s,translate .6s var(--ease),visibility 0s .3s}
+#lineSteps li.on{opacity:1;visibility:visible;translate:0 0;transition:opacity .4s .1s,translate .7s var(--ease) .1s,visibility 0s}
+#lineSteps b{font-size:clamp(58px,min(12vw,23vh),200px);color:var(--vio);white-space:nowrap;padding-bottom:.06em}
+#lineSteps p{font-size:clamp(16px,1.4vw,20px);max-width:30ch;margin:0 0 1em}
+html:not(.has3d) #process .x-pin{height:auto}
+html:not(.has3d) #lineSteps{gap:22px}
+html:not(.has3d) #lineSteps li{grid-area:auto;opacity:1;visibility:visible;translate:none}
+html:not(.has3d) #lineSteps b{font-size:clamp(38px,7vw,84px)}
+
+/* 9 why us */
+#why{background:var(--bg)}
+#why .x-in{padding:clamp(64px,11vh,120px) max(4vw,16px)}
+#why h2{font-size:clamp(18px,1.7vw,24px);letter-spacing:-.02em;margin-bottom:clamp(10px,2vh,22px)}
+#whyList{list-style:none;margin:0;padding:0}
+#whyList li{padding:clamp(12px,2.4vh,24px) 0;color:color-mix(in srgb,var(--ink) 58%,var(--bg));transition:color .4s}
+#whyList b{display:block;font-size:clamp(42px,8.6vw,146px);line-height:.95}
+#whyList p{font-size:clamp(16px,1.4vw,20px);max-width:46ch;margin:.5em 0 0}
+#whyList li.on{color:var(--ink)}
+#whyList li:nth-child(odd).on b{color:var(--vio)}#whyList li:nth-child(even).on b{color:var(--green)}
+
+/* the guide */
+.guide{position:fixed;right:max(10px,env(safe-area-inset-right,0px));bottom:max(8px,env(safe-area-inset-bottom,0px));z-index:18;display:flex;align-items:center;gap:2px;transition:translate .5s var(--ease)}
+.guide.away{translate:0 140%}
+html:not(.has3d) .guide,html:not(.ready) .guide{display:none}
+#guide{display:block;width:104px;height:104px;border-radius:50%}
+#guide canvas{display:block;width:100%;height:100%;filter:drop-shadow(0 8px 10px rgba(20,10,50,.35))}
+#guide:focus-visible{outline:3px solid var(--green)}
+#guideSay{max-width:230px;padding:10px 16px;border-radius:20px 20px 4px 20px;background:var(--ink);color:var(--bg);font-weight:600;font-size:15px;line-height:1.35;opacity:0;translate:14px 0;pointer-events:none;transition:opacity .3s,translate .5s var(--ease);margin-bottom:34px}
+#guideSay.on{opacity:1;translate:0 0}
+#crew{user-select:none;-webkit-user-select:none}
+
+@media(max-width:780px){
+#build .x-in{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto;min-height:0;padding:76px 16px 44px}
+#build h2{font-size:clamp(42px,12.6vw,68px)}
+#buildSlot{grid-column:1;grid-row:auto;height:88vw;margin:6px -8px 0}
+.build-f{max-width:none}.build-f .btn{padding-inline:18px}
+.build-r{margin-top:6px}.build-b{flex-direction:column}
+#process .x-pin{height:340svh}
+#process .x-in{padding-top:18px}
+#lineSteps b{font-size:clamp(56px,17.6vw,104px)}
+#lineSteps p{min-height:3.2em}
+#whyList b{font-size:clamp(38px,11.6vw,70px);max-width:7.6em}
+#whyList p{padding-right:70px}
+#guide{width:78px;height:78px}
+#guideSay{max-width:190px;font-size:14px;margin-bottom:22px}
+.crew-b{flex-direction:row}.crew-b .btn{padding-inline:18px;font-size:15px}
+}
+
 html:not(.has3d) #priceRow>div{padding:16px 0}
 @media(prefers-reduced-motion:reduce){.x-rot b.go,.go-up{animation:none}}
 </style>
@@ -838,6 +914,7 @@ html:not(.has3d) #priceRow>div{padding:16px 0}
 <section class="x" id="top">
   <div class="x-stage" id="st-hero" aria-hidden="true"></div>
   <div class="x-in">
+    <p class="x-for" id="forWho" hidden></p>
     <h1>We grow your brand on <span class="g">social media</span> and build your <span class="v">website</span>.</h1>
     <p class="x-rot" data-h style="--d:.75s"><b id="rot">We shoot it.</b> <span>You run your business.</span></p>
     <div class="cta" data-h style="--d:.95s"><a class="btn mag" href="#contact">Book a free call <span class="arr">→</span></a><a class="btn ghost mag" href="#services">Explore our services</a></div>
@@ -845,6 +922,25 @@ html:not(.has3d) #priceRow>div{padding:16px 0}
 </section>
 
 <div class="mqwrap" aria-hidden="true"><div class="marquee"><div class="track" id="track"></div></div></div>
+
+<section class="x" id="build">
+  <div class="x-stage" id="st-build" aria-hidden="true"></div>
+  <div class="x-in">
+    <div class="build-l">
+      <h2 class="x-r">Type your name. We'll open shop.</h2>
+      <div class="build-f x-r">
+        <label for="shopName">Your business name</label>
+        <div><input id="shopName" maxlength="28" autocomplete="organization" enterkeyhint="done" placeholder="Sharma Bakery"><button class="btn" id="shopGo" type="button">Build it</button></div>
+        <div class="x-chips" id="shopKinds" role="group" aria-label="Type of business"></div>
+      </div>
+    </div>
+    <div class="x-slot" id="buildSlot" aria-hidden="true"></div>
+    <div class="build-r">
+      <p id="shopSay" aria-live="polite">One name, one look: your shop, your Instagram and your website.</p>
+      <div class="build-b"><a class="btn" id="shopReal" href="#contact">Make it real <span class="arr">→</span></a><button class="btn ghost" id="shopLink" type="button">Copy my link</button></div>
+    </div>
+  </div>
+</section>
 
 <section class="x" id="services">
 <div class="x-pin" id="pickPin">
@@ -909,23 +1005,27 @@ html:not(.has3d) #priceRow>div{padding:16px 0}
         <p id="crewText">Edits your clips with hooks and captions that stop the scroll.</p>
       </div>
       <div class="x-chips" id="crewChips" role="group" aria-label="Choose a helper"></div>
-      <div><a class="btn" href="#contact">Put the crew to work</a></div>
+      <div class="crew-b"><a class="btn" href="#contact">Put the crew to work</a><button class="btn ghost" id="grav" type="button" aria-pressed="false">Turn off gravity</button></div>
     </div>
   </div>
 </section>
 
-<section class="band" id="process" style="background:var(--mist)">
-  <div class="wrap">
-    <h2 class="mega m2">How we work</h2>
-    <p class="intro">Simple steps, and you always know what happens next.</p>
-    <div class="tl" id="tl">
-      <div class="tl-line" aria-hidden="true"><i></i></div>
-      <div class="tstep"><div class="orb" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01"/></svg></div><span class="sn">01 · Free call</span><h3>Discovery</h3><p>We learn about your business, customers and goals.</p></div>
-      <div class="tstep"><div class="orb" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg></div><span class="sn">02 · Plan</span><h3>Strategy</h3><p>You get a content plan or a website layout to approve.</p></div>
-      <div class="tstep"><div class="orb" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l4-1L19 8a2.1 2.1 0 0 0-3-3L5 16z"/><path d="M14 7l3 3"/></svg></div><span class="sn">03 · Create</span><h3>Creation</h3><p>We design, edit, build and post, then share everything with you.</p></div>
-      <div class="tstep"><div class="orb" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></div><span class="sn">04 · Grow</span><h3>Growth</h3><p>We track what works each month, improve it and do more of it.</p></div>
+<section class="x" id="process" aria-label="How we work">
+<div class="x-pin" id="linePin">
+  <div class="x-stick">
+    <div class="x-stage" id="st-line" aria-hidden="true"></div>
+    <div class="x-in">
+      <h2>How we work</h2>
+      <ol id="lineSteps">
+        <li class="on"><b class="x-big">Discovery</b><p>A free call. We learn about your business, customers and goals.</p></li>
+        <li><b class="x-big">Strategy</b><p>You get a content plan or a website layout to approve.</p></li>
+        <li><b class="x-big">Creation</b><p>We design, edit, build and post, then share everything with you.</p></li>
+        <li><b class="x-big">Growth</b><p>We track what works each month, improve it and do more of it.</p></li>
+      </ol>
+      <div class="x-slot" id="lineSlot" aria-hidden="true"></div>
     </div>
   </div>
+</div>
 </section>
 
 <section class="band" id="work">
@@ -1032,16 +1132,17 @@ html:not(.has3d) #priceRow>div{padding:16px 0}
 }
 </script>
 
-<section class="band">
-  <div class="wrap">
-    <h2 class="mega m2">Why us?</h2>
-    <div class="why">
-      <div><span class="wi" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="12" r="5.5"/><circle cx="15" cy="12" r="5.5"/></svg></span><h3>One team, one brand</h3><p>Your website and Instagram share the same look and voice, without managing two agencies.</p></div>
-      <div><span class="wi" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="5" width="14" height="14" rx="3"/><path d="M17 10l4-2.5v9L17 14z"/></svg></span><h3>Video first</h3><p>We build content around Reels, the format that reaches the most new people today.</p></div>
-      <div><span class="wi" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4M8 14.5l2.5 2.5L16 13"/></svg></span><h3>Clear monthly plans</h3><p>You know exactly what you get each month, with no hidden extras.</p></div>
-      <div><span class="wi" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg></span><h3>Easy to reach</h3><p>Talk to us directly on WhatsApp. No ticket systems.</p></div>
-      <div><span class="wi" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 5h10M7 9h10M7 5c5 0 7 2 7 4s-2 4-7 4l7 7"/></svg></span><h3>Affordable plans</h3><p>Prices made for local businesses, with a launch offer for our first 5 clients.</p></div>
-    </div>
+<section class="x" id="why">
+  <div class="x-stage" id="st-why" aria-hidden="true"></div>
+  <div class="x-in">
+    <h2>Why us?</h2>
+    <ul id="whyList">
+      <li class="on"><b class="x-big">One team, one brand.</b><p>Your website and Instagram share the same look and voice, without managing two agencies.</p></li>
+      <li><b class="x-big">Video first.</b><p>We build content around Reels, the format that reaches the most new people today.</p></li>
+      <li><b class="x-big">Clear plans.</b><p>You know exactly what you get each month, with no hidden extras.</p></li>
+      <li><b class="x-big">Easy to reach.</b><p>Talk to us directly on WhatsApp. No ticket systems.</p></li>
+      <li><b class="x-big">Fair prices.</b><p>Made for local businesses, with a launch offer for our first 5 clients.</p></li>
+    </ul>
   </div>
 </section>
 
@@ -1160,6 +1261,8 @@ html:not(.has3d) #priceRow>div{padding:16px 0}
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!modal.hidden)close();});
 }
 </script>
+
+<div class="guide" id="guideBox"><div id="guideSay" aria-hidden="true"></div><a id="guide" href="https://wa.me/919937800632?text=Hi%20PixelNest%20Digital%2C%20I%27d%20like%20to%20know%20more%20about%20your%20services." target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp"><canvas width="8" height="8" aria-hidden="true"></canvas></a></div>
 
 <footer class="band" style="padding-block:28px">
   <div class="wrap fgrid">
@@ -1370,6 +1473,31 @@ html:not(.has3d) #priceRow>div{padding:16px 0}
   QA.forEach(([t],i)=>{const b=document.createElement("button");b.type="button";b.textContent=t;b.onclick=()=>{if(span()<200)return show(i);scrollTo({top:pin.getBoundingClientRect().top+scrollY+span()*(i+.5)/QA.length,behavior:calm?"auto":"smooth"})};list.append(b)});
   show(0);
   addEventListener("scroll",()=>{const s=span();if(s<200)return;const p=-pin.getBoundingClientRect().top/s;if(p>-.5&&p<1.5)show(Math.max(0,Math.min(QA.length-1,Math.floor(p*QA.length))))},{passive:true});
+/* shop builder: the visitor's name goes on the shop, the phone and the website. ?for=Name&type=Cafe opens it ready-made */
+  {
+    const kinds=["Cafe","Restaurant","Salon","Gym","Clinic","Shop"],clean=s=>[...String(s||"").replace(/[\u0000-\u001f\u007f<>]/g,"").replace(/\s+/g," ").trim()].slice(0,28).join("");
+    const inp=$("shopName"),box=$("shopKinds"),say=$("shopSay"),u=new URLSearchParams(location.search),given=clean(u.get("for"));
+    const shop=window.__pnShop={name:given||"Your Business",type:kinds.find(k=>k.toLowerCase()===String(u.get("type")).toLowerCase())||"Cafe"};
+    const set=again=>{const n=clean(inp.value);shop.name=n||"Your Business";if(again&&n)say.textContent=n+" is open. This is a sketch; the real one is made with you.";fire("x:shop",!!again)};
+    kinds.forEach(k=>{const b=document.createElement("button");b.type="button";b.textContent=k;b.setAttribute("aria-pressed",String(k===shop.type));b.onclick=()=>{shop.type=k;[...box.children].forEach(c=>c.setAttribute("aria-pressed",String(c===b)));set(true)};box.append(b)});
+    inp.addEventListener("input",()=>set(false));
+    const build=()=>{set(true);inp.blur()};
+    $("shopGo").onclick=build;inp.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();build()}});
+    $("shopReal").addEventListener("click",()=>{const f=$("f-biz"),n=clean(inp.value);if(f&&n)f.value=n});
+    $("shopLink").onclick=async()=>{const base=/onrender\.com$/.test(location.hostname)?"https://pixel-nest-digital.onrender.com/":location.origin+"/",link=base+"?for="+encodeURIComponent(shop.name)+"&type="+shop.type;
+      try{await navigator.clipboard.writeText(link);$("shopLink").textContent="Link copied"}catch(e){say.textContent=link}setTimeout(()=>{$("shopLink").textContent="Copy my link"},2500)};
+    if(given){inp.value=given;const w=$("forWho"),b=document.createElement("b");b.textContent=given;w.append("Hi ",b,document.documentElement.classList.contains("has3d")?"! Scroll down for a surprise.":"! Good to see you here.");w.hidden=false;say.textContent=given+" is open. This is a sketch; the real one is made with you."}
+  }
+  /* gravity switch for the crew pile */
+  {const g=$("grav");g.onclick=()=>{const off=g.getAttribute("aria-pressed")!=="true";g.setAttribute("aria-pressed",String(off));g.textContent=off?"Turn gravity back on":"Turn off gravity";fire("x:grav",!off)}}
+  /* the guide says one short line the first time each part comes into view */
+  {
+    const fine=matchMedia("(hover:hover) and (pointer:fine)").matches,say=$("guideSay"),wrap=$("guideBox"),seen=new Set();let tm=0;
+    const L={build:"Go on, type your business name.",services:"Tap anything you like the look of.",crew:fine?"Pick one up and throw it. They like it.":"Tap one. They like it.",process:"Keep an eye on the sleepy box.",work:"Tap the phone to watch our cafe Reel.",packages:"Not sure which one? Tap me.",why:"Good question.",finale:"They can't wait to start."};
+    const talk=t=>{say.textContent=t;say.classList.add("on");fire("x:guide");clearTimeout(tm);tm=setTimeout(()=>say.classList.remove("on"),4200)};
+    const io=new IntersectionObserver(es=>es.forEach(e=>{const id=e.target.id;if(!e.isIntersecting||seen.has(id))return;seen.add(id);talk(L[id])}),{rootMargin:"-45% 0px -45% 0px"});Object.keys(L).forEach(id=>$(id)&&io.observe($(id)));
+    new IntersectionObserver(es=>wrap.classList.toggle("away",es[0].isIntersecting),{rootMargin:"0px 0px -25% 0px"}).observe($("contact"));
+  }
   /* price names open the social media plans */
   document.querySelectorAll("[data-plan]").forEach(a=>a.addEventListener("click",()=>$("tab-social").click()));
 }
@@ -1381,7 +1509,7 @@ if(root.classList.contains("has3d")){
   /* download during the splash so the scene is ready when it lifts */
   ["three","three/addons/geometries/RoundedBoxGeometry.js","three/addons/environments/RoomEnvironment.js","three/addons/loaders/FontLoader.js","three/addons/geometries/TextGeometry.js"].forEach(m=>import(m).catch(()=>{}));
   if(!root.classList.contains("ready")&&document.getElementById("splash"))await new Promise(r=>document.addEventListener("pn:ready",r,{once:true}));
-  import("./media/scenes.js?v=2").catch(e=>{console.warn("3D off:",e);off()});
+  import("./media/scenes.js?v=3").catch(e=>{console.warn("3D off:",e);off()});
 }
 </script>
 <script>
