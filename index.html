@@ -142,6 +142,31 @@ header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:co
 @keyframes dash{to{background-position:28px 0}}
 .step p{color:var(--soft);font-size:15px}
 .work{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:28px}
+.mega{font-size:clamp(46px,10.5vw,150px);line-height:.92;letter-spacing:-.055em;margin:0}
+.mega.m2{font-size:clamp(42px,8vw,112px);margin-bottom:20px}
+.crew{position:relative;overflow:hidden;isolation:isolate;color-scheme:light;color:var(--ink);background:linear-gradient(180deg,#4fb3ff,#a9dcff 55%,#e6f6ff)}
+.crew-sky i{position:absolute;z-index:-1;border-radius:50%;background:#fff;filter:blur(28px);opacity:.8;animation:cloud 26s ease-in-out infinite alternate}
+.crew-sky i:nth-child(1){width:46vw;height:15vw;left:-12vw;top:24%}
+.crew-sky i:nth-child(2){width:38vw;height:12vw;right:-8vw;top:10%;animation-duration:34s}
+.crew-sky i:nth-child(3){width:58vw;height:14vw;left:24vw;top:66%;animation-duration:40s}
+@keyframes cloud{to{transform:translateX(7vw)}}
+.crew-in{max-width:1300px;margin:0 auto;padding:clamp(40px,5vw,72px) max(5vw,16px) clamp(36px,4vw,60px);text-align:center}
+.crew .mega{color:#1b1147;font-size:clamp(46px,min(10.5vw,21vh),150px)}
+.crew-sub{font-size:clamp(17px,1.7vw,22px);font-weight:500;color:#1b1147;margin:14px auto 0;max-width:62ch}
+.crew3d{height:clamp(230px,min(34vw,50vh),440px);margin-top:4px;touch-action:pan-y}
+.crew3d canvas{width:100%;height:100%;display:block;opacity:0;transition:opacity .6s}
+.crew3d.on canvas{opacity:1}
+.crew3d:not(.on){height:24px}
+.crew-cap{font-size:clamp(17px,2vw,22px);min-height:1.6em;max-width:64ch;margin:0 auto 14px;color:var(--ink)}
+.crew-btns{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-bottom:26px}
+.crew-btns button{display:inline-flex;align-items:center;gap:9px;padding:8px 16px 8px 8px;border-radius:40px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:600 15px Inter,sans-serif;cursor:pointer;transition:transform .2s,border-color .2s}
+.crew-btns button:hover{transform:translateY(-2px)}
+.crew-btns button[aria-pressed=true]{border-color:var(--c);box-shadow:0 0 0 2px var(--c)}
+.crew-btns button:focus-visible{outline:3px solid var(--green);outline-offset:3px}
+.crew-btns button>i{width:30px;height:30px;border-radius:10px;background:var(--c);display:flex;align-items:center;justify-content:center;gap:5px}
+.crew-btns s{width:4px;height:9px;border-radius:3px;background:#1b1530}
+@media (max-width:760px){.crew3d{height:min(96vw,430px)}.crew-cap{min-height:3.2em}}
+@media (prefers-reduced-motion:reduce){.crew-sky i{animation:none}}
 .reelfeat{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:clamp(24px,5vw,56px);align-items:center;margin-top:28px;padding:clamp(18px,3vw,32px);border-radius:22px;background:var(--vmist);border:1px solid var(--line)}
 .rphone{position:relative;aspect-ratio:9/16;border-radius:30px;overflow:hidden;border:8px solid var(--ink);background:#000;box-shadow:0 24px 50px -28px rgba(0,0,0,.6)}
 .rphone video{width:100%;height:100%;object-fit:cover;display:block}
@@ -745,9 +770,27 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--green);b
 
 <div class="mqwrap" aria-hidden="true"><div class="marquee"><div class="track" id="track"></div></div></div>
 
+<section class="crew" id="crew" aria-label="Meet the PixelNest crew">
+  <div class="crew-sky" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="crew-in">
+    <h2 class="mega">Meet the crew.</h2>
+    <p class="crew-sub">Five little helpers. One job each: getting your business seen.</p>
+    <div class="crew3d" id="crew3d" aria-hidden="true"></div>
+    <p class="crew-cap" id="crewCap" aria-live="polite"><b>Tap a helper</b> to see what they do.</p>
+    <div class="crew-btns" id="crewBtns" role="group" aria-label="What each helper does">
+      <button type="button" data-i="0" style="--c:#ff6b3d"><i><s></s><s></s></i>Reels</button>
+      <button type="button" data-i="1" style="--c:var(--green)"><i><s></s><s></s></i>Posts</button>
+      <button type="button" data-i="2" style="--c:var(--vio)"><i><s></s><s></s></i>Website</button>
+      <button type="button" data-i="3" style="--c:#ffc53d"><i><s></s><s></s></i>Replies</button>
+      <button type="button" data-i="4" style="--c:#ff5fa2"><i><s></s><s></s></i>Growth</button>
+    </div>
+    <a class="btn" href="#contact">Put the crew to work</a>
+  </div>
+</section>
+
 <section class="band" id="services">
   <div class="wrap">
-    <h2>Two services. One team.</h2>
+    <h2 class="mega m2">Two services. One team.</h2>
     <p class="intro">Take just one, or combine both. Your Instagram and your website will look and sound like the same brand.</p>
     <div class="svc">
       <div class="sv" data-tilt="7">
@@ -787,7 +830,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--green);b
 
 <section class="band" id="process" style="background:var(--mist)">
   <div class="wrap">
-    <h2>How we work</h2>
+    <h2 class="mega m2">How we work</h2>
     <p class="intro">Simple steps, and you always know what happens next.</p>
     <div class="tl" id="tl">
       <div class="tl-line" aria-hidden="true"><i></i></div>
@@ -801,7 +844,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--green);b
 
 <section class="band" id="work">
   <div class="wrap">
-    <h2>Recent work</h2>
+    <h2 class="mega m2">Recent work</h2>
     <p class="intro">Feeds, Reels and websites, made to fit each brand.</p>
     <div class="reelfeat">
       <div class="rphone" id="reelPhone" role="button" tabindex="0" aria-label="Play the Reel full screen">
@@ -834,7 +877,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--green);b
 
 <section class="band" id="packages" style="background:var(--vmist)">
   <div class="wrap">
-    <h2>Packages &amp; pricing</h2>
+    <h2 class="mega m2">How much?</h2>
     <p class="intro">Simple, affordable plans for businesses in Bhubaneswar and across Odisha. Every plan starts with a free call.</p>
     <div class="tabs" role="tablist" aria-label="Package type">
       <button class="tab" role="tab" id="tab-social" aria-controls="pk-social" aria-selected="false" data-tab="social">Social media</button>
@@ -893,7 +936,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--green);b
 
 <section class="band">
   <div class="wrap">
-    <h2>Why work with us</h2>
+    <h2 class="mega m2">Why us?</h2>
     <div class="why">
       <div><span class="wi" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="12" r="5.5"/><circle cx="15" cy="12" r="5.5"/></svg></span><h3>One team, one brand</h3><p>Your website and Instagram share the same look and voice, without managing two agencies.</p></div>
       <div><span class="wi" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="5" width="14" height="14" rx="3"/><path d="M17 10l4-2.5v9L17 14z"/></svg></span><h3>Video first</h3><p>We build content around Reels, the format that reaches the most new people today.</p></div>
@@ -901,7 +944,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--green);b
       <div><span class="wi" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg></span><h3>Easy to reach</h3><p>Talk to us directly on WhatsApp. No ticket systems.</p></div>
       <div><span class="wi" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 5h10M7 9h10M7 5c5 0 7 2 7 4s-2 4-7 4l7 7"/></svg></span><h3>Affordable plans</h3><p>Prices made for local businesses, with a launch offer for our first 5 clients.</p></div>
     </div>
-    <h3 class="subh">Common questions</h3>
+    <h3 class="mega m2" style="margin-top:clamp(48px,7vw,96px)">Questions?</h3>
     <div class="faq">
       <details class="qa"><summary>Do I need both services?<span class="pm" aria-hidden="true"></span></summary><div class="qa-b"><p>No. Many clients start with one, and we can add the other later.</p></div></details>
       <details class="qa"><summary>How long does a website take?<span class="pm" aria-hidden="true"></span></summary><div class="qa-b"><p>Usually 1 to 3 weeks, depending on the number of pages and features.</p></div></details>
@@ -1329,6 +1372,127 @@ function start(THREE,RBox){
   const go=async()=>{resize();try{if(renderer.compileAsync)await renderer.compileAsync(scene,cam)}catch(e){}born=(performance.now()-t0)/1000;host.classList.add("on");if(reduce)draw(99999);else play()};
   if(document.documentElement.classList.contains("ready")||!document.getElementById("splash"))go();else document.addEventListener("pn:ready",go,{once:true});
   addEventListener("pagehide",()=>{pause();ro.disconnect();renderer.dispose();scene.traverse(o=>{if(o.geometry)o.geometry.dispose()});[mG,mV,mW,mGlass,pmat].forEach(m=>m.dispose())});
+}
+</script>
+<script type="module">
+/* ---------- "Meet the crew": five 3D helpers, one per service (Three.js, lazy) ---------- */
+const host=document.getElementById("crew3d"),cap=document.getElementById("crewCap"),btns=[...document.querySelectorAll("#crewBtns button")];
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const TXT=[["Reels","I edit Reels with hooks and captions that stop the scroll."],["Posts","I design posts and carousels in your brand's style."],["Website","I build fast, mobile-friendly websites that bring you enquiries."],["Replies","I answer comments and messages so no customer is left waiting."],["Growth","I track your reach every month and do more of what works."]];
+let jump=()=>{};
+const pick=i=>{btns.forEach((b,k)=>b.setAttribute("aria-pressed",String(k===i)));const b=document.createElement("b");b.textContent=TXT[i][0]+": ";cap.replaceChildren(b,TXT[i][1]);jump(i)};
+btns.forEach((b,i)=>{b.setAttribute("aria-pressed","false");b.addEventListener("click",()=>pick(i))});
+
+const conn=navigator.connection||{};
+const weak=conn.saveData||/2g/.test(conn.effectiveType||"")||(navigator.deviceMemory&&navigator.deviceMemory<3);
+const glOK=()=>{try{return !!document.createElement("canvas").getContext("webgl2")}catch(e){return false}};
+if(host&&!weak&&glOK()){
+  const near=new IntersectionObserver(async([e])=>{
+    if(!e.isIntersecting)return;near.disconnect();
+    try{
+      const THREE=await import("three");
+      const {RoundedBoxGeometry}=await import("three/addons/geometries/RoundedBoxGeometry.js");
+      const {RoomEnvironment}=await import("three/addons/environments/RoomEnvironment.js");
+      crew(THREE,RoundedBoxGeometry,RoomEnvironment);
+    }catch(err){/* no 3D: the buttons still explain each job */}
+  },{rootMargin:"500px"});
+  near.observe(document.getElementById("crew"));
+}
+
+function crew(THREE,RBox,Room){
+  host.classList.add("on");
+  const mobile=innerWidth<781;
+  const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true,powerPreference:"low-power"});
+  renderer.setPixelRatio(Math.min(devicePixelRatio||1,mobile?1.5:2));
+  renderer.toneMapping=THREE.NeutralToneMapping;
+  host.appendChild(renderer.domElement);
+  const scene=new THREE.Scene();
+  const pm=new THREE.PMREMGenerator(renderer);scene.environment=pm.fromScene(new Room(),.04).texture;scene.environmentIntensity=.75;pm.dispose();
+  const cam=new THREE.PerspectiveCamera(30,1,.1,100);
+  const key=new THREE.DirectionalLight(0xffffff,1.8);key.position.set(3,6,6);scene.add(key);
+
+  const probe=document.createElement("i");probe.style.display="none";document.body.append(probe);
+  const css=v=>{probe.style.color=v;return new THREE.Color(getComputedStyle(probe).color)};
+  const colors=["#ff6b3d","var(--green)","var(--vio)","#ffc53d","#ff5fa2"].map(css);probe.remove();
+
+  const M=(c,o={})=>new THREE.MeshStandardMaterial({color:c,roughness:.32,metalness:.02,...o});
+  const ink=M(0x1b1530,{roughness:.2}),white=M(0xffffff,{roughness:.4}),blush=M(0xff8fa8,{roughness:.8});
+  const bodyGeo=new RBox(1.25,1.25,1.15,6,.36),eyeGeo=new THREE.CapsuleGeometry(.075,.17,6,14);
+  const smileGeo=new THREE.TorusGeometry(.11,.028,8,18,Math.PI),cheekGeo=new THREE.SphereGeometry(.075,14,10);
+  /* soft fake shadow */
+  const sc=document.createElement("canvas");sc.width=sc.height=128;const sx=sc.getContext("2d"),gr=sx.createRadialGradient(64,64,4,64,64,62);
+  gr.addColorStop(0,"rgba(20,10,50,.42)");gr.addColorStop(1,"rgba(20,10,50,0)");sx.fillStyle=gr;sx.fillRect(0,0,128,128);
+  const shTex=new THREE.CanvasTexture(sc),shGeo=new THREE.PlaneGeometry(1.9,.62);
+
+  const shape=(fn)=>{const s=new THREE.Shape();fn(s);const g=new THREE.ExtrudeGeometry(s,{depth:.12,bevelEnabled:true,bevelSize:.03,bevelThickness:.03,bevelSegments:3,curveSegments:14});g.center();return g};
+  const heart=shape(s=>{s.moveTo(0,-.3);s.bezierCurveTo(-.08,-.22,-.41,-.03,-.41,.16);s.bezierCurveTo(-.41,.36,-.13,.44,0,.27);s.bezierCurveTo(.13,.44,.41,.36,.41,.16);s.bezierCurveTo(.41,-.03,.08,-.22,0,-.3)});
+  const tri=shape(s=>{s.moveTo(-.2,-.27);s.lineTo(.3,0);s.lineTo(-.2,.27);s.closePath()});
+  const icon=i=>{const g=new THREE.Group(),add=(geo,m,x=0,y=0,z=0)=>{const o=new THREE.Mesh(geo,m);o.position.set(x,y,z);g.add(o);return o};
+    if(i===0)add(tri,white);
+    if(i===1)add(heart,white);
+    if(i===2){add(new RBox(.9,.62,.12,3,.06),white);add(new RBox(.9,.14,.14,2,.05),ink,0,.24,.01);add(new RBox(.6,.12,.06,2,.03),M(colors[2]),0,.02,.07);add(new RBox(.4,.08,.06,2,.03),M(colors[1]),0,-.16,.07)}
+    if(i===3){add(new RBox(.86,.54,.16,4,.14),white);const t=add(new THREE.ConeGeometry(.1,.22,12),white,-.22,-.32);t.rotation.z=2.6;[-.2,0,.2].forEach(x=>add(new THREE.SphereGeometry(.055,12,10),ink,x,0,.1))}
+    if(i===4)[.2,.36,.54].forEach((h,k)=>add(new RBox(.2,h,.2,2,.05),k===2?M(colors[1]):white,(k-1)*.27,h/2-.28));
+    return g};
+
+  const folk=colors.map((c,i)=>{
+    const root=new THREE.Group(),body=new THREE.Group(),face=new THREE.Group();
+    body.add(new THREE.Mesh(bodyGeo,M(c)));
+    const eyes=[-.22,.22].map(x=>{const e=new THREE.Mesh(eyeGeo,ink);e.position.set(x,.1,0);face.add(e);return e});
+    const sm=new THREE.Mesh(smileGeo,ink);sm.rotation.z=Math.PI;sm.position.y=-.12;face.add(sm);
+    [-.4,.4].forEach(x=>{const k=new THREE.Mesh(cheekGeo,blush);k.scale.z=.35;k.position.set(x,-.1,-.02);face.add(k)});
+    face.position.z=.575;body.add(face);
+    const ic=icon(i);ic.position.y=1.12;body.add(ic);
+    const sh=new THREE.Mesh(shGeo,new THREE.MeshBasicMaterial({map:shTex,transparent:true,depthWrite:false}));sh.position.set(0,-.72,.1);
+    root.add(body,sh);scene.add(root);
+    return {root,body,face,eyes,ic,sh,i,ph:i*1.3,blink:1+Math.random()*4,jt:9,rx:0,ry:0,x:0,y:0,s:1};
+  });
+  jump=i=>{folk[i].jt=0;if(!running)draw(0)};
+
+  const layout=()=>{const w=host.clientWidth,h=host.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);cam.aspect=w/h;
+    const two=cam.aspect<1.5; /* narrow phones: 3 on top, 2 below */
+    folk.forEach((f,i)=>{if(two){const top=i<3;f.x=top?(i-1)*1.75:(i-3.5)*1.75;f.y=top?1.15:-1.35}else{f.x=(i-2)*1.72;f.y=0}});
+    const hw=two?2.75:4.6,hh=two?2.75:1.55,t=Math.tan(THREE.MathUtils.degToRad(15));
+    cam.position.set(0,two?.35:.55,Math.max(hh/t,hw/(t*cam.aspect)));cam.lookAt(0,two?.1:.25,0);cam.updateProjectionMatrix();if(!running)draw(0)};
+
+  /* pointer: helpers look at it; hover or tap makes them jump */
+  const ray=new THREE.Raycaster(),ndc=new THREE.Vector2(9,9),look=new THREE.Vector3(0,0,6);let hot=null;
+  const aim=e=>{const r=host.getBoundingClientRect();ndc.set((e.clientX-r.left)/r.width*2-1,-((e.clientY-r.top)/r.height*2-1));};
+  const hitTest=()=>{ray.setFromCamera(ndc,cam);const h=ray.intersectObjects(folk.map(f=>f.body),true)[0];if(!h)return null;let o=h.object;while(o&&!folk.some(f=>f.body===o))o=o.parent;return folk.find(f=>f.body===o)||null};
+  document.getElementById("crew").addEventListener("pointermove",aim,{passive:true});
+  host.addEventListener("pointerdown",e=>{aim(e);const f=hitTest();if(f)pick(f.i)});
+
+  let running=false,visible=false,born=0,last=0,slow=0,n=0;
+  const {damp}=THREE.MathUtils;
+  const draw=dt=>{
+    const s=performance.now()/1000;
+    if(!mobile){const f=Math.abs(ndc.x)<=1&&Math.abs(ndc.y)<=1?hitTest():null;if(f!==hot){hot=f;host.style.cursor=f?"pointer":"";if(f&&f.jt>1)f.jt=0}}
+    look.set(Math.max(-1.4,Math.min(1.4,ndc.x))*cam.position.z*.27*cam.aspect,Math.max(-1.4,Math.min(1.4,ndc.y))*2,5);
+    if(ndc.x>8)look.set(Math.sin(s*.5)*3,.4,5);
+    folk.forEach(f=>{
+      f.jt+=dt*1.6;const p=Math.min(1,f.jt),up=reduce?0:Math.sin(Math.PI*p)*.55,sq=reduce||p>=1?0:Math.sin(p*Math.PI*2)*.12;
+      const g=reduce?1:Math.max(0,Math.min(1,(s-born-f.i*.13)/.7)),pop=g<1?1-Math.pow(1-g,3)*Math.cos(g*5):1;
+      f.root.position.set(f.x,f.y,0);f.root.scale.setScalar(Math.max(.001,pop));
+      const bob=reduce?0:Math.sin(s*1.7+f.ph)*.05;
+      f.body.position.y=bob+up;f.body.scale.set(1-sq*.6,1+sq,1-sq*.6);
+      const ty=Math.atan2(look.x-f.x,look.z)*.75,tx=-Math.atan2(look.y-f.y,look.z)*.5;
+      f.ry=dt?damp(f.ry,ty,5,dt):ty;f.rx=dt?damp(f.rx,tx,5,dt):tx;
+      f.body.rotation.set(f.rx,f.ry,reduce?0:Math.sin(s*1.1+f.ph)*.04);
+      f.face.position.x=f.ry*.12;f.face.position.y=-f.rx*.12;
+      f.blink-=dt;if(f.blink<-.13)f.blink=2+Math.random()*4;const b=f.blink<0?.12:1;f.eyes.forEach(e=>e.scale.y=b);
+      f.ic.rotation.y=reduce?0:Math.sin(s*1.3+f.ph)*.5+(p<1?p*Math.PI*2:0);f.ic.position.y=1.12+(reduce?0:Math.sin(s*2+f.ph)*.05);
+      f.sh.material.opacity=1-up*.9;f.sh.scale.setScalar(1-up*.45);
+    });
+    renderer.render(scene,cam);
+  };
+  const loop=t=>{if(!running)return;requestAnimationFrame(loop);const dt=Math.min((t-last)/1000,.1);last=t;draw(dt);
+    if(n<60){n++;slow+=dt;if(n===60&&slow/60>.034){renderer.setPixelRatio(1);layout()}}};
+  const play=()=>{if(running||reduce||!visible||document.hidden)return;running=true;last=performance.now();requestAnimationFrame(loop)};
+  const pause=()=>{running=false};
+  new ResizeObserver(layout).observe(host);
+  new IntersectionObserver(([e])=>{visible=e.isIntersecting;if(visible&&!born)born=performance.now()/1000;visible?play():pause()},{threshold:.15}).observe(host);
+  document.addEventListener("visibilitychange",()=>document.hidden?pause():play());
+  layout();if(reduce)draw(0);
 }
 </script>
 <script>
