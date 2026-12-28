@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>PixelNest Digital | Social Media Management &amp; Website Building in Bhubaneswar</title>
 <meta name="description" content="PixelNest Digital: social media management and website building for growing brands in Bhubaneswar and across Odisha. Reels, posts, page management and fast, mobile-friendly websites.">
-<meta name="theme-color" content="#ffcdb0">
+<meta name="theme-color" content="#0b090b">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="PixelNest Digital">
 <meta property="og:title" content="PixelNest Digital | Social media management & website building">
@@ -16,10 +16,10 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="media/fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="media/css/site.css?v=3">
+<link rel="stylesheet" href="media/css/site.css?v=6">
 <link rel="stylesheet" href="media/css/samples.css?v=1">
 <script type="importmap">{"imports":{"three":"./media/vendor/three/three.module.min.js","three/addons/":"./media/vendor/three/addons/"}}</script>
-<link rel="modulepreload" href="media/js/3d/scenes.js"><link rel="modulepreload" href="media/js/3d/engine.js"><link rel="modulepreload" href="media/js/3d/cast.js">
+<link rel="modulepreload" href="media/js/3d/main.js"><link rel="modulepreload" href="media/js/3d/film-hero.js"><link rel="modulepreload" href="media/js/3d/director.js"><link rel="modulepreload" href="media/js/3d/gear.js"><link rel="modulepreload" href="media/js/3d/engine.js"><link rel="modulepreload" href="media/js/3d/cast.js">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"PixelNest Digital","description":"Social media management and website building for growing brands.","areaServed":["Bhubaneswar","Odisha"],"address":{"@type":"PostalAddress","addressLocality":"Bhubaneswar","addressRegion":"Odisha","addressCountry":"IN"},"telephone":"+91-99378-00632","email":"pixelnestdigital964@gmail.com","sameAs":["https://www.instagram.com/pix_elnestdigital/"],"priceRange":"₹₹"}</script>
 </head>
 <body>
@@ -98,22 +98,58 @@
 <div id="x3d" aria-hidden="true"></div>
 
 <main>
-<!-- 1. Hero -->
-<section class="hero" id="top">
-  <div class="stage" id="st-hero" aria-hidden="true"></div>
-  <div class="in">
-    <div class="slot" id="heroSlot"><img src="media/img/nest.webp" width="1288" height="1176" alt="The PixelNest crew, nine small 3D creatures with beaks, crowded in and around a colourful woven nest" fetchpriority="high"></div>
+<!-- 1. Opening film -->
+<section class="hero film dark" id="top">
+  <div class="pin" id="heroPin"><div class="stick">
+    <div class="stage" id="st-hero" aria-hidden="true"></div>
+    <div class="slot" id="heroSlot"><img src="media/img/camera.webp" width="1200" height="1000" alt="A cinema camera on a studio case, with the PixelNest crew working around it" fetchpriority="high"></div>
     <div class="hero-t">
       <p class="for" id="forWho" hidden></p>
       <h1 class="fx">We grow your brand on <em>social media</em> and build your <em>website.</em></h1>
       <p class="rot"><b id="rot">We shoot it.</b> You run your business.</p>
       <div class="row"><a class="btn" href="#contact">Book a free call</a><a class="btn line" href="#services">Explore our services</a></div>
     </div>
-  </div>
+    <div class="tags" id="heroTags" aria-hidden="true"><span>Plan</span><span class="b">Shoot</span><span>Edit</span><span class="b">Post</span><span>Reply</span><span class="b">Report</span></div>
+    <p class="cap" id="heroMid">Every part of your brand, working together.</p>
+    <div class="hero-end" id="heroEnd"><p class="big">We shoot it.<br>You run your business.</p><div class="row"><a class="btn" href="#contact">Book a free call</a></div></div>
+    <i class="bar" aria-hidden="true"></i>
+  </div></div>
 </section>
 
-<!-- 2. Shop builder -->
-<section class="build awning" id="build" style="--prev:var(--peach)">
+<!-- 2. The studio: social media -->
+<section class="film dark studio" id="services">
+  <div class="pin" id="studioPin"><div class="stick">
+    <div class="stage" id="st-studio" aria-hidden="true"></div>
+    <div class="f-head" id="studioHead"><h2 class="caps">We make your brand impossible to scroll past.</h2></div>
+    <ul class="f-list" id="studioList" aria-label="Social media management"><li>Content plan and posting calendar</li><li>Reels editing, hooks and captions</li><li>Post and carousel design</li><li>Profile setup: bio, highlights and branding</li><li>Replies to comments and messages</li><li>Monthly report on reach and followers</li></ul>
+    <i class="bar" aria-hidden="true"></i>
+  </div></div>
+</section>
+
+<!-- 3. From raw footage to Reels -->
+<section class="film cut" id="cut">
+  <div class="pin" id="cutPin"><div class="stick">
+    <div class="stage" id="st-cut" aria-hidden="true"></div>
+    <div class="f-head mid" id="cutHead"><h2 class="fx">From raw footage to Reels</h2></div>
+    <div class="tags" id="cutTags" aria-hidden="true"><span>Footage</span><span>Colour</span><span>Captions</span><span>Music</span></div>
+    <ol class="f-steps" id="cutCues"><li>Send us clips, or we film them</li><li>We open every shot up</li><li>We cut, caption and score it</li><li>Your Reel, ready to post</li></ol>
+    <i class="bar" aria-hidden="true"></i>
+  </div></div>
+</section>
+
+<!-- 4. Websites -->
+<section class="film web" id="web">
+  <div class="pin" id="webPin"><div class="stick">
+    <div class="stage" id="st-web" aria-hidden="true"></div>
+    <div class="f-head side" id="webHead"><h2 class="caps">We don’t just build websites. <span>We build digital experiences.</span></h2>
+    <ul id="webList" aria-label="Website building"><li>Business sites</li><li>Landing pages</li><li>Portfolio sites</li><li>Online stores with payments</li><li>Redesigns of old websites</li><li>Domain, hosting, WhatsApp and Maps</li><li>Updates and maintenance</li></ul></div>
+    <p class="sizes" id="webSizes" aria-hidden="true"><span>Desktop</span><span>Tablet</span><span>Phone</span></p>
+    <i class="bar" aria-hidden="true"></i>
+  </div></div>
+</section>
+
+<!-- 5. Shop builder -->
+<section class="build awning" id="build" style="--prev:#9bd6ff">
   <div class="stage" id="st-build" aria-hidden="true"></div>
   <div class="in">
     <div class="build-l">
@@ -132,8 +168,8 @@
   </div>
 </section>
 
-<!-- 3. Pick what you need / 4. Two services -->
-<section class="services" id="services">
+<!-- 6. Pick what you need -->
+<section class="pick-s" id="pick">
   <div class="pin" id="pickPin">
     <div class="stick pick">
       <div class="stage" id="st-pick" aria-hidden="true"></div>
@@ -145,12 +181,30 @@
       </div>
     </div>
   </div>
-  <div class="duo">
+</section>
+
+<!-- 7. Crew -->
+<section class="crew" id="crew">
+  <div class="stage" id="st-crew" aria-hidden="true"></div>
+  <div class="in">
+    <div aria-live="polite">
+      <h2>Meet the crew. Everyone has a job.</h2>
+      <div class="big" id="crewName">Reels</div>
+    </div>
+    <div class="crew-r">
+      <p><b><span id="crewWho">Loop</span>, <span id="crewRole">the editor</span>.</b> <span id="crewText">Edits your clips with hooks and captions that stop the scroll.</span></p>
+      <div class="chips" id="crewChips" role="group" aria-label="Choose a crew member"></div>
+      <div class="row"><button class="btn" id="work-btn" type="button">Put the crew to work</button><button class="btn line" id="grav" type="button" aria-pressed="false">Turn off gravity</button><a id="crewBook" class="txt" href="#contact" hidden>Book a free call</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- 8. Two services, one team -->
+<section class="film duo" id="both">
+  <div class="pin" id="duoPin"><div class="stick">
     <div class="stage" id="st-duo" aria-hidden="true"></div>
-    <h2 class="fx">Two services.<br>One team.</h2>
-    <div class="duo-g">
-      <article class="da">
-        <div class="duo-a" id="duoA"><i class="act d1" data-who="loop" data-depth=".6" aria-hidden="true"></i><i class="act d2" data-thing="2" data-depth="2" aria-hidden="true"></i><i class="act d3" data-thing="3" data-depth="1.6" data-flip="1" aria-hidden="true"></i><i class="act d4" data-thing="10" data-depth="1.2" aria-hidden="true"></i></div>
+    <div class="f-head mid" id="duoHead"><h2 class="caps">Two services.<br>One team.</h2></div>
+      <article class="da" id="duoSocial">
         <h3>Social media management</h3>
         <p>We run your Instagram and other social accounts every month.</p>
         <ul>
@@ -163,8 +217,7 @@
         </ul>
         <p class="bill">Billed as a monthly plan</p>
       </article>
-      <article class="db">
-        <div class="duo-a" id="duoB"><i class="act d1" data-who="stax" data-depth=".6" aria-hidden="true"></i><i class="act d2" data-thing="1" data-depth="1.6" data-flip="1" aria-hidden="true"></i><i class="act d3" data-thing="9" data-depth="2" aria-hidden="true"></i><i class="act d4" data-who="drift" data-depth="1.4" aria-hidden="true"></i></div>
+      <article class="db" id="duoWeb">
         <h3>Website building</h3>
         <p>Fast, mobile-friendly websites for any kind of business.</p>
         <ul>
@@ -178,30 +231,12 @@
         </ul>
         <p class="bill">One-time project fee, with optional monthly maintenance</p>
       </article>
-    </div>
-    <p class="duo-n rise">Take just one, or combine both. Your Instagram and your website will look and sound like the same brand.</p>
-  </div>
+    <p class="duo-n" id="duoNote">Take just one, or combine both. Your Instagram and your website will look and sound like the same brand.</p>
+    <i class="bar" aria-hidden="true"></i>
+  </div></div>
 </section>
 
-<!-- 5. Crew -->
-<section class="crew" id="crew">
-  <div class="stage" id="st-crew" aria-hidden="true"></div>
-  <div class="in">
-    <div class="slot" id="crewPile" aria-hidden="true"></div>
-    <div class="crew-r">
-      <h2>Meet the crew. Everyone has a job.</h2>
-      <div class="slot" id="crewSlot" aria-hidden="true"></div>
-      <div aria-live="polite">
-        <div class="big" id="crewName">Reels</div>
-        <p><b id="crewWho">Loop</b> <span id="crewText">Edits your clips with hooks and captions that stop the scroll.</span></p>
-      </div>
-      <div class="chips" id="crewChips" role="group" aria-label="Choose a crew member"></div>
-      <div class="row"><button class="btn" id="work-btn" type="button">Put the crew to work</button><button class="btn line" id="grav" type="button" aria-pressed="false">Turn off gravity</button><a id="crewBook" class="txt" href="#contact" hidden>Book a free call</a></div>
-    </div>
-  </div>
-</section>
-
-<!-- 6. Process -->
+<!-- 9. Process -->
 <section class="process" id="process">
   <div class="pin" id="linePin">
     <div class="stick">
@@ -219,11 +254,11 @@
   </div>
 </section>
 
-<!-- 7. Work -->
-<section class="work-s awning" id="work" style="--prev:var(--cobalt)">
+<!-- 10. Work -->
+<section class="work-s awning" id="work" style="--prev:#2b2730">
   <div class="stage" id="st-work" aria-hidden="true"></div>
   <div class="in">
-    <h2 class="fx">Recent work</h2>
+    <h2 class="fx">Our creative work</h2>
     <div class="reel">
       <div class="cphone" id="reelPhone" role="button" tabindex="0" aria-label="Play the Reel full screen">
         <video id="cafeReel" src="media/cafe-reel.mp4" poster="media/cafe-reel-poster.jpg" autoplay muted loop playsinline preload="none" width="720" height="1280" aria-label="Cafe Reel shot by PixelNest Digital"></video>
@@ -238,7 +273,7 @@
         <ul><li>On-location shoot with phone-ready vertical framing</li><li>Edit, music and on-screen titles</li><li>Delivered ready to post as a Reel or Story</li></ul>
         <a class="btn" href="#contact">Get a Reel like this</a>
       </div>
-      <i class="act w1" data-who="shutter" data-flip="1" aria-hidden="true"></i>
+      <i class="act w2" data-gear="light" data-turn="-1.05" aria-hidden="true"></i><i class="act w3" data-gear="camera" data-turn="-1" data-still aria-hidden="true"></i><i class="act w1" data-who="shutter" data-flip="1" aria-hidden="true"></i>
     </div>
     <div class="reelbox" id="reelBox" hidden role="dialog" aria-modal="true" aria-label="Cafe Reel"><div class="reelbig"><video id="reelBig" src="media/cafe-reel.mp4" poster="media/cafe-reel-poster.jpg" loop playsinline controls preload="none"></video><button class="reelclose" id="reelClose" type="button" aria-label="Close video">×</button></div></div>
     <p class="lead rise">Feeds, Reels and websites, made to fit each brand.</p>
@@ -247,11 +282,12 @@
   </div>
 </section>
 
-<!-- 8. Prices -->
+<!-- 11. Prices -->
 <section class="packs" id="packages">
   <div class="stage" id="st-price" aria-hidden="true"></div>
   <div class="in">
     <h2 class="fx">How much?</h2>
+    <i class="act g1" data-gear="lens" data-depth="1.6" aria-hidden="true"></i><i class="act g2" data-gear="clapper" data-depth="1.1" data-flip="1" aria-hidden="true"></i>
     <div class="packs-h"><p class="lead">Simple, affordable plans for businesses in Bhubaneswar and across Odisha. Every plan starts with a free call.</p>
     <div class="tabs" role="tablist" aria-label="Package type">
       <button class="tab" role="tab" id="tab-social" aria-controls="pk-social" aria-selected="true" data-tab="social">Social media</button>
@@ -266,20 +302,20 @@
   </div>
 </section>
 
-<!-- 9. Why -->
+<!-- 12. Why -->
 <section class="why" id="why">
   <div class="stage" id="st-why" aria-hidden="true"></div>
   <div class="in">
     <h2 class="sr">Why PixelNest</h2>
-    <article class="y1"><h3 class="fx">One team, one brand.</h3><p>Your website and Instagram share the same look and voice, without managing two agencies.</p><i class="act ya" data-who="stax" data-depth=".4" aria-hidden="true"></i><i class="act yb" data-who="loop" data-depth=".7" data-flip="1" aria-hidden="true"></i></article>
-    <article class="y2"><h3 class="fx">Video first.</h3><p>We build content around Reels, the format that reaches the most new people today.</p><i class="act ya" data-who="shutter" data-depth=".6" aria-hidden="true"></i></article>
-    <article class="y3"><h3 class="fx">Clear plans.</h3><p>You know exactly what you get each month, with no hidden extras.</p><i class="act ya" data-who="prism" data-depth=".5" aria-hidden="true"></i></article>
-    <article class="y4"><h3 class="fx">Easy to reach.</h3><p>Talk to us directly on WhatsApp. No ticket systems.</p><i class="act ya" data-who="beads" data-depth=".5" aria-hidden="true"></i></article>
-    <article class="y5"><h3 class="fx">Fair prices.</h3><p>Made for local businesses, with a launch offer for our first 5 clients.</p><i class="act ya" data-who="nova" data-depth=".8" data-float aria-hidden="true"></i><i class="act yb" data-who="boost" data-depth=".4" aria-hidden="true"></i></article>
+    <article class="y1"><h3 class="fx">One team, one brand.</h3><p>Your website and Instagram share the same look and voice, without managing two agencies.</p><i class="act ya" data-who="stax" data-hold="site" aria-hidden="true"></i><i class="act yb" data-who="loop" data-hold="phone" data-flip="1" aria-hidden="true"></i></article>
+    <article class="y2"><h3 class="fx">Video first.</h3><p>We build content around Reels, the format that reaches the most new people today.</p><i class="act yc" data-gear="camera" data-turn="-.75" data-still aria-hidden="true"></i><i class="act ya" data-who="shutter" aria-hidden="true"></i></article>
+    <article class="y3"><h3 class="fx">Clear plans.</h3><p>You know exactly what you get each month, with no hidden extras.</p><i class="act ya" data-who="prism" data-hold="plan" aria-hidden="true"></i></article>
+    <article class="y4"><h3 class="fx">Easy to reach.</h3><p>Talk to us directly on WhatsApp. No ticket systems.</p><i class="act ya" data-who="beads" data-hold="chat" aria-hidden="true"></i></article>
+    <article class="y5"><h3 class="fx">Fair prices.</h3><p>Made for local businesses, with a launch offer for our first 5 clients.</p><i class="act ya" data-who="nova" data-depth=".8" data-float aria-hidden="true"></i><i class="act yb" data-who="boost" data-hold="tag" aria-hidden="true"></i></article>
   </div>
 </section>
 
-<!-- 10. Questions -->
+<!-- 13. Questions -->
 <section class="faq-s" id="faq">
   <div class="stage" id="st-faq" aria-hidden="true"></div>
   <div class="in">
@@ -293,17 +329,17 @@
   </div>
 </section>
 
-<!-- 11. Finale -->
-<section class="finale" id="finale">
-  <div class="stage" id="st-end" aria-hidden="true"></div>
-  <div class="in">
-    <h2 class="fx">Your crew is ready. Are you?</h2>
-    <a class="btn" href="#contact">Book a free call</a>
-    <div class="slot" id="endPile" aria-hidden="true"><div id="endSlot"></div></div>
-  </div>
+<!-- 14. Finale -->
+<section class="film dark finale" id="finale">
+  <div class="pin" id="endPin"><div class="stick">
+    <div class="stage" id="st-end" aria-hidden="true"></div>
+    <div class="f-head mid" id="endHead"><h2 class="caps">Your brand deserves the spotlight.</h2></div>
+    <div class="end-t" id="endText"><p class="big">Your crew is ready. Are you?</p><a class="btn" href="#contact">Book a free call</a></div>
+    <i class="bar" aria-hidden="true"></i>
+  </div></div>
 </section>
 
-<!-- 12. Contact -->
+<!-- 15. Contact -->
 <section class="contact" id="contact">
   <div class="stage" id="st-contact" aria-hidden="true"></div>
   <div class="in">
@@ -346,11 +382,11 @@
 
 <div class="guide" id="guideBox"><div id="guideSay" aria-hidden="true"></div><a id="guide" href="https://wa.me/919937800632?text=Hi%20PixelNest%20Digital%2C%20I%27d%20like%20to%20know%20more%20about%20your%20services." target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp"><canvas width="8" height="8" aria-hidden="true"></canvas></a></div>
 
-<script src="media/js/site.js?v=2"></script>
+<script src="media/js/site.js?v=4"></script>
 <script type="module">
 /* load the 3D while the splash plays (it starts itself as the splash lifts); if anything fails the page stays complete without it */
 const root=document.documentElement;
-if(root.classList.contains("has3d"))import("./media/js/3d/scenes.js").catch(e=>{console.warn("3D off:",e);root.classList.remove("has3d")});
+if(root.classList.contains("has3d")){document.addEventListener("pn:ready",()=>setTimeout(()=>root.classList.add("late"),700));import("./media/js/3d/main.js").catch(e=>{console.warn("3D off:",e);root.classList.remove("has3d")})}
 </script>
 </body>
 </html>

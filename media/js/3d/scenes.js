@@ -2,18 +2,35 @@
 import * as THREE from "three";
 import { FontLoader } from "three/addons/loaders/FontLoader.js";
 import { TextGeometry } from "three/addons/geometries/TextGeometry.js";
-import { frame, root, renderer, stages, Stage, Pile, $, C, mat, mesh, group, box, heartG, playG, starG, mouse, mobile, reduce, clamp, damp, rnd, ease, pop, progress, framePoint, setGuide, start } from "./engine.js";
+import { Stage, Pile, $, C, mat, mesh, group, box, heartG, playG, starG, mouse, mobile, reduce, clamp, damp, rnd, ease, pop, progress, framePoint } from "./engine.js";
 import { Nestling, KINDS, nest, egg, cloud, shadow } from "./cast.js";
 import { THINGS } from "./objects.js";
+import { GEAR, phone, flexFrame, card, glow, art, rr, FONT, K } from "./gear.js";
+import "./film-studio.js";
+import "./film-cut.js";
+import "./film-web.js";
 import "./shop.js";
+import "./film-crew.js";
+import "./film-duo.js";
+import "./film-end.js";
 import { guide } from "./guide.js";
 
+/* equipment scaled to the same size as a character, and the things characters hold up */
+const fitted = k => { const o = GEAR[k](), b = new THREE.Box3().setFromObject(o), s = b.getSize(new THREE.Vector3()), c = b.getCenter(new THREE.Vector3()), g = new THREE.Group(), z = k === "light" ? .62 : 2.1 / Math.max(s.x, s.y, s.z); if (k === "light") c.set(0, 0, 0); o.position.addScaledVector(c, -1); g.add(o); g.scale.setScalar(z); return group(g); };
+const board = (w, h, draw) => { const g = group(mesh(box(w + .1, h + .1, .08, .05), "#17171b"), card(w, h, .04, glow(art(512, 512 * h / w | 0, draw)))); g.children[1].position.z = .045; return g; }, put = (g, x, y, z, s, ry = 0) => { g.position.set(x, y, z); g.scale.setScalar(s); g.rotation.y = ry; return g; };
+const HOLD = {
+  phone: () => put(phone(), .15, -.1, 1.0, .42, -.2),
+  site: () => put(board(1.7, 1.1, (x, w, h) => { x.fillStyle = "#fff6ea"; x.fillRect(0, 0, w, h); rr(x, 18, 16, w - 36, 44, 12, "#17171b"); rr(x, 18, 80, 250, 34, 8, "#17171b"); rr(x, 18, 126, 190, 34, 8, "#17171b"); rr(x, 18, 184, 130, 46, 20, "#ff7a1f"); rr(x, 300, 80, 194, 150, 16, "#8fd0ff"); rr(x, 18, 252, w - 36, 60, 14, "#cdbfff"); }), 0, -.35, 1.05, .8),
+  plan: () => put(board(1.2, 1.4, (x, w, h) => { x.fillStyle = "#fff6ea"; x.fillRect(0, 0, w, h); x.fillStyle = "#17171b"; x.font = "800 74px " + FONT; x.fillText("Your plan", 40, 100); for (let i = 0; i < 4; i++) { rr(x, 40, 150 + i * 104, 62, 62, 16, "#1c9b63"); x.strokeStyle = "#fff"; x.lineWidth = 11; x.lineCap = "round"; x.beginPath(); x.moveTo(56, 182 + i * 104); x.lineTo(67, 194 + i * 104); x.lineTo(87, 168 + i * 104); x.stroke(); rr(x, 128, 168 + i * 104, [320, 250, 300, 210][i], 26, 10, "#c9bfcf"); } }), .1, -.35, 1.0, .72, -.1),
+  chat: () => group(put(phone(), .42, -.5, .75, .34, -.3), ...[["#1c9b63", -.62, .62, .95], ["#fffaf2", .72, 1.18, .8]].map(([c, x, y, s]) => put(group(mesh(box(.8, .5, .2, .12), c), ...[-.2, 0, .2].map(k => mesh(new THREE.SphereGeometry(.055, 12, 10), c === "#fffaf2" ? "#17171b" : "#fff", k, 0, .11))), x, y, .3, s * .8))),
+  tag: () => put(group(mesh(box(1.3, .72, .1, .1), "#ff7a1f"), (() => { const c = card(1.2, .62, .06, glow(art(480, 248, (x) => { rr(x, 0, 0, 480, 248, 26, "#ff7a1f"); x.fillStyle = "#17171b"; x.font = "800 118px " + FONT; x.fillText("20% off", 26, 166); }))); c.position.z = .056; return c; })()), 0, -.35, .85, .85, 0)
+};
 /* ---------- actors: any element with data-who or data-thing gets a character or object fitted to it ---------- */
 const cast = (st, host) => {
-  const all = [...host.querySelectorAll("[data-who],[data-thing]")].map((el, i) => {
-    const who = el.dataset.who, h = who ? new Nestling(who) : null, o = h ? h.root : group(THINGS[+el.dataset.thing][1]());
+  const all = [...host.querySelectorAll("[data-who],[data-thing],[data-gear]")].map((el, i) => {
+    const who = el.dataset.who, h = who ? new Nestling(who, { rig: true }) : null, o = h ? h.root : el.dataset.gear ? fitted(el.dataset.gear) : group(THINGS[+el.dataset.thing][1]()); if (el.dataset.hold) { const g = HOLD[el.dataset.hold](); h.body.add(g); h.pose = [.5, 1.4, .5, 1.4]; }
     st.scene.add(o); o.visible = false; let sh = null; if (h && !h.floats && !("float" in el.dataset)) { sh = shadow(); sh.visible = false; st.scene.add(sh); }
-    return { el, h, o, sh, float: h ? h.floats || "float" in el.dataset : true, born: -1, hop: 9, near: 0, ph: i * 1.7, depth: +(el.dataset.depth || 0), flip: el.dataset.flip ? -1 : 1, i, x: 0, y: 0 };
+    return { el, h, o, sh, float: h ? h.floats || "float" in el.dataset : !("still" in el.dataset), born: -1, hop: 9, near: 0, ph: i * 1.7, depth: +(el.dataset.depth || 0), flip: el.dataset.flip ? -1 : 1, i, x: 0, y: 0, turn: +(el.dataset.turn || 0), still: "still" in el.dataset };
   });
   const cheer = a => { a.hop = 0; if (a.h) a.h.joy = 1; };
   addEventListener("x:cheer", e => all.forEach(a => { if (a.el.id === e.detail || a.el.closest("#" + e.detail)) cheer(a); }));
@@ -31,39 +48,13 @@ const cast = (st, host) => {
       a.hop += dt; const j = reduce ? 0 : Math.sin(Math.min(1, a.hop / .55) * Math.PI) * .34, sq = reduce || a.hop > .9 ? 0 : Math.sin(a.hop * 14) * .09 * Math.exp(-a.hop * 3), fl = a.float && !reduce ? Math.sin(t * 1.25 + a.ph) * .09 : 0;
       a.o.position.set(a.x, a.y + (j + fl) * r, a.sh ? 0 : a.depth); a.o.scale.set(r * g * (1 + sq), r * g * (1 - sq), r * g * (1 + sq));
       if (a.h) { a.h.look(e.x, e.y, a.x, a.y, dt); a.o.rotation.z = reduce ? 0 : Math.sin(t * .9 + a.ph) * (a.float ? .09 : .025) + (1 - u) * a.flip; }
+      else if (a.turn) a.o.rotation.set(.08, a.turn + (reduce ? 0 : Math.sin(t * .5 + a.ph) * .1) + mx * .12, 0);
       else a.o.rotation.set(reduce ? .12 : Math.sin(t * .8 + a.ph) * .2 + .1 - my * .2, reduce ? -.35 * a.flip : Math.sin(t * .6 + a.ph) * .45 - .2 * a.flip + mx * .35 + (a.hop < .8 ? (1 - a.hop / .8) * 6.28 : 0), Math.sin(t * .5 + a.ph) * .12);
       if (a.sh) { a.sh.visible = true; a.sh.position.set(a.x, a.y - r * 1.0, -r * .8); a.sh.scale.setScalar(r * g * (1 - j * .7)); a.sh.material.opacity = 1 - j; }
     }
   };
 };
-["#st-duo", "#st-why", "#st-faq", "#st-work", "#st-contact"].forEach(id => new Stage(id, st => cast(st, st.el.parentElement)));
-
-/* ---------- 1. hero: the family in its nest ---------- */
-new Stage("#st-hero", st => {
-  const poster = $("#heroSlot img"), slot = $("#heroSlot"), world = new THREE.Group(), n = nest(); st.scene.add(world); world.add(n); n.position.set(0, -2.05, 0); n.scale.set(2.75, 2.5, 2.3); n.rotation.x = .3;
-  /* who, x, y, z, size, depth of parallax; "f" floats free of the nest */
-  const place = [["shutter", .05, -.35, .55, 1.42, 1], ["loop", -1.85, -.5, .15, 1.1, .7], ["puff", 1.9, -.55, .25, 1.05, .8], ["beads", 1.05, 1.1, -1.1, 1.45, .3], ["stax", -1.1, 1.15, -1.2, 1.15, .3], ["nova", -2.95, 1.65, .4, .95, 1.5, "f"], ["drift", 2.75, 2.35, .2, .98, 1.4, "f"], ["boost", -3.05, -2.45, 1.7, 1.0, 1.7], ["prism", 2.75, -2.45, 1.6, .98, 1.7]];
-  const L = place.map(([k, x, y, z, r, d, f], i) => { const h = new Nestling(k); world.add(h.root); const sh = z > 1.5 ? shadow() : null; if (sh) world.add(sh); return { h, x, y, z, r, d, f, i, sh, hop: 9, px: 0, py: 0 }; });
-  const bits = [[2, -3.75, -.35, .34], [3, 3.35, .75, .3], [0, -.25, 3.35, .32], [13, 3.15, -.55, .22], [9, -3.3, 3.2, .26], [1, 1.1, 3.45, .3]].map(([i, x, y, r], k) => { const o = group(THINGS[i][1]()); world.add(o); return { o, x, y, r, k }; });
-  st.el.parentElement.addEventListener("pointerdown", e => { const p = st.at(e.clientX, e.clientY); L.forEach(a => { if (Math.hypot(p.x - a.wx, p.y - a.wy) < a.wr) { a.hop = 0; a.h.joy = 1; } }); });
-  /* a still picture of this scene is on the page already: match its pose, then swap it out */
-  let shown = 0; if (poster?.naturalWidth) st.t = 6;
-  return dt => {
-    if (shown < 3 && ++shown === 3) document.documentElement.classList.add("live3d");
-    const s = st.slot(slot), e = st.eye(), t = st.t, z = Math.min(s.w / 7.1, s.h / 7.2), sc = clamp(scrollY / innerHeight, 0, 1), mx = mouse.live ? clamp((mouse.cx / innerWidth - .5) * 2, -1, 1) : Math.sin(t * .4) * .3, my = mouse.live ? clamp((mouse.cy / innerHeight - .5) * 2, -1, 1) : 0;
-    world.scale.setScalar(z); world.position.set(s.x, s.y - .15 * z, 0); world.rotation.y = damp(world.rotation.y, mx * .1, 3, dt);
-    const n0 = ease(t / .9); n.scale.set(2.75 * n0, 2.5 * n0, 2.3 * n0); n.rotation.y = t * .03 + sc * .8;
-    for (const a of L) {
-      const u = reduce ? 1 : clamp((t - .35 - a.i * .11) / .85, 0, 1), g = pop(u), hit = mouse.live && Math.hypot(e.x - a.wx, e.y - a.wy) < a.wr * .8; if (hit && !a.near && a.hop > 1) { a.hop = 0; a.h.joy = 1; } a.near = hit; a.hop += dt;
-      const j = reduce ? 0 : Math.sin(Math.min(1, a.hop / .6) * Math.PI) * .4, fl = reduce ? 0 : Math.sin(t * (a.f ? 1.1 : 1.5) + a.i * 1.3) * (a.f ? .17 : .06);
-      const x = a.x + mx * a.d * .16, y = a.y + (1 - ease(u)) * (a.f ? 3 : -2.2) + j + fl - my * a.d * .08 + sc * a.d * (a.f ? 1.7 : .55);
-      a.h.root.position.set(x, y, a.z); a.h.root.scale.setScalar(a.r * Math.max(.001, g)); a.h.root.rotation.z = reduce ? 0 : Math.sin(t * .8 + a.i) * (a.f ? .13 : .04) + sc * (a.x < 0 ? .5 : -.5) * a.d * .4;
-      a.wx = s.x + x * z; a.wy = s.y + (y - .15) * z; a.wr = a.r * z; a.h.look(e.x, e.y, a.wx, a.wy, dt);
-      if (a.sh) { a.sh.position.set(x, a.y - a.r * 1.0, a.z - .7); a.sh.scale.setScalar(a.r * g * (1 - j * .5)); a.sh.material.opacity = (1 - j) * (1 - sc); }
-    }
-    for (const b of bits) { const g = pop(clamp((t - 1.3 - b.k * .1) / .7, 0, 1)); b.o.position.set(b.x + mx * .3 * (1 + b.k % 3), b.y + (reduce ? 0 : Math.sin(t * .9 + b.k * 2) * .16) + sc * (1 + b.k % 3), .4); b.o.scale.setScalar(b.r * g); b.o.rotation.set(Math.sin(t * .7 + b.k) * .3, Math.sin(t * .5 + b.k * 2) * .7, Math.sin(t * .6 + b.k) * .2); }
-  };
-});
+["#st-why", "#st-faq", "#st-work", "#st-contact"].forEach(id => new Stage(id, st => cast(st, st.el.parentElement)));
 
 /* ---------- 3. pick: service objects circle the headline and open out with the scroll ---------- */
 new Stage("#st-pick", st => {
@@ -91,49 +82,29 @@ new Stage("#st-pick", st => {
   };
 });
 
-/* ---------- 5. crew: they drop in and pile up, one steps forward, and they really can be put to work ---------- */
-new Stage("#st-crew", st => {
-  const n = mobile ? 13 : 27, feat = KINDS.map(k => { const h = new Nestling(k); h.root.visible = false; st.scene.add(h.root); return h; }), slot = $("#crewSlot"), area = $("#crewPile"), sh = shadow(); st.scene.add(sh);
-  const pile = new Pile(st, area, Array.from({ length: n }, (_, i) => ({ h: new Nestling(KINDS[i % 9]), job: i % 9, r: [.62, .46, .54, .4, .7][i % 5] })), .07); pile.near = mobile; /* phones: drop inside the play area, not over the text */
-  const tools = Array.from({ length: mobile ? 8 : 16 }, (_, i) => { const o = group(THINGS[i % 14][1]()); o.visible = false; st.scene.add(o); return { o, d: i * .16, x: rnd(-.45, .45), s: rnd(.2, .34), v: rnd(.8, 1.2) }; });
-  let cur = 0, k = 0, work = 99;
-  addEventListener("x:crew", e => { cur = e.detail; k = 0; });
-  addEventListener("x:grav", e => { pile.g = e.detail ? 20 : 0; if (!pile.g) pile.items.forEach(b => { b.vy = rnd(1, 1.6); b.vx = rnd(-1, 1); b.y += .04; b.h.joy = 1; }); });
-  addEventListener("x:work", () => { work = 0; pile.items.forEach(b => { b.beat = rnd(0, .3); }); });
-  st.el.parentElement.addEventListener("pointerdown", e => { if (e.target.closest("button,a")) return; const b = pile.pick(st.at(e.clientX, e.clientY)); if (b) { b.h.joy = 1; window.__pnCrew(b.job); } });
-  return dt => {
-    const s = st.slot(slot), a = st.slot(area), e = st.eye(); work += dt;
-    if (mobile ? pile.on || area.getBoundingClientRect().top < innerHeight * .85 : st.r.top < innerHeight * .6) {
-      const f = clamp(Math.sqrt(a.w * a.h * .56 / (n * Math.PI * .31)), .55, 1.5) * (mobile ? 1.05 : 1); pile.items.forEach(b => { b.r = b.r0 * f; });
-      if (work < 5 && pile.g) pile.items.forEach(b => { b.beat -= dt; if (b.beat < 0 && b.hit) { b.beat = .5 + rnd(0, .25); b.vy = rnd(3.4, 5.2); b.y += .03; b.h.joy = 1; } });
-      pile.step(dt);
-    }
-    tools.forEach(o => { const u = (work - o.d) / 2.3 * o.v; o.o.visible = u > 0 && u < 1; if (!o.o.visible) return; o.o.position.set(a.x + o.x * a.w * (1 + u * .3), a.b + a.h * (.25 + 1.3 * Math.sin(u * Math.PI * .62)), 1.2); o.o.scale.setScalar(o.s * Math.min(1, u * 6) * Math.min(1, (1 - u) * 5) * (mobile ? .8 : 1.2)); o.o.rotation.set(u * 3, u * 7, u * 2); });
-    k += dt; const r = Math.min(s.h / 2.25, s.w * .42);
-    feat.forEach((h, i) => { h.root.visible = i === cur; if (i !== cur) return; if (k < .1 && !reduce) h.joy = 1; if (work < 4) h.joy = 1; const j = reduce ? 0 : Math.abs(Math.sin(Math.min(k, 1) * Math.PI)) * .25 * Math.exp(-k) + (work < 4 ? Math.abs(Math.sin(work * 7)) * .18 : 0); h.root.position.set(s.x, s.b + r * 1.02 + j * r * 2 + (h.floats && !reduce ? Math.sin(st.t * 1.8) * .08 : 0), .8); h.root.scale.setScalar(r * (reduce ? 1 : pop(k / .7))); h.root.rotation.y = reduce ? 0 : (1 - ease(k / .8)) * -4; h.look(e.x, e.y, s.x, s.y, dt); sh.position.set(s.x, s.b + .03, -.2); sh.scale.setScalar(r * (1 - j)); });
-  };
-});
-
 /* ---------- 6. process: an egg rolls through four steps and hatches into a brand ---------- */
 new Stage("#st-line", st => {
   const pin = $("#linePin"), li = [...document.querySelectorAll("#steps li")], spots = li.map(l => l.querySelector(".egg-spot")), act = cast(st, st.el.parentElement);
   const e3 = egg(), pip = new Nestling("pip"), all = new THREE.Group(), roll = new THREE.Group(), sh = shadow(); roll.add(e3.low, e3.top); all.add(roll, pip.root); st.scene.add(all, sh);
   const burst = Array.from({ length: mobile ? 12 : 22 }, (_, i) => { const m = mesh([heartG, starG, playG][i % 3], ["c", "y", "p", "mint", "w"][i % 5]); st.scene.add(m); return { m, a: i * 2.4, r: rnd(1, 2.4), s: rnd(.08, .17) }; });
+  const pusher = new Nestling("stax", { rig: true }), psh = shadow(); st.scene.add(pusher.root, psh); let px0 = 0, gone = 0;
   let was = -1, k = 9, boom = 0, big = 1;
   return dt => {
-    act(dt); const B = spots.map(x => x.getBoundingClientRect()), flow = B[3].top > B[0].top + 60; let pos;
+    act(dt); const W_ = st.w, B = spots.map(x => x.getBoundingClientRect()), flow = B[3].top > B[0].top + 60; let pos;
     if (flow) { const y = innerHeight * .62, c = B.map(b => b.top + b.height / 2); pos = y <= c[0] ? 0 : 3; for (let i = 0; i < 3; i++) if (y > c[i] && y <= c[i + 1]) pos = i + (y - c[i]) / (c[i + 1] - c[i]); }
     else pos = clamp(progress(pin) * 3.6 - .3, 0, 3);
     const f = Math.min(2, Math.floor(pos)), u0 = flow ? clamp((pos - f - .38) / .26, 0, 1) : clamp((pos - f - .22) / .6, 0, 1), u = u0 * u0 * (3 - 2 * u0), a = st.slot(spots[f]), b = st.slot(spots[f + 1]), at = f + u, r = Math.min(a.h / 1.75, a.w / 1.35), t = st.t, e = st.eye();
     const x = a.x + (b.x - a.x) * u + (flow ? Math.sin(u * Math.PI) * -r * .8 : 0), y = a.b + (b.b - a.b) * u, go = Math.sin(u * Math.PI), hop = reduce ? 0 : go * r * (flow ? .2 : .1) + Math.abs(Math.sin(at * 16)) * go * r * .25;
     const now = at > 2.96 ? 3 : at > 1.96 ? 2 : at > .96 ? 1 : 0; if (now !== was) { k = 0; if (now === 3 && was === 2) boom = .001; if (was >= 0) dispatchEvent(new CustomEvent("x:cheer", { detail: "step" + (now + 1) })); was = now; }
-    li.forEach((l, i) => l.classList.toggle("on", at > i - .35)); pin.style.setProperty("--p", (at / 3).toFixed(3)); k += dt; big = damp(big, now === 3 ? 1.55 : 1, 5, dt);
+    li.forEach((l, i) => l.classList.toggle("on", at > i - .35)); pin.style.setProperty("--p", (at / 3).toFixed(3)); k += dt; big = damp(big, now === 3 ? 1.35 : 1, 5, dt);
     all.position.set(x, y + hop, .35); all.scale.setScalar(r * .98 * (reduce ? 1 : .9 + .1 * pop(Math.min(1, k / .5 + .2))));
     const spin = now === 0 ? -at * 9 : 0, wob = reduce ? 0 : now === 1 ? Math.sin(t * 9) * .1 * (.5 + .5 * Math.sin(t * 1.3)) : 0; roll.visible = now < 3; roll.position.y = .82; roll.rotation.z = now === 0 ? spin * (u > 0 ? 1 : 1) : wob;
     if (now === 0 && u === 0) roll.rotation.z = damp(roll.rotation.z, 0, 9, 1);
     e3.top.position.set(0, now === 0 ? 0 : now === 1 ? .1 + (reduce ? 0 : Math.abs(wob) * .5) : 1.02, 0); e3.top.rotation.z = now === 2 ? .16 : 0; e3.top.scale.setScalar(now === 2 ? .82 : 1);
     pip.root.visible = now > 0; pip.root.position.y = now === 3 ? big * .98 : now === 2 ? .98 : .82; pip.root.scale.setScalar(now === 3 ? big * .95 : now === 2 ? .84 : .74); if (now === 3) pip.joy = Math.max(pip.joy, .35 + .3 * Math.sin(t * 2)); if (now === 3 && !reduce) pip.root.position.y += Math.abs(Math.sin(t * 3.2)) * .24;
     pip.look(e.x, e.y, x, y, dt); e3.low.visible = now < 3; sh.position.set(x, y + .02, .3); sh.scale.setScalar(r * .72 * big);
+    /* Stax walks behind and pushes, then steps back to admire it */
+    { const ps = r * .72, away = now === 3 ? 1 : 0; gone = damp(gone, away, 4, dt); const nx = x - (flow ? -1 : 1) * (r * (1.08 + gone * 1.5)), mv = Math.abs(nx - px0) / ps; px0 = nx; pusher.walk(reduce ? 0 : mv, dt); const lean = go * .22; pusher.root.visible = psh.visible = !flow || W_ > 7; pusher.root.position.set(nx, y + ps * 1.0, .5); pusher.root.scale.setScalar(ps); pusher.root.rotation.set(0, 1.15 * (1 - gone), -lean); pusher.pose = gone > .5 ? null : [.4, 1.5, .4, 1.5]; pusher.look(gone > .5 ? e.x : 6, gone > .5 ? e.y : 0, gone > .5 ? nx : 0, gone > .5 ? y : 0, dt); psh.position.set(nx, y + .02, .3); psh.scale.setScalar(ps * .8); }
     if (boom) boom += dt; if (boom > 1.6) boom = 0; burst.forEach(q => { const v = boom / 1.6; q.m.visible = boom > 0; if (!boom) return; const d = ease(v) * q.r; q.m.position.set(x + Math.cos(q.a) * d, y + r + Math.sin(q.a) * d - v * v * 1.1, 1.6); q.m.scale.setScalar(q.s * (1 - v * v)); q.m.rotation.z = q.a + v * 4; });
   };
 });
@@ -145,37 +116,6 @@ new Stage("#st-price", st => {
   piles.forEach(p => { p.near = true; });
   st.el.parentElement.addEventListener("pointerdown", e => { if (!e.target.closest("a,button")) piles.forEach(p => { const b = p.pick(st.at(e.clientX, e.clientY)); if (b) b.h.joy = 1; }); });
   addEventListener("x:tab", () => piles.forEach(p => p.items.forEach(b => { if (b.live) { b.vy = rnd(3, 5); b.y += .04; b.h.joy = 1; } })));
-  return dt => { if (els[0].getBoundingClientRect().top < innerHeight * .95) piles.forEach(p => p.step(dt)); };
+  const act = cast(st, st.el.parentElement);
+  return dt => { act(dt); if (els[0].getBoundingClientRect().top < innerHeight * .95) piles.forEach(p => p.step(dt)); };
 });
-
-/* ---------- 11. finale: the family lands on its name, up in the clouds ---------- */
-new Stage("#st-end", st => {
-  const slot = $("#endSlot"), word = new THREE.Group(), L = []; st.scene.add(word); let ready = false, W0 = 1, H0 = 1, k = 0;
-  const sky = Array.from({ length: mobile ? 5 : 9 }, (_, i) => { const o = cloud(i + 3); st.scene.add(o); return { o, x: i / (mobile ? 5 : 9), y: [.34, .08, .42, -.12, .2, .46, -.02, .3, .12][i], z: -3 - (i % 4) * 2.2, s: [1.3, .9, 1, 1.5, .8, .7, 1.1, .95, 1.2][i], v: .006 + (i % 3) * .004 }; });
-  const pile = new Pile(st, $("#endPile"), Array.from({ length: mobile ? 9 : 16 }, (_, i) => ({ h: new Nestling(KINDS[i % 9]), r: 1 })), .12); pile.near = mobile;
-  new FontLoader().load(new URL("../../vendor/three/helvetiker_bold.typeface.json", import.meta.url).href, font => {
-    const mats = [mat("y"), mat("c")], put = (ch, i, x) => { const g = new TextGeometry(ch, { font, size: 1, depth: .34, curveSegments: mobile ? 5 : 9, bevelEnabled: true, bevelThickness: .1, bevelSize: .05, bevelSegments: 5 }); g.computeBoundingBox(); const b = g.boundingBox, m = new THREE.Mesh(g, i < 5 ? mats : [mat("w"), mat("v")]); m.position.x = x - b.min.x; word.add(m); L.push({ m, row: +(mobile && i > 4), y: mobile && i < 5 ? 1.14 : 0, l: x, r: x + b.max.x - b.min.x, t: b.max.y }); L.at(-1).m.position.y = L.at(-1).y; return x + b.max.x - b.min.x + .08; };
-    let x = 0; const end = [0, 0]; [..."PixelNest"].forEach((ch, i) => { if (mobile && i === 5) x = 0; x = put(ch, i, x); end[+(mobile && i > 4)] = x - .08; });
-    W0 = Math.max(...end); if (mobile) L.forEach(l => { const o = (W0 - end[l.row]) / 2; l.l += o; l.r += o; l.m.position.x += o; }); H0 = Math.max(...L.map(l => l.y + l.t)); ready = true; if (reduce) dispatchEvent(new Event("resize")); /* calm mode only draws when asked */
-  });
-  st.el.parentElement.addEventListener("pointerdown", e => { if (!e.target.closest("a")) { const b = pile.pick(st.at(e.clientX, e.clientY)); if (b) b.h.joy = 1; } });
-  return dt => {
-    const t = st.t, sc = clamp(st.r.top / innerHeight, -1, 1), mx = mouse.live ? (mouse.cx / innerWidth - .5) * 2 : 0;
-    sky.forEach((c, i) => { const far = 1 - c.z / st.cam.position.z, w = st.w * far * 1.35, u = ((c.x + (reduce ? 0 : t * c.v)) % 1 + 1) % 1; c.o.position.set((u - .5) * w + mx * c.z * .05, c.y * st.h * far + sc * c.z * .22, c.z); c.o.scale.setScalar(c.s * (mobile ? .62 : 1.05)); });
-    if (!ready || st.r.top > innerHeight * .6) { word.visible = false; return; }
-    word.visible = true; k += dt; const s = st.slot(slot), z = Math.min(s.w / W0, s.h / H0), x0 = s.x - W0 * z / 2, y0 = s.b + .1;
-    word.position.set(x0, y0, -.15 * z); word.scale.setScalar(z); word.rotation.y = damp(word.rotation.y, mx * .05, 3, dt);
-    L.forEach((l, i) => { l.m.scale.y = reduce ? 1 : pop((k - i * .06) / .8); });
-    pile.boxes = L.map(l => ({ l: x0 + l.l * z, r: x0 + l.r * z, b: y0 - 2, t: y0 + (l.y + l.t) * z })); const r = clamp(z * .3, mobile ? .27 : .2, .62); pile.items.forEach((b, i) => { b.r = r * (.8 + (i % 4) * .15); });
-    if (k > .7 || reduce) pile.step(dt);
-  };
-});
-
-/* ---------- start-up: build the hero and prepare its materials behind the splash, then begin as the splash lifts ---------- */
-setGuide(guide);
-const hero = stages.find(s => s.el.id === "st-hero"), nap = ms => new Promise(r => setTimeout(r, ms));
-hero.measure(); hero.ready();
-await Promise.race([renderer.compileAsync(hero.scene, hero.cam).catch(() => {}), nap(7000)]);
-if (!root.classList.contains("ready")) frame(.016); /* first draw uploads everything, still hidden */
-if (!root.classList.contains("ready") && $("#splash")) await new Promise(r => document.addEventListener("pn:ready", r, { once: true }));
-start();

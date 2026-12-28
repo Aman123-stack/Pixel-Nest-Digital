@@ -22,6 +22,13 @@ renderer.autoClear = false;
 layer.append(renderer.domElement);
 const pm = new THREE.PMREMGenerator(renderer);
 export const env = pm.fromScene(new RoomEnvironment(), .04).texture;
+/* a dark photo studio: black room, tall strip lights. Gives metal and glass long clean reflections */
+export const studioEnv = (() => {
+  const s = new THREE.Scene(), add = (c, i, w, h, x, y, z) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: new THREE.Color(c).multiplyScalar(i), side: THREE.DoubleSide })); m.position.set(x, y, z); m.lookAt(0, 0, 0); s.add(m); };
+  s.background = new THREE.Color(0x0b0a0d);
+  add("#ffb067", 9, 2.2, 9, -7, 3, 3); add("#fff1dd", 11, 7, 1.6, 0, 8, 2); add("#7fbcff", 7, 1.4, 9, 8, 2, -3); add("#ff7a2a", 5, 8, 1, 0, -2, -9); add("#ffffff", 5, .8, 6, 5, 3, 7); add("#ffd9b0", 2.2, 9, 5, 0, 2, 10);
+  return pm.fromScene(s, .02).texture;
+})();
 pm.dispose();
 
 /* ---------- palette, materials and shared shapes ---------- */
@@ -157,12 +164,12 @@ export class Pile {
 let guide = null; export const setGuide = f => { guide = f; };
 /* ---------- main loop ---------- */
 export let vh = 0;
-let vw = 0, last = 0, slow = 0, n = 0, level = 0, dead = false;
+let vw = 0, last = 0, slow = 0, n = 0, level = 0, dead = false, warm = false; /* warm: every scene is prepared, so timings are fair */
 const tall = document.createElement("i"); tall.style.cssText = "position:absolute;top:0;width:0;height:100lvh;visibility:hidden"; layer.append(tall);
 const fit = () => { const w = root.clientWidth, h = mobile ? Math.max(innerHeight, tall.offsetHeight) : innerHeight; if (w === vw && h === vh) return; vw = w; vh = h; renderer.setSize(w, h); };
 export const frame = dt => {
   fit(); if (guide) guide(dt); renderer.domElement.style.transform = "translate3d(0," + scrollY + "px,0)";
-  renderer.setScissorTest(false); renderer.clear(); renderer.setScissorTest(true);
+  renderer.setScissorTest(false); renderer.setClearColor(0, 0); renderer.clear(); renderer.setScissorTest(true);
   for (const s of stages) {
     if (!s.measure()) continue;
     s.ready(); s.t += dt; s.tick(dt); const y = vh - s.r.bottom;
@@ -175,7 +182,7 @@ const loop = t => {
   if (dead) return; requestAnimationFrame(loop); if (document.hidden) { last = t; return; }
   const raw = (t - last) / 1000; last = t; frame(Math.min(raw, .034));
   /* if the device struggles, draw fewer pixels */
-  if (raw < .4 && level < 2) { n++; slow += raw; if (n === 80) { if (slow / n > .027) { level++; dpr = Math.max(.8, dpr * .7); renderer.setPixelRatio(dpr); vw = 0; } n = slow = 0; } }
+  if (raw < .4 && level < 2) { n++; slow += raw; if (n === 80) { if (slow / n > (warm ? .027 : .05)) { level++; dpr = Math.max(.85, dpr * .78); renderer.setPixelRatio(dpr); vw = 0; } n = slow = 0; } }
 };
 /* call once every scene is registered */
 export const start = () => {
@@ -183,8 +190,11 @@ if (reduce) {
   let q = 0; const draw = () => { if (!q && !dead) q = requestAnimationFrame(() => { q = 0; for (const s of stages) s.t = Math.max(s.t, 30); frame(.5); }); };
   ["scroll", "resize", "x:crew", "x:faq", "x:shop", "x:guide", "x:work", "x:kinds", "load"].forEach(e => addEventListener(e, draw, { passive: true })); draw(); setTimeout(draw, 1500);
 } else requestAnimationFrame(t => { last = t; loop(t); });
-/* prepare the scenes further down while the visitor is reading, one at a time */
-const idle = window.requestIdleCallback || (f => setTimeout(f, 60));
-const prep = i => { const s = stages[i]; if (!s || dead) return; if (!s.tick) { s.measure(); s.ready(); try { renderer.compile(s.scene, s.cam); } catch {} } setTimeout(() => idle(() => prep(i + 1), { timeout: 1500 }), 250); };
-setTimeout(() => prep(1), 900);
+};
+/* prepare the scenes further down while the visitor is reading, top to bottom, one at a time */
+export const prepare = () => {
+  stages.sort((a, b) => a.el.compareDocumentPosition(b.el) & 4 ? -1 : 1); if (reduce) dispatchEvent(new Event("resize"));
+  const idle = window.requestIdleCallback || (f => setTimeout(f, 60));
+  const prep = i => { const s = stages[i]; if (!s || dead) { setTimeout(() => { warm = true; n = slow = 0; }, 1500); return; } if (!s.tick) { s.measure(); s.ready(); renderer.compileAsync(s.scene, s.cam).catch(() => {}); } setTimeout(() => idle(() => prep(i + 1), { timeout: 1500 }), 250); };
+  prep(0);
 };

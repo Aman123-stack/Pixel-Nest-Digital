@@ -5,7 +5,7 @@ import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
 import { C, G, playG, box, damp, clamp, rnd, mobile, group } from "./engine.js";
 
 /* ---------- surfaces ---------- */
-const canvasMap = (size, draw, srgb = true) => {
+export const canvasMap = (size, draw, srgb = true) => {
   const c = document.createElement("canvas"); c.width = c.height = size; draw(c.getContext("2d"), size);
   const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; if (srgb) t.colorSpace = THREE.SRGBColorSpace; return t;
 };
@@ -16,7 +16,12 @@ const terrazzo = canvasMap(512, (x, n) => {
   const r = seeded(21); x.fillStyle = "#fff"; x.fillRect(0, 0, n, n);
   for (let i = 0; i < 120; i++) { x.fillStyle = [C.k, C.y, C.w, C.mint, C.c][i % 5]; x.save(); x.translate(r() * n, r() * n); x.rotate(r() * 6); const s = 5 + r() * 11; x.beginPath(); x.moveTo(-s, -s * .4); x.lineTo(s * .5, -s * .8); x.lineTo(s, s * .3); x.lineTo(-s * .3, s * .7); x.closePath(); x.fill(); x.restore(); }
 });
-const SURF = {
+export const SURF = {
+  /* equipment: anodised metal, bare steel, rubber, painted plastic, coated glass */
+  metal: new THREE.MeshStandardMaterial({ vertexColors: true, metalness: .82, roughness: .36, bumpMap: grain, bumpScale: .25 }),
+  steel: new THREE.MeshStandardMaterial({ vertexColors: true, metalness: 1, roughness: .2 }),
+  rubber: new THREE.MeshStandardMaterial({ vertexColors: true, metalness: 0, roughness: .86, bumpMap: grain, bumpScale: .8 }),
+  satin: new THREE.MeshStandardMaterial({ vertexColors: true, metalness: .1, roughness: .42 }),
   clay: new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .62, bumpMap: grain, bumpScale: .6 }),
   gloss: new THREE.MeshPhysicalMaterial({ vertexColors: true, roughness: .24, clearcoat: 1, clearcoatRoughness: .12 }),
   felt: new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 1 }),
@@ -27,7 +32,7 @@ const SURF = {
 /* ---------- part builder ---------- */
 const col = c => new THREE.Color(C[c] || c);
 /* p(geometry, surface, colour, position, scale, rotation) */
-const p = (g, s, c, at = [0, 0, 0], sc = 1, rot = [0, 0, 0]) => ({ g, s, c, m: new THREE.Matrix4().compose(new THREE.Vector3(...at), new THREE.Quaternion().setFromEuler(new THREE.Euler(...rot)), Array.isArray(sc) ? new THREE.Vector3(...sc) : new THREE.Vector3(sc, sc, sc)) });
+export const p = (g, s, c, at = [0, 0, 0], sc = 1, rot = [0, 0, 0]) => ({ g, s, c, m: new THREE.Matrix4().compose(new THREE.Vector3(...at), new THREE.Quaternion().setFromEuler(new THREE.Euler(...rot)), Array.isArray(sc) ? new THREE.Vector3(...sc) : new THREE.Vector3(sc, sc, sc)) });
 const flat = q => {
   const g = (q.g.index ? q.g.toNonIndexed() : q.g.clone()).applyMatrix4(q.m), n = g.attributes.position.count, k = col(q.c), a = new Float32Array(n * 3);
   if (q.m.determinant() < 0) { const P = g.attributes; for (const key of ["position", "normal", "uv"]) { const A = P[key], z = A.itemSize; for (let i = 0; i < n; i += 3) for (let j = 0; j < z; j++) { const t = A.array[(i + 1) * z + j]; A.array[(i + 1) * z + j] = A.array[(i + 2) * z + j]; A.array[(i + 2) * z + j] = t; } } }
@@ -35,8 +40,8 @@ const flat = q => {
   for (const key of Object.keys(g.attributes)) if (!["position", "normal", "uv"].includes(key)) g.deleteAttribute(key);
   g.setAttribute("color", new THREE.BufferAttribute(a, 3)); return g;
 };
-const bake = parts => { const by = {}; parts.forEach(q => (by[q.s] ||= []).push(flat(q))); return Object.entries(by).map(([s, g]) => { const o = mergeGeometries(g); o.clearGroups(); return { g: o, m: SURF[s] }; }); };
-const meshes = baked => group(...baked.map(b => { const o = new THREE.Mesh(b.g, b.m); if (b.m === SURF.crystal) o.renderOrder = 2; return o; }));
+export const bake = parts => { const by = {}; parts.forEach(q => (by[q.s] ||= []).push(flat(q))); return Object.entries(by).map(([s, g]) => { const o = mergeGeometries(g); o.clearGroups(); return { g: o, m: SURF[s] }; }); };
+export const meshes = baked => group(...baked.map(b => { const o = new THREE.Mesh(b.g, b.m); if (b.m === SURF.crystal) o.renderOrder = 2; return o; }));
 
 /* ---------- shared anatomy ---------- */
 const q1 = mobile ? 22 : 34, ball = new THREE.SphereGeometry(1, q1, q1 * .7 | 0), small = new THREE.SphereGeometry(1, 16, 12), cyl = new THREE.CylinderGeometry(1, 1, 1, 36), cap = (r, l) => new THREE.CapsuleGeometry(r, l, 5, 12);
@@ -47,7 +52,8 @@ const wingG = (() => { const g = new THREE.SphereGeometry(1, 18, 14); const P = 
 const lens = (r, a) => { const g = new THREE.SphereGeometry(r, 22, 7, 0, Math.PI * 2, 0, a); g.rotateX(Math.PI / 2); return g; };
 const irisOf = {}, iris = c => irisOf[c] ||= bake([p(lens(1.012, .74), "gloss", c), p(lens(1.026, .5), "gloss", "k"), p(lens(1.04, .15), "gloss", "w", [0, 0, 0], 1, [-.3, .28, 0])])[0].g;
 const lidG = new THREE.SphereGeometry(1.075, 22, 11, 0, Math.PI * 2, 0, Math.PI / 2), lidMat = {}, lid = c => lidMat[c] ||= new THREE.MeshStandardMaterial({ color: col(c), roughness: .5, side: THREE.DoubleSide });
-const legs = (gap, top, c, z = 0) => [-1, 1].flatMap(s => [p(cyl, "clay", c, [s * gap, (top - .92) / 2, z], [.042, top + .92, .042]), ...[-.5, 0, .5].map(a => p(cap(.045, .17), "clay", c, [s * gap + Math.sin(a) * .1, -.95, z + .09 * Math.cos(a)], 1, [Math.PI / 2, 0, -a]))]);
+const tag = (s, gap, top, z, parts) => parts.map(q => ({ ...q, leg: s, hip: [s * gap, top + .05, z] }));
+const legs = (gap, top, c, z = 0) => [-1, 1].flatMap(s => tag(s, gap, top, z, [p(cyl, "clay", c, [s * gap, (top - .92) / 2, z], [.042, top + .92, .042]), ...[-.5, 0, .5].map(a => p(cap(.045, .17), "clay", c, [s * gap + Math.sin(a) * .1, -.95, z + .09 * Math.cos(a)], 1, [Math.PI / 2, 0, -a]))]));
 
 /* ---------- the cast ---------- */
 const lathe = (pts, n = q1) => new THREE.LatheGeometry(new THREE.SplineCurve(pts.map(a => new THREE.Vector2(...a))).getPoints(34), n);
@@ -93,21 +99,25 @@ const CAST = {
 };
 export const KINDS = ["loop", "puff", "stax", "beads", "boost", "prism", "shutter", "nova", "drift"];
 
-const built = {};
+const built = {}, bodies = {}, limbs = {};
 const build = k => built[k] ||= (() => {
   const d = CAST[k], still = [...d.still], wing = [];
   d.eyes.forEach(([x, y, z, r]) => still.push(p(small, "gloss", "w", [x, y, z], r)));
   const [bx, by, bz, bs, bc] = d.beak; still.push(p(beakTop, "gloss", bc, [bx, by, bz], bs));
   const [wx, wy, wz, wc, wa] = d.wings, w = s => p(wingG, wc === "lilac" ? "gloss" : "clay", wc, [0, -.2, 0], [s * .24, .3, .24]);
   wing.push([bake([w(-1)]), [-wx, wy + .16, wz], -wa], [bake([w(1)]), [wx, wy + .16, wz], wa]);
+  const legsOf = s => { const L = still.filter(q => q.leg === s); if (!L.length) return null; const [hx, hy, hz] = L[0].hip, back = new THREE.Matrix4().makeTranslation(-hx, -hy, -hz); return { at: [hx, hy, hz], b: bake(L.map(q => ({ ...q, m: back.clone().multiply(q.m) }))) }; };
   const lowC = "#" + col(bc).multiplyScalar(.82).getHexString();
-  return { d, still: bake(still), wing, low: bake([p(beakLow, "gloss", lowC, [0, 0, 0], bs)]), live: (d.live || []).map(l => ({ ...l, b: bake(l.parts) })) };
+  return { d, still: bake(still), body: () => (bodies[k] ||= bake(still.filter(q => !q.leg))), legs: () => (limbs[k] ||= [legsOf(-1), legsOf(1)].filter(Boolean)), wing, low: bake([p(beakLow, "gloss", lowC, [0, 0, 0], bs)]), live: (d.live || []).map(l => ({ ...l, b: bake(l.parts) })) };
 })();
 
 export class Nestling {
-  constructor(kind) {
+  /* rig: true gives legs that walk and wings that can be posed to hold things */
+  constructor(kind, { rig = false } = {}) {
     const b = build(kind), d = b.d; this.kind = kind; this.top = d.top; this.floats = d.floats;
-    this.root = new THREE.Group(); this.body = new THREE.Group(); this.root.add(this.body); this.body.add(meshes(b.still));
+    this.root = new THREE.Group(); this.body = new THREE.Group(); this.root.add(this.body); this.body.add(meshes(rig ? b.body() : b.still));
+    this.legs = rig ? b.legs().map(l => { const g = meshes(l.b); g.position.set(...l.at); this.body.add(g); return g; }) : [];
+    this.step = 0; this.pace = 0; this.pose = null; /* pose: [left lift, left forward, right lift, right forward] */
     this.eyes = d.eyes.map(([x, y, z, r, c, rest]) => {
       const e = new THREE.Group(); e.position.set(x, y, z); e.scale.setScalar(r); const i = new THREE.Mesh(iris(c), SURF.gloss), l = new THREE.Mesh(lidG, lid(d.lidC || (["loop", "nova"].includes(kind) ? d.wings[3] : kind === "puff" ? "#ffe9bd" : kind === "beads" || kind === "boost" ? "g" : "u")));
       l.rotation.x = rest - .75; e.add(i, l); this.body.add(e); return { i, l, rest: rest - .75, now: rest - .75 };
@@ -117,6 +127,8 @@ export class Nestling {
     this.live = b.live.map(l => { const g = meshes(l.b); g.position.set(...l.at); this.body.add(g); return { g, tick: l.tick }; });
     this.blink = rnd(.5, 5); this.rx = this.ry = 0; this.t = rnd(0, 20); this.joy = 0;
   }
+  /* move the feet to match distance travelled */
+  walk(dist, dt) { this.step += dist * 5.2; this.pace = damp(this.pace, Math.min(1, Math.abs(dist) / Math.max(dt, .001) * 1.6), 10, dt); }
   /* turn towards a point, follow it with the eyes, blink, and flap when happy (joy 0..1) */
   look(tx, ty, x, y, dt, k = 1) {
     const dx = tx - x, dy = ty - y; this.t += dt; this.joy = Math.max(0, this.joy - dt * .9);
@@ -126,7 +138,11 @@ export class Nestling {
     const ey = clamp(Math.atan2(dx, 2.2) * .55, -.5, .5), ex = clamp(-Math.atan2(dy, 2.2) * .5, -.42, .42);
     for (const e of this.eyes) { e.i.rotation.y = damp(e.i.rotation.y, ey, 10, dt); e.i.rotation.x = damp(e.i.rotation.x, ex, 10, dt); e.now = damp(e.now, shut ? 1.45 : e.rest, 26, dt); e.l.rotation.x = e.now; }
     const j = this.joy, f = Math.sin(this.t * (j > .05 ? 24 : 2.1)) * (j > .05 ? .55 * j + .1 : .07);
-    this.wings.forEach((w, i) => { w.g.rotation.z = w.a + (i ? 1 : -1) * (f + j * .7); }); this.low.rotation.x = .04 + j * .42 * (.6 + .4 * Math.sin(this.t * 17));
+    this.wings.forEach((w, i) => {
+      const q = this.pose, side = i ? 1 : -1; w.g.rotation.z = damp(w.g.rotation.z, q ? side * q[i * 2] + side * f * .25 : w.a + side * (f + j * .7), q ? 9 : 30, dt); w.g.rotation.x = damp(w.g.rotation.x, q ? -q[i * 2 + 1] : 0, 9, dt);
+    });
+    if (this.sit) this.legs.forEach((l, i) => { l.rotation.x = -1.3 + Math.sin(this.t * 2.2 + i * 2) * .22; });
+    else if (this.legs.length) { const v = clamp(this.pace, 0, 1), s = Math.sin(this.step); this.legs.forEach((l, i) => { l.rotation.x = s * (i ? 1 : -1) * .75 * v; }); this.body.position.y = Math.abs(Math.cos(this.step)) * .07 * v; this.body.rotation.z = s * .07 * v; } this.low.rotation.x = .04 + j * .42 * (.6 + .4 * Math.sin(this.t * 17));
     for (const l of this.live) l.tick(l.g, this.t);
   }
 }

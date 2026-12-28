@@ -14,7 +14,7 @@ export const guide = (() => {
     const px = Math.round(P * dpr); if (cv.width !== px) cv.width = cv.height = px;
     const j = reduce ? 0 : Math.abs(Math.sin(Math.min(hop, 1) * Math.PI * 2)) * .4 * Math.max(0, 1 - hop); h.root.position.y = -.12 + j + (reduce ? 0 : Math.sin(t * 2) * .03); h.root.rotation.y = hop < .6 && !reduce ? (1 - hop / .6) * Math.PI * 2 : 0;
     h.look((mouse.live ? mouse.cx - r.left - 55 : -300) / 90, (mouse.live ? r.top + 55 - mouse.cy : 150) / 90, 0, 0, d);
-    renderer.setViewport(0, vh - P, P, P); renderer.setScissor(0, vh - P, P, P); renderer.setScissorTest(true); renderer.clear(); renderer.render(scene, cam);
+    renderer.setViewport(0, vh - P, P, P); renderer.setScissor(0, vh - P, P, P); renderer.setScissorTest(true); renderer.setClearColor(0, 0); renderer.clear(); renderer.render(scene, cam);
     x.clearRect(0, 0, px, px); x.drawImage(renderer.domElement, 0, 0, px, px, 0, 0, px, px);
   };
 })();

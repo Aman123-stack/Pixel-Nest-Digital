@@ -40,6 +40,8 @@ new Stage("#st-build", st => {
   const web = add(group(mesh(box(2.1, 1.48, .13, .1), "k"), panel(1.98, 1.361, wb)), 1.8, 2.0, .92, 1.5, 2.4); web.children[0].children[1].position.z = .075;
   phone.rotation.y = .28; web.rotation.y = -.28;
   crew = [["puff", -1.05, 2.13, -.3, .46], ["nova", 1.1, 2.13, -.3, .44], ["shutter", 0, 0, 1.75, .46]].map(([j, x, y, z, r], i) => { const h = new Nestling(j); world.add(h.root); return { h, x, y: y + r * .98, z, r, i }; });
+  /* Stax sits on the website and swings his feet; Loop leans in and presses its button */
+  const sit = new Nestling("stax", { rig: true }), tap = new Nestling("loop", { rig: true }); sit.sit = true; web.add(sit.root); web.add(tap.root); sit.root.scale.setScalar(.38); sit.root.position.set(.35, .74 + .2, 0); tap.root.scale.setScalar(.42); tap.root.rotation.y = -.9; let press = 0;
   const hearts = Array.from({ length: 5 }, (_, i) => { const m = mesh(heartG, "c"); world.add(m); return { m, i }; });
 
   let kind = "", k = 0, name = "";
@@ -67,12 +69,13 @@ new Stage("#st-build", st => {
   addEventListener("x:shop", e => { paint(); if (e.detail) k = 0; });
   return dt => {
     const s = st.slot(slot), e = st.eye(), t = st.t, go = st.r.top < innerHeight * .62; if (go || reduce) k += dt; if (reduce) k = 9;
-    const z = Math.min(s.w / 6.85, s.h / 5.6); world.scale.setScalar(z); world.position.set(s.x, s.y - 1.62 * z, 0);
+    const z = Math.min(s.w / 7.5, s.h / 5.6); world.scale.setScalar(z); world.position.set(s.x, s.y - 1.62 * z, 0);
     const dx = mouse.live ? clamp((e.x - s.x) / Math.max(2, st.w / 2), -1, 1) : Math.sin(t * .5) * .55;
     world.rotation.y = damp(world.rotation.y, reduce ? 0 : dx * .42, 3, dt); world.rotation.x = .16;
     for (const p of parts) { const u = clamp((k - p.at) / .62, 0, 1), b = back(u); p.g.visible = u > 0; p.g.scale.setScalar(Math.max(.001, .3 + .7 * b)); p.g.position.y = p.y + (1 - b) * p.from; }
     if (k > 2.4 && !reduce) { phone.position.y += Math.sin(t * 1.4) * .05; web.position.y += Math.sin(t * 1.2 + 1) * .05; topG.rotation.y = t * .7; }
     crew.forEach(c => { const a = k - 1.3 - c.i * .22, u = clamp(a / .5, 0, 1), hop = reduce ? 0 : Math.abs(Math.sin(a * 4.2 + c.i)) * .32 * clamp(2.6 - a, 0, 1); c.h.root.visible = a > 0; c.h.root.position.set(c.x, c.y + (1 - ease(u)) * 3 + hop, c.z); c.h.root.scale.setScalar(c.r); c.h.look(e.x, e.y, s.x + c.x * z, s.y, dt); });
+    { const q = reduce ? 0 : Math.max(0, Math.sin(t * 2.6)); if (q > .97 && press < .97) tap.joy = .4; press = q; tap.root.position.set(1.28 - q * .16, -.33, .5 + q * .02); tap.pose = [.5 + q * .5, 1.5, .2, .4]; tap.look(-3, -.4, 0, 0, dt); sit.look(e.x, e.y, s.x + 2 * z, s.y, dt); sit.pose = [.4, .3, .4, .3]; }
     hearts.forEach(h => { const u = (t * .32 + h.i / 5) % 1; h.m.visible = k > 2.5 && !reduce; h.m.position.set(-2.1 + Math.sin(u * 7 + h.i * 2) * .22, 2.35 + u * 1.9, 1.5); h.m.scale.setScalar(.15 * Math.sin(Math.PI * u) + .001); h.m.rotation.z = Math.sin(u * 9 + h.i) * .3; });
   };
 });
