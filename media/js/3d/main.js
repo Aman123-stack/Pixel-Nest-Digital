@@ -15,7 +15,7 @@ if (up() || !$("#splash")) hero.t = 6; /* late: the still picture is already sho
 let touched = -1e4; addEventListener("scroll", () => { touched = performance.now(); }, { passive: true });
 const nap = ms => new Promise(r => setTimeout(r, ms)), rehearseCards = async () => {
   for (const wk of document.querySelectorAll("#workGrid .wk")) {
-    while (performance.now() - touched < 500) await nap(200);
+    while (performance.now() - touched < 500 || !stages.every(s => s.tick) && wk.getBoundingClientRect().top > innerHeight * 4) await nap(200); /* the scenes come first */
     const th = wk.firstElementChild, w = th.offsetWidth, h = th.offsetHeight; if (!w || wk.getBoundingClientRect().top < innerHeight) return;
     const box = document.createElement("div"), copy = document.createElement("div"); box.className = "work-s"; box.inert = true; box.setAttribute("aria-hidden", "true");
     box.style.cssText = `position:fixed;left:0;top:0;width:${w}px;height:${h}px;z-index:201;opacity:.004;pointer-events:none;background:none;overflow:hidden`;
@@ -25,5 +25,6 @@ const nap = ms => new Promise(r => setTimeout(r, ms)), rehearseCards = async () 
 };
 rehearseCards();
 rest.then(prepare).catch(e => console.warn("3D scenes:", e));
-while (!up() && $("#splash")) { work(12); await step(); }
+const first = () => stages.filter(s => s.film).slice(0, 3).every(s => s.tick);
+while (!up() && $("#splash")) { work(30); if (!window.__pn3d && first()) { window.__pn3d = true; document.dispatchEvent(new Event("pn:3d")); } await step(); }
 start();

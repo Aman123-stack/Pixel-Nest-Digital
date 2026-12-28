@@ -76,7 +76,7 @@ header nav a:not(.btn):hover{background:var(--butter)}
 
 /* film scenes: a tall section scrolled past one fixed picture. Words sit over the 3D */
 .film{position:relative;background:var(--bg);color:var(--ink)}
-.film .pin{height:var(--len,380svh)}
+.film .pin{height:var(--len,330svh)}
 .film .stage{position:absolute;inset:0;z-index:0}
 .film .stick>:not(.stage){position:absolute}
 .dark{--ink:#fff6ea;--soft:#c9bdb2;--bg:#0b090b}
@@ -87,7 +87,7 @@ header nav a:not(.btn):hover{background:var(--butter)}
 .cap{left:var(--gut);right:var(--gut);bottom:clamp(30px,7vh,74px);margin:0;text-align:center;font:700 clamp(24px,2.9vw,52px)/1.02 var(--disp);letter-spacing:-.04em;text-wrap:balance}
 
 /* 1 opening film */
-.hero{--len:400svh}
+.hero{--len:360svh}
 .hero-t{left:var(--gut);top:0;bottom:0;width:min(50vw,900px);display:flex;flex-direction:column;justify-content:center;padding:80px 0 30px}
 .hero h1,.hero-end .big,.caps{text-transform:uppercase;letter-spacing:-.045em;line-height:.9}
 .hero h1{font-size:clamp(40px,min(5vw,10.4vh),104px)}
@@ -110,17 +110,17 @@ header nav a:not(.btn):hover{background:var(--butter)}
 /* 2, 3, 4: studio, edit, website */
 .f-head{left:var(--gut);top:clamp(84px,12vh,130px);width:min(47vw,840px)}
 .f-head h2{font-size:clamp(38px,min(5.2vw,10.4vh),104px)}
-.studio{--len:400svh;--ink:color-mix(in srgb,#fff6ea calc((1 - var(--lit,0))*100%),#1a0d05)}
+.studio{--len:340svh;--ink:color-mix(in srgb,#fff6ea calc((1 - var(--lit,0))*100%),#1a0d05)}
 .f-list{list-style:none;margin:0;padding:0;left:var(--gut);right:var(--gut);bottom:clamp(26px,5.4vh,54px);display:grid;grid-template-columns:repeat(6,1fr);gap:20px}
 .f-list li{padding-top:12px;border-top:3px solid currentColor;font:700 clamp(16px,1.35vw,23px)/1.12 var(--disp);letter-spacing:-.025em;opacity:0;transition:opacity .35s}
 .f-list li.on{opacity:1}
 .film.dark .stick::after{content:"";position:absolute;z-index:0;left:0;right:0;bottom:0;height:34%;background:linear-gradient(0deg,var(--bg),transparent);opacity:calc(.9 - var(--lit,0)*.9);pointer-events:none}.film .stick>:is(.f-list,.cap,.f-steps,.bar){z-index:1}.hero .stick::after{height:26%;opacity:.7}.film .stick>:is(.hero-t,.hero-end,.f-head){z-index:1}
-.cut{--len:400svh;--bg:#cdbfff}
+.cut{--len:340svh;--bg:#cdbfff}
 .f-head.mid{left:0;right:0;width:auto;top:clamp(78px,10.5vh,116px);text-align:center;padding:0 16px}.f-head.mid h2{font-size:clamp(40px,min(6.4vw,11vh),128px)}
 .cut .tags span{padding:0;margin:-1.5em 0 0;color:var(--ink)}.cut .tags span::before{display:none}
 .f-steps{list-style:none;margin:0;padding:0;left:0;right:0;bottom:clamp(26px,5.4vh,54px);text-align:center;height:1.1em;font:700 clamp(28px,3.4vw,60px)/1.1 var(--disp);letter-spacing:-.045em}
 .f-steps li{position:absolute;inset:0;opacity:0;translate:0 .5em;transition:opacity .3s,translate .5s var(--ease)}.f-steps li.on{opacity:1;translate:0 0}
-.web{--len:400svh;--bg:#9bd6ff}
+.web{--len:340svh;--bg:#9bd6ff}
 .f-head.side{top:0;bottom:0;width:min(37vw,660px);display:flex;flex-direction:column;justify-content:center;padding-top:60px}
 .f-head.side h2{font-size:clamp(34px,min(4.1vw,8.6vh),84px)}.f-head.side h2 span{display:block;color:#a8380a}
 #webList{list-style:none;margin:clamp(16px,3.4vh,34px) 0 0;padding:0;font:700 clamp(17px,1.4vw,24px)/1.2 var(--disp);letter-spacing:-.025em}
@@ -160,7 +160,7 @@ header nav a:not(.btn):hover{background:var(--butter)}
 .p1{width:14vw;height:24vh;left:1vw;bottom:-7vh}.p2{width:12vw;height:21vh;right:7.5vw;bottom:-8vh}
 
 /* 8 two services */
-.duo{--len:330svh;--bg:#ff8a35;background:linear-gradient(90deg,#ff8a35 50%,#9bd6ff 50%)}
+.duo{--len:260svh;--bg:#ff8a35;background:linear-gradient(90deg,#ff8a35 50%,#9bd6ff 50%)}
 .duo article{width:min(40vw,700px);top:0;bottom:0;display:flex;flex-direction:column;justify-content:center;padding:40px 0 20px}
 .duo .da{left:var(--gut)}.duo .db{right:var(--gut);width:min(36vw,640px)}
 .duo h3{font-size:clamp(38px,min(4.6vw,9vh),92px);margin:0 0 .3em}
@@ -312,7 +312,7 @@ header nav a:not(.btn):hover{background:var(--butter)}
 .qa-b{overflow:hidden}.qa-b p{margin:0;padding:0 70px 28px 0;font-size:clamp(17px,1.4vw,21px);max-width:52ch}
 
 /* 14 finale */
-.finale{--len:380svh;--ink:color-mix(in srgb,#fff6ea calc((1 - var(--lit,0))*100%),#1a0d05)}
+.finale{--len:330svh;--ink:color-mix(in srgb,#fff6ea calc((1 - var(--lit,0))*100%),#1a0d05)}
 .finale .f-head.mid{top:0;bottom:0;display:grid;place-items:center}.finale h2{max-width:11ch;font-size:clamp(40px,min(6.4vw,11.6vh),130px)}
 .end-t{left:0;right:0;top:clamp(80px,11vh,130px);text-align:center;padding:0 16px}.end-t .big{font-size:clamp(44px,min(6.6vw,12vh),132px);margin:0 auto .32em;max-width:14ch}
 .has3d .end-t{opacity:0}
@@ -415,8 +415,8 @@ footer .in{flex-direction:column;align-items:flex-start;padding-bottom:90px}
 #guide{width:64px;height:64px}#guideSay{max-width:190px;font-size:15px;margin-bottom:30px}
 
 /* film scenes on a phone: shorter, words above, picture below */
-.film .pin{height:var(--lenm,280svh)}.film .stick{height:100svh}
-.hero{--lenm:300svh}
+.film .pin{height:var(--lenm,250svh)}.film .stick{height:100svh}
+.hero{--lenm:270svh}.duo{--lenm:220svh}
 .hero-t{left:16px;right:16px;width:auto;bottom:auto;justify-content:flex-start;padding:84px 0 0}
 .hero h1{font-size:clamp(32px,min(10.6vw,6.6svh),64px)}.rot{font-size:17px;margin:12px 0 14px}.hero-t .row{gap:10px}.hero-t .btn{flex:1 1 auto;min-height:50px;padding-inline:14px;font-size:16px}
 #heroSlot{left:0;width:100%;top:44%}.hero-end{top:88px;padding:0 16px}.hero-end .big{font-size:11.4vw}.tags span{font-size:16px}
@@ -522,3 +522,4 @@ html.splashing body>header,html.splashing body>main,html.splashing body>.mqwrap,
 /* short phones: the words sit on their own panel, so the scene never runs through them */
 @media(max-width:780px) and (max-height:660px) and (orientation:portrait){.duo article,.duo .db{top:62px;left:8px;right:8px;padding:10px 12px 12px;border-radius:18px;background:rgba(255,138,53,.92)}.duo .db{background:rgba(155,214,255,.92)}.duo h3{font-size:27px}.duo ul{font-size:14.5px;margin:6px 0}.duo article p{font-size:14.5px}}
 @media(min-width:781px) and (max-width:1100px){.w2,.w3{display:none}}
+@media(prefers-reduced-motion:reduce) and (max-width:780px){.duo article h3,.duo .db h3{font-size:clamp(17px,5.4vw,30px);overflow-wrap:break-word}}

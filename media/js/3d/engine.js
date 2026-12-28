@@ -13,12 +13,12 @@ export const rnd = (a, b) => a + Math.random() * (b - a);
 
 /* ---------- renderer ---------- */
 export const layer = $("#x3d");
-export const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: "high-performance" });
+export const renderer = new THREE.WebGLRenderer({ antialias: false, alpha: true, powerPreference: "high-performance" });
 export let dpr = Math.min(devicePixelRatio || 1, mobile ? 1.5 : 1.75); try { dpr = Math.min(dpr, +sessionStorage.pnq || 9); } catch {} /* what this device managed last time */
 renderer.setPixelRatio(dpr);
 renderer.toneMapping = THREE.NeutralToneMapping;
 renderer.autoClear = false; renderer.debug.checkShaderErrors = false; /* asking for errors makes the page wait for the graphics card */ renderer.shadowMap.autoUpdate = false;
-layer.append(renderer.domElement);
+const view = document.createElement("div"); view.style.cssText = "position:absolute;left:0;top:0;overflow:hidden"; view.append(renderer.domElement); layer.append(view);
 const pm = new THREE.PMREMGenerator(renderer);
 export const env = pm.fromScene(new RoomEnvironment(), .04).texture;
 /* a dark photo studio: black room, tall strip lights. Gives metal and glass long clean reflections */
@@ -33,11 +33,11 @@ pm.dispose();
 /* ---------- palette, materials and shared shapes ---------- */
 /* a box with round edges; q is how finely the edges are cut */
 const rbox = (w, h, d, q, r) => {
-  const n = q * 2 + 1, k = [], g = new THREE.BufferGeometry(), S = [w, h, d], I = S.map(v => v / 2 - r), N = n * n * 36, P = new Float32Array(N * 3), M = new Float32Array(N * 3), U = new Float32Array(N * 2); let o = 0;
+  const n = q * 2 + 1, e = n + 1, k = [], g = new THREE.BufferGeometry(), S = [w, h, d], I = S.map(v => v / 2 - r), N = e * e * 6, P = new Float32Array(N * 3), M = new Float32Array(N * 3), U = new Float32Array(N * 2), X = []; let o = 0;
   for (let i = 0; i <= n; i++) k.push(i <= q ? [-1, (i - q) / q] : [1, (i - q - 1) / q]); /* which flat part it belongs to, and how far round the edge */
   const put = (a, b, c, s, i, j) => { const A = Math.tan(k[i][1] * Math.PI / 4), B = Math.tan(k[j][1] * Math.PI / 4), l = 1 / Math.sqrt(1 + A * A + B * B), v = o * 3; M[v + a] = s * l; M[v + b] = A * l; M[v + c] = B * l; P[v + a] = s * I[a] + r * M[v + a]; P[v + b] = k[i][0] * I[b] + r * M[v + b]; P[v + c] = k[j][0] * I[c] + r * M[v + c]; U[o * 2] = P[v + b] / S[b] + .5; U[o * 2 + 1] = P[v + c] / S[c] + .5; o++; };
-  for (const [a, b, c] of [[0, 2, 1], [1, 0, 2], [2, 0, 1]]) for (const s of [1, -1]) { const flip = (a === 2 ? 1 : -1) * s < 0; for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) for (const [x, y] of flip ? [[0, 0], [1, 1], [1, 0], [0, 0], [0, 1], [1, 1]] : [[0, 0], [1, 0], [1, 1], [0, 0], [1, 1], [0, 1]]) put(a, b, c, s, i + x, j + y); }
-  g.setAttribute("position", new THREE.BufferAttribute(P, 3)); g.setAttribute("normal", new THREE.BufferAttribute(M, 3)); g.setAttribute("uv", new THREE.BufferAttribute(U, 2)); return g;
+  for (const [a, b, c] of [[0, 2, 1], [1, 0, 2], [2, 0, 1]]) for (const s of [1, -1]) { const flip = (a === 2 ? 1 : -1) * s < 0, z = o; for (let i = 0; i <= n; i++) for (let j = 0; j <= n; j++) put(a, b, c, s, i, j); for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) { const p = z + i * e + j, u = p + e; flip ? X.push(p, u + 1, u, p, p + 1, u + 1) : X.push(p, u, u + 1, p, u + 1, p + 1); } }
+  g.setIndex(X); g.setAttribute("position", new THREE.BufferAttribute(P, 3)); g.setAttribute("normal", new THREE.BufferAttribute(M, 3)); g.setAttribute("uv", new THREE.BufferAttribute(U, 2)); return g;
 }, boxes = {};
 export const C = { g: "#17b978", mint: "#a8f0cd", v: "#2f4dff", lilac: "#cbbcff", w: "#fffaf2", k: "#141a4a", c: "#ff6a1f", y: "#ffcb3d", s: "#7cc8ff", p: "#ff86a8", u: "#7a52f4" };
 export const mats = {};
@@ -75,6 +75,7 @@ export const litScene = () => {
   const s = new THREE.Scene(); s.environment = env; s.environmentIntensity = .62;
   const sun = new THREE.DirectionalLight(0xfff1e0, 2.1); sun.position.set(3, 6, 7); const rim = new THREE.DirectionalLight(0xbfd0ff, 1.5); rim.position.set(-5, 3, -4); s.add(sun, rim); return s;
 };
+const flatDepth = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking });
 export class Stage {
   constructor(sel, init) {
     this.el = $(sel); if (!this.el) return;
@@ -84,17 +85,32 @@ export class Stage {
   }
   /* builds the scene in small steps, so the page never has to wait for it. "wait" means: nothing to do just now */
   *make() {
-    this.measure(); const g = this.init(this); let r; while (!(r = g.next()).done) yield r.value; const S = this.scene, all = []; yield;
+    this.measure(); const g = this.init(this); let r; while (!(r = g.next()).done) yield r.value; const S = this.scene, all = []; yield; if (this.film) yield* this.fuse();
     let left = 0; for (const o of [...S.children]) { if (o.isLight) continue; left++; renderer.compileAsync(o, this.cam, S).catch(() => {}).then(() => left--); yield; } while (left) yield "wait";
-    const tex = new Set(); S.traverse(o => { if (o.isMesh || o.isPoints || o.isSprite) all.push(o); if (o.isLight) o.layers.enable(31); for (const m of [].concat(o.material || [])) for (const k in m) if (m[k] && m[k].isTexture && m[k].image && !m[k].isRenderTargetTexture) tex.add(m[k]); });
+    const tex = new Set(); S.traverse(o => { if ((o.isMesh || o.isPoints || o.isSprite) && o.layers.mask) all.push(o); if (o.isLight) o.layers.enable(31); for (const m of [].concat(o.material || [])) for (const k in m) if (m[k] && m[k].isTexture && m[k].image && !m[k].isRenderTargetTexture) tex.add(m[k]); });
     for (const t of tex) { renderer.initTexture(t); yield; }
-    this.measure(); r.value(.016); yield;
+    this.measure(); r.value(.016); if (this.parts) this.pose(); yield;
     /* draw a few parts at a time into one hidden corner: the graphics card now has everything */
     const off = [], done = new Set(), part = all.filter(o => { const k = o.geometry.uuid + [].concat(o.material).map(m => m.uuid) + o.castShadow; return !done.has(k) && done.add(k); });
     S.updateMatrixWorld(); S.matrixWorldAutoUpdate = false; S.traverse(o => { if (!o.visible) { off.push(o); o.visible = true; } });
     for (let i = 0; i < part.length; i += 6) { this.rehearse(part.slice(i, i + 6)); yield; }
     S.matrixWorldAutoUpdate = true; off.forEach(o => { o.visible = false; });
-    this.tick = r.value; this.fresh = true;
+    if (this.parts) S.matrixWorldAutoUpdate = false; this.tick = r.value; this.fresh = true;
+  }
+  /* Film sets have about 200 moving parts but only a dozen surfaces. All parts with the same surface are drawn in one go;
+     the parts themselves stay in the scene, unseen, and lend their position to the drawing */
+  *fuse() {
+    const S = this.scene, by = new Map(); S.updateMatrixWorld(true); this.parts = [];
+    S.traverse(o => { const m = o.material, A = o.geometry?.attributes; if (!o.isMesh || o.isInstancedMesh || !m?.userData?.fuse || o.renderOrder) return; const k = [m.uuid, o.castShadow, o.receiveShadow, !!o.geometry.index, Object.keys(A).sort()].join(); by.has(k) || by.set(k, []); by.get(k).push(o); });
+    for (const L of by.values()) {
+      if (L.length < 2) continue; yield; const gs = [...new Set(L.map(o => o.geometry))], m = L[0].material;
+      const B = new THREE.BatchedMesh(L.length, gs.reduce((n, g) => n + g.attributes.position.count, 0), gs.reduce((n, g) => n + (g.index ? g.index.count : 0), 0), m.userData.twin ||= Object.assign(m.clone(), { userData: {} }));
+      const id = new Map(); for (const g of gs) { id.set(g, B.addGeometry(g)); } B.castShadow = L[0].castShadow; B.receiveShadow = L[0].receiveShadow; B.frustumCulled = B.perObjectFrustumCulled = B.sortObjects = false; B.colorTexture = null; /* three r170 checks this name; left out, it rebuilds the material on every frame */ B.customDepthMaterial = flatDepth;
+      L.forEach(o => { this.parts.push({ o, B, i: B.addInstance(id.get(o.geometry)), on: true }); o.layers.mask = 0; }); S.add(B);
+    }
+  }
+  pose() {
+    this.scene.updateMatrixWorld(); for (const q of this.parts) { let v = true; for (let a = q.o; a && v; a = a.parent) v = a.visible; if (v !== q.on) q.B.setVisibleAt(q.i, q.on = v); if (v) q.B.setMatrixAt(q.i, q.o.matrixWorld); }
   }
   rehearse(part) {
     const cull = part.map(o => o.frustumCulled), c = this.cam; part.forEach(o => { o.layers.enable(31); o.frustumCulled = false; }); c.layers.set(31);
@@ -191,41 +207,93 @@ export class Pile {
 let guide = null; export const setGuide = f => { guide = f; };
 /* ---------- main loop ---------- */
 export let vh = 0;
-let turn = 0, held = null, lastY = 0, moving = 0, vw = 0, last = 0, slow = 0, n = 0, level = 0, dead = false, warm = false; /* warm: every scene is prepared, so timings are fair */
+/* sharp: how much of the picture's full detail is drawn, 1 = all. real: the true time since the last picture */
+export let sharp = 1, real = .016;
+let turn = 0, held = null, lastY = 0, moving = 0, vw = 0, last = 0, dead = false, warm = false; /* warm: every scene is prepared, so timings are fair */
 const tall = document.createElement("i"); tall.style.cssText = "position:absolute;top:0;width:0;height:100lvh;visibility:hidden"; layer.append(tall);
-const fit = () => { const w = root.clientWidth, h = mobile ? Math.max(innerHeight, tall.offsetHeight) : innerHeight; if (w === vw && h === vh) return; vw = w; vh = h; renderer.setSize(w, h); };
+/* Every scene is drawn on a sheet and then copied to the page, and its edges are smoothed while it is copied. The browser's own
+   smoothing (antialias) took more than half of every frame on a laptop. The sheet may also be smaller than the screen. */
+const sheet = new THREE.WebGLRenderTarget(4, 4, { colorSpace: THREE.SRGBColorSpace, internalFormat: "RGBA8", generateMipmaps: false }); sheet.isXRRenderTarget = true; /* finished screen colours, not raw light values */
+const copier = new THREE.RawShaderMaterial({
+  uniforms: { t: { value: null }, a: { value: new THREE.Vector2() }, b: { value: new THREE.Vector2() }, px: { value: new THREE.Vector2() } },
+  vertexShader: "precision highp float;attribute vec3 position;uniform vec2 a,b;varying vec2 u;void main(){u=a+(b-a)*(position.xy*.5+.5);gl_Position=vec4(position.xy,0.,1.);}",
+  fragmentShader: `precision highp float;uniform sampler2D t;uniform vec2 a,b,px;varying vec2 u;
+vec4 g(vec2 q){return texture2D(t,clamp(q,a+px*.5,b-px*.5));}
+float l(vec4 c){return dot(c.rgb,vec3(.299,.587,.114))+c.a*.4;}
+void main(){vec4 m=g(u);
+float A=l(g(u+vec2(-px.x,-px.y))),B=l(g(u+vec2(px.x,-px.y))),C=l(g(u+vec2(-px.x,px.y))),D=l(g(u+px)),M=l(m),lo=min(M,min(min(A,B),min(C,D))),hi=max(M,max(max(A,B),max(C,D)));
+if(hi-lo<max(.035,hi*.14)){gl_FragColor=m;return;}
+vec2 d=vec2(-((A+B)-(C+D)),(A+C)-(B+D));d=clamp(d/(min(abs(d.x),abs(d.y))+max((A+B+C+D)*.03125,.0078)),-8.,8.)*px;
+vec4 e=.5*(g(u-d*.16667)+g(u+d*.16667)),f=e*.5+.25*(g(u-d*.5)+g(u+d*.5));float k=l(f);gl_FragColor=k<lo||k>hi?e:f;}`,
+  depthTest: false, depthWrite: false, toneMapped: false, transparent: true, blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneMinusSrcAlphaFactor
+});
+const page = new THREE.Scene(), eye = new THREE.Camera(); { const m = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), copier); m.frustumCulled = false; page.add(m); }
+const fit = () => { const w = root.clientWidth, h = mobile ? Math.max(innerHeight, tall.offsetHeight) : innerHeight; if (w === vw && h === vh) return; vw = w; vh = h; renderer.setSize(w, h); view.style.width = w + "px"; view.style.height = h + "px"; sheet.setSize(Math.ceil(w * dpr), Math.ceil(h * dpr)); renderer.initRenderTarget(sheet); };
 export const frame = dt => {
   fit(); const see = stages.filter(s => s.measure() && s.tick), y0 = scrollY;
   /* a held scene: the picture is fixed to the screen, so it cannot shake. Otherwise it travels with the page */
-  const hold = see.some(s => s.film && s.pin !== s.el.parentElement && Math.abs(s.r.top) < 1), cs = renderer.domElement.style; if (hold !== held) { held = hold; cs.position = hold ? "fixed" : ""; if (hold) cs.transform = "none"; } if (!hold) cs.transform = "translate3d(0," + y0 + "px,0)";
+  const hold = see.some(s => s.film && s.pin !== s.el.parentElement && Math.abs(s.r.top) < 1), cs = view.style; if (hold !== held) { held = hold; cs.position = hold ? "fixed" : ""; if (hold) cs.transform = "none"; } if (!hold) cs.transform = "translate3d(0," + y0 + "px,0)";
   moving = y0 !== lastY ? .2 : Math.max(0, moving - dt); lastY = y0;
   if (guide) guide(dt, moving > 0);
   renderer.setScissorTest(false); renderer.setClearColor(0, 0); renderer.clear(); renderer.setScissorTest(true);
   turn++; for (const s of see) {
-    s.t += dt; s.tick(dt); const y = vh - s.r.bottom; if (turn & 1 || s.fresh) { renderer.shadowMap.needsUpdate = true; s.fresh = false; } /* shadows follow at half speed */
-    renderer.setViewport(s.r.left, y, s.r.width, s.r.height); renderer.setScissor(s.r.left, y, s.r.width, s.r.height); renderer.clearDepth(); renderer.render(s.scene, s.cam);
+    s.t += dt; s.tick(dt); if (s.parts) s.pose(); const y = vh - s.r.bottom; if (turn & 1 || s.fresh) { renderer.shadowMap.needsUpdate = true; s.fresh = false; } /* shadows follow at half speed */
+    const T = sheet, k = dpr * sharp, X = Math.round(s.r.left * k), Y = Math.round(y * k), w = Math.round(s.r.width * k), h = Math.round(s.r.height * k), u = copier.uniforms;
+    T.viewport.set(X, Y, w, h); T.scissor.set(Math.max(0, X), Math.max(0, Y), w + Math.min(0, X), Math.min(h + Math.min(0, Y), Math.ceil(vh * k) - Math.max(0, Y))); T.scissorTest = true; renderer.setRenderTarget(T); renderer.clear(); renderer.render(s.scene, s.cam);
+    /* copy only the part that is on the screen */
+    const x0 = Math.max(0, s.r.left), x1 = Math.min(vw, s.r.right), y0_ = Math.max(0, y), y1 = Math.min(vh, y + s.r.height), W = T.width, H = T.height;
+    renderer.setRenderTarget(null); renderer.setViewport(x0, y0_, x1 - x0, y1 - y0_); renderer.setScissor(x0, y0_, x1 - x0, y1 - y0_); u.t.value = T.texture; u.a.value.set(x0 * k / W, y0_ * k / H); u.b.value.set(x1 * k / W, y1 * k / H); u.px.value.set(1 / W, 1 / H); renderer.render(page, eye);
   }
+  top = see[0];
+};
+/* ---------- sharpness: a moving picture needs less detail than a still one ----------
+   While the page moves, each scene is drawn with just as much detail as keeps it fluid; at rest it sharpens again.
+   Only a corner of the sheet is used and stretched to fit, so changing it costs nothing. */
+let top = null, tired = 0, good = 0, sum = 0, cnt = 0, beat = .0167, was = false; 
+const least = () => clamp(.74 / dpr, .5, 1), ease_ = (s, k) => s[k] ??= k === "go" ? clamp((mobile ? 1 : .9) / dpr, .62, 1) : 1;
+const tune = raw => {
+  const on = moving > 0; if (on !== was) { was = on; sum = cnt = 0; }
+  if (top && warm && raw < .2) {
+    const k = on ? "go" : "stay"; ease_(top, k); sum += raw; if (++cnt >= (on ? 8 : 24)) {
+      const a = sum / cnt; sum = cnt = 0; if (a < beat) beat = Math.max(1 / 144, a); else beat += (a - beat) * .002; const goal = Math.max(on ? 1 / 72 : 1 / 34, beat) * 1.1;
+      if (a > goal) { top[k] = Math.max(on ? least() : .94, top[k] - (a > goal * 1.4 ? .12 : .05)); good = 0; if (on && top[k] <= least() + .01 && a > 1 / 55) tired++; }
+      else if (++good > 5) { good = 0; top[k] = Math.min(1, top[k] + .04); }
+      /* still slow at the lowest detail: use a smaller picture from now on, changed only while the page rests */
+      if (!on && tired > 5 && dpr > 1) { tired = 0; dpr = Math.max(1, dpr * .8); try { sessionStorage.pnq = dpr; } catch {} renderer.setPixelRatio(dpr); vw = 0; }
+    }
+  }
+  const to = top ? ease_(top, on ? "go" : "stay") : 1, k = Math.abs(to - sharp) < .03 ? to : sharp + clamp(to - sharp, -.12, .05); sharp = k;
+};
+/* ---------- the wheel: the page glides, and page and pictures move in the same instant ---------- */
+let pos = 0, want = null;
+const scrolls = e => { for (const o of e.composedPath()) { if (o === document.body || !o.tagName) return false; if (o.scrollHeight > o.clientHeight + 1 && /auto|scroll/.test(getComputedStyle(o).overflowY)) return true; } return false; };
+const wheel = e => {
+  if (dead || e.defaultPrevented || e.ctrlKey || e.metaKey || e.shiftKey || !e.cancelable || Math.abs(e.deltaX) > Math.abs(e.deltaY) || document.body.style.overflow === "hidden" || scrolls(e)) return;
+  e.preventDefault(); if (want === null) want = pos = scrollY;
+  want = clamp(want + e.deltaY * (e.deltaMode === 1 ? 34 : e.deltaMode === 2 ? innerHeight * .9 : 1), 0, root.scrollHeight - innerHeight);
+};
+const glide = dt => {
+  if (want === null) return; if (Math.abs(scrollY - pos) > 3 || document.body.style.overflow === "hidden") { want = null; return; } /* a key, a link or the scroll bar took over */
+  pos = damp(pos, want, 10, dt); if (Math.abs(want - pos) < .5) pos = want; scrollTo({ top: pos, behavior: "instant" }); if (pos === want) want = null;
 };
 const die = () => { dead = true; root.classList.remove("has3d"); layer.replaceChildren(); };
 renderer.domElement.addEventListener("webglcontextlost", die);
 const loop = t => {
   if (dead) return; requestAnimationFrame(loop); if (document.hidden) { last = t; return; }
-  const raw = (t - last) / 1000; last = t; work(moving > 0 ? 4 : 12); frame(Math.min(raw, .034));
-  /* if the device struggles, draw fewer pixels */
-  if (raw < .4 && level < 2 && warm) { n++; slow += raw; if (n >= 50) { if (slow / n > .025) { level++; dpr = Math.max(.85, dpr * .78); try { sessionStorage.pnq = dpr; } catch {} renderer.setPixelRatio(dpr); vw = 0; } n = slow = 0; } }
+  const raw = (t - last) / 1000; last = t; real = clamp(raw, .001, .1); glide(real); work(near < innerHeight * .4 ? 10 : 4); tune(raw); frame(Math.min(raw, .034));
 };
 /* call once every scene is registered */
 export const start = () => {
 if (reduce) {
   let q = 0; const draw = () => { if (!q && !dead) q = requestAnimationFrame(() => { q = 0; for (const s of stages) s.t = Math.max(s.t, 30); frame(.5); }); };
   ["scroll", "resize", "x:crew", "x:faq", "x:shop", "x:guide", "x:work", "x:kinds", "load"].forEach(e => addEventListener(e, draw, { passive: true })); draw(); setTimeout(draw, 1500);
-} else requestAnimationFrame(t => { last = t; loop(t); });
+} else { if (matchMedia("(hover: hover) and (pointer: fine)").matches) { addEventListener("wheel", wheel, { passive: false }); /* a key, a click or a touch always wins */ ["keydown", "pointerdown", "click", "touchstart"].forEach(e => addEventListener(e, () => { want = null; }, { capture: true, passive: true })); } requestAnimationFrame(t => { last = t; loop(t); }); }
 };
 /* ---------- getting scenes ready: nearest first, a few milliseconds at a time ---------- */
 let order = [], asked = 0, near = 0;
 export const work = ms => {
   if (warm || dead) return; const end = performance.now() + ms, now = performance.now();
-  if (now - asked > 250) { asked = now; const far = s => { const r = s.el.getBoundingClientRect(); return r.top > 0 ? r.top : Math.max(0, -r.bottom) * 1.5; }; const q = stages.filter(s => !s.tick && (all || s.el.id === "st-hero")).map(s => [far(s), s]).sort((a, b) => a[0] - b[0]); near = q.length ? q[0][0] : 0; order = q.map(x => x[1]); if (!order.length && all) { warm = true; n = slow = 0; return; } }
+  if (now - asked > 250) { asked = now; const far = s => { const r = s.el.getBoundingClientRect(); return r.top > 0 ? r.top : Math.max(0, -r.bottom) * 1.5; }; const q = stages.filter(s => !s.tick && (all || s.el.id === "st-hero")).map(s => [far(s), s]).sort((a, b) => a[0] - b[0]); near = q.length ? q[0][0] : 0; order = q.map(x => x[1]); if (!order.length && all) { warm = true; return; } }
   /* while the page moves, only build what is about to be seen */
   if (moving > 0 && order[0] && !(near < innerHeight * 1.6)) return;
   let i = 0; while (i < order.length && performance.now() < end) {

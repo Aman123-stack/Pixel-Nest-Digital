@@ -29,19 +29,24 @@ export const SURF = {
   crystal: new THREE.MeshPhysicalMaterial({ color: "#c9b2ff", roughness: .06, metalness: .05, flatShading: true, transparent: true, opacity: .66, clearcoat: 1, iridescence: 1, iridescenceIOR: 1.6, side: THREE.DoubleSide })
 };
 
+for (const k in SURF) SURF[k].userData.fuse = k !== "crystal";
+/* see-through crystal: far side first, then near side, as two fixed materials (one two-sided material would be rebuilt every frame) */
+const crystalBack = SURF.crystal.clone(); crystalBack.side = THREE.BackSide; crystalBack.userData = {}; SURF.crystal.side = THREE.FrontSide;
+
 /* ---------- part builder ---------- */
 const col = c => new THREE.Color(C[c] || c);
 /* p(geometry, surface, colour, position, scale, rotation) */
 export const p = (g, s, c, at = [0, 0, 0], sc = 1, rot = [0, 0, 0]) => ({ g, s, c, m: new THREE.Matrix4().compose(new THREE.Vector3(...at), new THREE.Quaternion().setFromEuler(new THREE.Euler(...rot)), Array.isArray(sc) ? new THREE.Vector3(...sc) : new THREE.Vector3(sc, sc, sc)) });
 const flat = q => {
-  const g = (q.g.index ? q.g.toNonIndexed() : q.g.clone()).applyMatrix4(q.m), n = g.attributes.position.count, k = col(q.c), a = new Float32Array(n * 3);
-  if (q.m.determinant() < 0) { const P = g.attributes; for (const key of ["position", "normal", "uv"]) { const A = P[key], z = A.itemSize; for (let i = 0; i < n; i += 3) for (let j = 0; j < z; j++) { const t = A.array[(i + 1) * z + j]; A.array[(i + 1) * z + j] = A.array[(i + 2) * z + j]; A.array[(i + 2) * z + j] = t; } } }
+  const g = q.g.clone().applyMatrix4(q.m), n = g.attributes.position.count, /* neighbouring triangles share their corners: far less to draw */ I = g.index ? new Uint32Array(g.index.array) : Uint32Array.from({ length: n }, (_, i) => i), k = col(q.c), a = new Float32Array(n * 3);
+  if (q.m.determinant() < 0) for (let i = 0; i < I.length; i += 3) { const t = I[i + 1]; I[i + 1] = I[i + 2]; I[i + 2] = t; }
+  g.setIndex(new THREE.BufferAttribute(I, 1));
   for (let i = 0; i < n; i++) a.set([k.r, k.g, k.b], i * 3);
   for (const key of Object.keys(g.attributes)) if (!["position", "normal", "uv"].includes(key)) g.deleteAttribute(key);
   g.setAttribute("color", new THREE.BufferAttribute(a, 3)); return g;
 };
 export const bake = parts => { const by = {}; parts.forEach(q => (by[q.s] ||= []).push(flat(q))); return Object.entries(by).map(([s, g]) => { const o = mergeGeometries(g); o.clearGroups(); return { g: o, m: SURF[s] }; }); };
-export const meshes = baked => group(...baked.map(b => { const o = new THREE.Mesh(b.g, b.m); if (b.m === SURF.crystal) o.renderOrder = 2; return o; }));
+export const meshes = baked => group(...baked.map(b => { const o = new THREE.Mesh(b.g, b.m); if (b.m === SURF.crystal) { o.renderOrder = 2; const far = new THREE.Mesh(b.g, crystalBack); far.renderOrder = 1; o.add(far); } return o; }));
 
 /* ---------- shared anatomy ---------- */
 const q1 = mobile ? 22 : 34, ball = new THREE.SphereGeometry(1, q1, q1 * .7 | 0), small = new THREE.SphereGeometry(1, 16, 12), cyl = new THREE.CylinderGeometry(1, 1, 1, 36), cap = (r, l) => new THREE.CapsuleGeometry(r, l, 5, 12);
@@ -51,7 +56,7 @@ const wingG = (() => { const g = new THREE.SphereGeometry(1, 18, 14); const P = 
 /* iris, pupil and glint are caps that sit exactly on the eyeball */
 const lens = (r, a) => { const g = new THREE.SphereGeometry(r, 22, 7, 0, Math.PI * 2, 0, a); g.rotateX(Math.PI / 2); return g; };
 const irisOf = {}, iris = c => irisOf[c] ||= bake([p(lens(1.012, .74), "gloss", c), p(lens(1.026, .5), "gloss", "k"), p(lens(1.04, .15), "gloss", "w", [0, 0, 0], 1, [-.3, .28, 0])])[0].g;
-const lidG = new THREE.SphereGeometry(1.075, 22, 11, 0, Math.PI * 2, 0, Math.PI / 2), lidMat = {}, lid = c => lidMat[c] ||= new THREE.MeshStandardMaterial({ color: col(c), roughness: .5, side: THREE.DoubleSide });
+const lidG = new THREE.SphereGeometry(1.075, 22, 11, 0, Math.PI * 2, 0, Math.PI / 2), lidMat = {}, lid = c => lidMat[c] ||= new THREE.MeshStandardMaterial({ color: col(c), roughness: .5, side: THREE.DoubleSide, userData: { fuse: true } });
 const tag = (s, gap, top, z, parts) => parts.map(q => ({ ...q, leg: s, hip: [s * gap, top + .05, z] }));
 const legs = (gap, top, c, z = 0) => [-1, 1].flatMap(s => tag(s, gap, top, z, [p(cyl, "clay", c, [s * gap, (top - .92) / 2, z], [.042, top + .92, .042]), ...[-.5, 0, .5].map(a => p(cap(.045, .17), "clay", c, [s * gap + Math.sin(a) * .1, -.95, z + .09 * Math.cos(a)], 1, [Math.PI / 2, 0, -a]))]));
 

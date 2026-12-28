@@ -1,6 +1,6 @@
 /* Film scenes: a stage with a real moving camera, driven by the scroll, plus actors who walk, sit, carry and look. */
 import * as THREE from "three";
-import { Stage, studioEnv, renderer, U, clamp, damp, mouse, mobile, reduce, progress, ease, pop, $ } from "./engine.js";
+import { Stage, studioEnv, renderer, U, clamp, damp, mouse, mobile, reduce, real, progress, ease, pop, $ } from "./engine.js";
 import { Nestling } from "./cast.js";
 import { halo } from "./gear.js";
 
@@ -18,18 +18,18 @@ if (!mobile) { renderer.shadowMap.enabled = true; renderer.shadowMap.type = THRE
 
 export class Film extends Stage {
   /* pin: the tall section that is scrolled through; still: the moment shown when motion is switched off */
-  constructor(sel, pin, init, { bg = null, fog = 0, still = 1, env = 1 } = {}) {
+  constructor(sel, pin, init, { bg = null, fog = 0, still = 1, env = 1, trim = [0, 1] } = {}) {
     super(sel, init); if (!this.el) return;
-    this.pin = $(pin); this.still = still; this.p = -1; const s = this.scene = new THREE.Scene(); s.environment = studioEnv; s.environmentIntensity = env;
+    this.pin = $(pin); this.trim = trim; this.still = still; this.p = -1; const s = this.scene = new THREE.Scene(); s.environment = studioEnv; s.environmentIntensity = env;
     if (bg) { s.background = new THREE.Color(bg); if (fog) s.fog = new THREE.Fog(bg, fog, fog * 2.6); }
     this.cam = new THREE.PerspectiveCamera(30, 1, .1, 160); this.film = true; this.v = V(0, 0, 0); this.mx = this.my = 0;
   }
   measure() {
     const r = this.r = this.el.getBoundingClientRect(); this.w = r.width / U; this.h = r.height / U; this.cam.aspect = r.width / Math.max(1, r.height); this.tall = this.cam.aspect < .85; this.narrow = this.cam.aspect < 1.25;
-    const on = r.width > 0 && r.bottom > 0 && r.top < innerHeight; if (on || !this.tick) this.q = progress(this.pin); return on;
+    const on = r.width > 0 && r.bottom > 0 && r.top < innerHeight; if (on || !this.tick) this.q = this.trim[0] + (this.trim[1] - this.trim[0]) * progress(this.pin); return on;
   }
-  /* smoothed scroll position 0..1 */
-  scrub(dt) { const q = reduce ? this.still : this.q; this.p = this.p < 0 || reduce ? q : damp(this.p, q, 7, dt); if (Math.abs(this.p - q) < .0004) this.p = q; return this.p; }
+  /* scroll position 0..1, softened just enough to hide the steps of a finger or a key, on true time so a slow device never lags behind */
+  scrub(dt) { const q = reduce ? this.still : this.q; this.p = this.p < 0 || reduce ? q : damp(this.p, q, 15, real); if (Math.abs(this.p - q) < .0004) this.p = q; return this.p; }
   /* aim the camera. fov is for a wide screen; narrower screens open up so the subject still fits. ox, oy shift the picture (fractions of the frame) */
   shoot(pos, to, fov = 30, ox = 0, oy = 0, dt = .016, sway = .25) {
     const c = this.cam, a = c.aspect, k = Math.max(1, Math.pow(1.6 / a, this.tall ? .5 : .8));

@@ -16,7 +16,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="media/fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="media/css/site.css?v=8">
+<link rel="stylesheet" href="media/css/site.css?v=10">
 <link rel="stylesheet" href="media/css/samples.css?v=1">
 <script type="importmap">{"imports":{"three":"./media/vendor/three/three.module.min.js","three/addons/":"./media/vendor/three/addons/"}}</script>
 <link rel="modulepreload" href="media/js/3d/main.js"><link rel="modulepreload" href="media/js/3d/film-hero.js"><link rel="modulepreload" href="media/js/3d/director.js"><link rel="modulepreload" href="media/js/3d/gear.js"><link rel="modulepreload" href="media/js/3d/engine.js"><link rel="modulepreload" href="media/js/3d/cast.js">
@@ -81,7 +81,9 @@
   const hide=()=>{if(gone)return;gone=true;root.classList.remove("splashing");requestAnimationFrame(()=>requestAnimationFrame(()=>{sp.classList.add("out");setTimeout(()=>{root.classList.add("ready");document.dispatchEvent(new Event("pn:ready"))},350)}));setTimeout(()=>sp.remove(),1350);};
   let reduce=false;try{reduce=matchMedia("(prefers-reduced-motion: reduce)").matches}catch(e){}
   let seen=false;try{seen=sessionStorage.getItem("pnSplash")==="1";sessionStorage.setItem("pnSplash","1")}catch(e){}
-  setTimeout(hide,reduce||seen?(seen?250:1200):4300);
+  /* first visit: stay a moment longer (1.7 s at most) if the first 3D scenes are not ready, so the page is smooth when it opens */
+  const first=!reduce&&!seen&&root.classList.contains("has3d");
+  setTimeout(()=>{if(!first||window.__pn3d)hide();else{document.addEventListener("pn:3d",hide);setTimeout(hide,1700)}},reduce||seen?(seen?250:1200):4300);
   document.getElementById("spSkip").addEventListener("click",hide);
   document.addEventListener("keydown",e=>{if(e.key==="Escape")hide();});
 }
