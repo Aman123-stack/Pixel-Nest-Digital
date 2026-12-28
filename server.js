@@ -123,7 +123,8 @@ app.get("/index.html", send("index.html"));
 app.get("/favicon.svg", send("favicon.svg"));
 app.get("/og-image.png", send("og-image.png"));
 app.get("/admin", send("admin.html"));
-app.use("/media", express.static(path.join(__dirname, "media"), { maxAge: "7d" }));
+/* videos, fonts and the 3D library are cached for a week; our own CSS and JS are re-checked on every visit */
+app.use("/media", express.static(path.join(__dirname, "media"), { setHeaders: (res, f) => res.setHeader("Cache-Control", /[\\/](css|js)[\\/]/.test(f) ? "no-cache" : "public, max-age=604800") }));
 app.use((req, res) => res.status(404).sendFile(path.join(__dirname, "index.html")));
 
 app.listen(PORT, () => console.log("PixelNest site running on port " + PORT));
