@@ -247,7 +247,7 @@ const again=(el,c)=>{el.classList.remove(c);void el.offsetWidth;el.classList.add
   {
     const say=$("guideSay"),wrap=$("guideBox"),seen=new Set(),mouse=matchMedia("(hover:hover) and (pointer:fine)").matches;let tm=0;
     const L={build:"Go on, type your business name.",pickPin:"Tap anything you like the look of.",crew:mouse?"Pick one up and throw it. They like it.":"Tap one. They like it.",process:"Watch the egg.",work:"Tap the video to see our cafe Reel.",packages:"Not sure which one? Tap me.",finale:"They can't wait to start."};
-    const small=innerWidth<781?["build","pickPin","packages","work"]:[]; /* on phones the bubble would cover these buttons */
+    const small=innerWidth<781?Object.keys(L):[]; /* on phones there is no room for a speech bubble */
     small.forEach(k=>delete L[k]);
     const talk=t=>{say.textContent=t;say.classList.add("on");fire("x:guide");clearTimeout(tm);tm=setTimeout(()=>say.classList.remove("on"),4200)};
     const io=new IntersectionObserver(es=>es.forEach(e=>{const id=e.target.id;if(!e.isIntersecting||seen.has(id))return;seen.add(id);talk(L[id])}),{rootMargin:"-45% 0px -45% 0px"});Object.keys(L).forEach(id=>$(id)&&io.observe($(id)));

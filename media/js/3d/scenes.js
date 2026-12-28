@@ -12,7 +12,7 @@ import { guide } from "./guide.js";
 const cast = (st, host) => {
   const all = [...host.querySelectorAll("[data-who],[data-thing]")].map((el, i) => {
     const who = el.dataset.who, h = who ? new Nestling(who) : null, o = h ? h.root : group(THINGS[+el.dataset.thing][1]());
-    st.scene.add(o); o.visible = false; let sh = null; if (h && !h.floats && !("float" in el.dataset)) { sh = shadow(); st.scene.add(sh); }
+    st.scene.add(o); o.visible = false; let sh = null; if (h && !h.floats && !("float" in el.dataset)) { sh = shadow(); sh.visible = false; st.scene.add(sh); }
     return { el, h, o, sh, float: h ? h.floats || "float" in el.dataset : true, born: -1, hop: 9, near: 0, ph: i * 1.7, depth: +(el.dataset.depth || 0), flip: el.dataset.flip ? -1 : 1, i, x: 0, y: 0 };
   });
   const cheer = a => { a.hop = 0; if (a.h) a.h.joy = 1; };
@@ -74,7 +74,9 @@ new Stage("#st-pick", st => {
   host.addEventListener("pointerdown", e => { if (e.target.closest("button,a")) return; const x = hit(e.clientX, e.clientY); if (x) { hot = null; held = 3; set(x, false); window.__pnPick?.(x.i, true); } });
   addEventListener("x:pick", e => { held = 3; set(it[e.detail], false); });
   return dt => {
-    const p = reduce ? .5 : progress(pin), W = st.w, H = st.h, t = st.t, open = ease(p / .42), out = ease((p - .8) / .2), pre = clamp(1 - st.r.top / innerHeight, 0, 1);
+    const p = reduce ? .5 : progress(pin), W = st.w, H = st.h, t = st.t, pre = clamp(1 - st.r.top / innerHeight, 0, 1);
+    /* phones: the ring opens while the section slides in, and stays, so no screen is ever empty */
+    const open = ease(portrait ? (pre - .3) / .7 : p / .42), out = portrait ? 0 : ease((p - .8) / .2);
     const size = portrait ? clamp(W * .078, .27, .44) : clamp(Math.min(W, H * 1.5) * .046, .27, .54), rx = (W / 2 - size * 1.5) * (.42 + .52 * open) * (1 + out * .9), ry = 0; const lim = st.slot(foot), hi = H / 2 - size * 1.25 - .12, lo = lim.t + size * 1.15, mid = (hi + lo) / 2, ryy = (hi - lo) / 2 * (.5 + .5 * open) * (1 + out * .9);
     if (mouse.live && held <= 0) set(hit(mouse.cx, mouse.cy)); held -= dt;
     it.forEach(x => {
@@ -92,7 +94,7 @@ new Stage("#st-pick", st => {
 /* ---------- 5. crew: they drop in and pile up, one steps forward, and they really can be put to work ---------- */
 new Stage("#st-crew", st => {
   const n = mobile ? 13 : 27, feat = KINDS.map(k => { const h = new Nestling(k); h.root.visible = false; st.scene.add(h.root); return h; }), slot = $("#crewSlot"), area = $("#crewPile"), sh = shadow(); st.scene.add(sh);
-  const pile = new Pile(st, area, Array.from({ length: n }, (_, i) => ({ h: new Nestling(KINDS[i % 9]), job: i % 9, r: [.62, .46, .54, .4, .7][i % 5] })), .07);
+  const pile = new Pile(st, area, Array.from({ length: n }, (_, i) => ({ h: new Nestling(KINDS[i % 9]), job: i % 9, r: [.62, .46, .54, .4, .7][i % 5] })), .07); pile.near = mobile; /* phones: drop inside the play area, not over the text */
   const tools = Array.from({ length: mobile ? 8 : 16 }, (_, i) => { const o = group(THINGS[i % 14][1]()); o.visible = false; st.scene.add(o); return { o, d: i * .16, x: rnd(-.45, .45), s: rnd(.2, .34), v: rnd(.8, 1.2) }; });
   let cur = 0, k = 0, work = 99;
   addEventListener("x:crew", e => { cur = e.detail; k = 0; });
@@ -101,7 +103,7 @@ new Stage("#st-crew", st => {
   st.el.parentElement.addEventListener("pointerdown", e => { if (e.target.closest("button,a")) return; const b = pile.pick(st.at(e.clientX, e.clientY)); if (b) { b.h.joy = 1; window.__pnCrew(b.job); } });
   return dt => {
     const s = st.slot(slot), a = st.slot(area), e = st.eye(); work += dt;
-    if (st.r.top < innerHeight * .6) {
+    if (mobile ? pile.on || area.getBoundingClientRect().top < innerHeight * .85 : st.r.top < innerHeight * .6) {
       const f = clamp(Math.sqrt(a.w * a.h * .56 / (n * Math.PI * .31)), .55, 1.5) * (mobile ? 1.05 : 1); pile.items.forEach(b => { b.r = b.r0 * f; });
       if (work < 5 && pile.g) pile.items.forEach(b => { b.beat -= dt; if (b.beat < 0 && b.hit) { b.beat = .5 + rnd(0, .25); b.vy = rnd(3.4, 5.2); b.y += .03; b.h.joy = 1; } });
       pile.step(dt);
@@ -150,7 +152,7 @@ new Stage("#st-price", st => {
 new Stage("#st-end", st => {
   const slot = $("#endSlot"), word = new THREE.Group(), L = []; st.scene.add(word); let ready = false, W0 = 1, H0 = 1, k = 0;
   const sky = Array.from({ length: mobile ? 5 : 9 }, (_, i) => { const o = cloud(i + 3); st.scene.add(o); return { o, x: i / (mobile ? 5 : 9), y: [.34, .08, .42, -.12, .2, .46, -.02, .3, .12][i], z: -3 - (i % 4) * 2.2, s: [1.3, .9, 1, 1.5, .8, .7, 1.1, .95, 1.2][i], v: .006 + (i % 3) * .004 }; });
-  const pile = new Pile(st, $("#endPile"), Array.from({ length: mobile ? 9 : 16 }, (_, i) => ({ h: new Nestling(KINDS[i % 9]), r: 1 })), .12);
+  const pile = new Pile(st, $("#endPile"), Array.from({ length: mobile ? 9 : 16 }, (_, i) => ({ h: new Nestling(KINDS[i % 9]), r: 1 })), .12); pile.near = mobile;
   new FontLoader().load(new URL("../../vendor/three/helvetiker_bold.typeface.json", import.meta.url).href, font => {
     const mats = [mat("y"), mat("c")], put = (ch, i, x) => { const g = new TextGeometry(ch, { font, size: 1, depth: .34, curveSegments: mobile ? 5 : 9, bevelEnabled: true, bevelThickness: .1, bevelSize: .05, bevelSegments: 5 }); g.computeBoundingBox(); const b = g.boundingBox, m = new THREE.Mesh(g, i < 5 ? mats : [mat("w"), mat("v")]); m.position.x = x - b.min.x; word.add(m); L.push({ m, row: +(mobile && i > 4), y: mobile && i < 5 ? 1.14 : 0, l: x, r: x + b.max.x - b.min.x, t: b.max.y }); L.at(-1).m.position.y = L.at(-1).y; return x + b.max.x - b.min.x + .08; };
     let x = 0; const end = [0, 0]; [..."PixelNest"].forEach((ch, i) => { if (mobile && i === 5) x = 0; x = put(ch, i, x); end[+(mobile && i > 4)] = x - .08; });

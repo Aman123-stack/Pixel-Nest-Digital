@@ -73,7 +73,8 @@ export class Stage {
     const r = this.r = this.el.getBoundingClientRect();
     if (Math.abs(r.width - this.w * U) > .5 || Math.abs(r.height - this.h * U) > .5) {
       this.w = r.width / U; this.h = r.height / U; this.cam.aspect = r.width / Math.max(1, r.height);
-      this.cam.position.z = this.h / 2 / Math.tan(THREE.MathUtils.degToRad(FOV / 2)); this.cam.updateProjectionMatrix();
+      /* a long, flat lens: characters near the edge of a wide or very tall section keep their true shape */
+      const c = this.cam; c.fov = Math.min(18, 162 / this.h); c.position.z = this.h / 2 / Math.tan(THREE.MathUtils.degToRad(c.fov / 2)); c.near = Math.max(1, c.position.z - 22); c.far = c.position.z + 45; c.updateProjectionMatrix();
     }
     return r.width > 0 && r.bottom > 0 && r.top < innerHeight;
   }
@@ -86,7 +87,7 @@ export const framePoint = (u, a, b) => {
   const P = 4 * (a + b), d = ((u % 1 + 1) % 1) * P;
   if (d < a) return [d, b]; if (d < a + 2 * b) return [a, b - (d - a)]; if (d < 3 * a + 2 * b) return [a - (d - a - 2 * b), -b]; if (d < 3 * a + 4 * b) return [-a, -b + (d - 3 * a - 2 * b)]; return [-a + (d - 3 * a - 4 * b), b];
 };
-export const progress = pin => { const r = pin.getBoundingClientRect(), d = r.height - pin.firstElementChild.offsetHeight; return d > 0 ? clamp(-r.top / d, 0, 1) : 0; };
+export const progress = pin => { const r = pin.getBoundingClientRect(), d = r.height - pin.firstElementChild.offsetHeight; return d > 60 ? clamp(-r.top / d, 0, 1) : clamp((innerHeight - r.top) / (innerHeight + r.height), 0, 1); /* not pinned: follow the scroll past it */ };
 export const ease = x => 1 - Math.pow(1 - clamp(x, 0, 1), 3);
 export const pop = x => x >= 1 ? 1 : x <= 0 ? .001 : 1 - Math.pow(1 - x, 3) * Math.cos(x * 7);
 
@@ -124,7 +125,8 @@ export class Pile {
           else if (p) { const dx = b.x - p.x, dy = b.y - p.y, d = Math.hypot(dx, dy), R = b.r + .22; if (d < R && d > .001) { b.x += dx / d * (R - d) * .25; b.y += dy / d * (R - d) * .25; } }
           if (b.x < s.l + b.r) b.x = s.l + b.r; if (b.x > s.r - b.r) b.x = s.r - b.r;
           if (b.y < s.b + b.r) { b.y = s.b + b.r; b.hit = true; }
-          if (!this.g && b.y > this.st.h / 2 - b.r - .7) b.y = this.st.h / 2 - b.r - .7;
+          if (this.near && this.g && b !== this.grab) { const lid = s.t + b.r * .25; if (b.y > lid) b.y = lid; } /* never bounce up over the words above */
+          const roof = (this.near ? s.t : this.st.h / 2 - .7) - b.r; if (!this.g && b.y > roof) b.y = roof;
         }
       }
       for (const b of L) {

@@ -350,7 +350,7 @@ header{padding:10px 12px}header nav{display:none}.burger{display:flex}.logo .dg{
 #heroSlot{height:104vw;margin:16px -9vw 0}
 .build .in{display:block;min-height:0;padding:70px 16px 48px}.build h2{font-size:clamp(46px,14vw,92px)}
 #buildSlot{height:90vw;margin:4px -10px 0}.build-r{margin-top:0}.build-r .btn{flex:1 1 auto}.field .btn{padding-inline:18px}
-.pin{height:220svh}.stick{min-height:480px}
+.pin{height:150svh}.stick{min-height:480px}
 #pickHead{translate:0 -9vh}#pickHead h2{font-size:clamp(48px,14.6vw,92px)}
 #pickList{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;max-width:100vw;margin:0 calc(-1*var(--gut));padding:4px var(--gut);scrollbar-width:none;overscroll-behavior-x:contain}#pickList li{flex:none}#pickList button{white-space:nowrap;min-height:44px;background:var(--cream);margin-right:4px;padding:9px 14px;font-size:16px}
 .p1,.p2{display:none}
@@ -360,15 +360,15 @@ header{padding:10px 12px}header nav{display:none}.burger{display:flex}.logo .dg{
 .crew .in{grid-template-columns:minmax(0,1fr);min-height:0}.crew-r{order:-1;padding:80px 16px 0}#crewSlot{height:190px}#crewName{font-size:clamp(66px,21vw,130px)}#crewPile{height:min(96vw,48svh)}
 .crew h2{font-size:25px}
 .process .pin,.process .stick{height:auto;min-height:0}.process .stick{position:relative}.process .in{padding:86px 0 40px}
-.process h2{font-size:clamp(54px,16.5vw,104px)}
+.process h2{font-size:clamp(44px,15.4vw,104px);white-space:nowrap}
 #steps{grid-template-columns:1fr;gap:34px;padding:0 16px}#steps::before,#steps::after{display:none}
 #steps li{display:grid;grid-template-columns:1fr;opacity:1}#steps li:nth-child(even){text-align:right;justify-items:end}
 .num{font-size:27vw}#steps h3{font-size:12vw;margin:.24em 0 .2em}#steps p{font-size:17.5px;max-width:30ch}
 .spot{width:100%;height:52vw;margin:12px 0 0}.s-who{height:100%;width:48%}.egg-spot{height:74%;width:44%}#steps li:nth-child(even) .s-who{left:auto;right:0}#steps li:nth-child(even) .egg-spot{right:auto;left:4%}
 .work-s .in{padding:92px 16px 60px}.work-s h2{font-size:clamp(52px,16.4vw,104px)}
 .reel{grid-template-columns:1fr;gap:0}.cphone{width:78vw;justify-self:start;margin-left:2vw}
-.reel-t .big{font-size:27vw;margin:-.42em 0 .22em;text-align:right}.reel-t h3{font-size:35px}
-.w1{width:34vw;height:40vw;right:-4vw;top:3vw}
+.reel-t .big{font-size:27vw;margin:.12em 0 .16em;text-align:left}.reel-t h3{font-size:35px}
+.w1{width:38vw;height:42vw;right:-1vw;top:calc(138.7vw + 1vw)}
 .wk,.wk:nth-child(2),.wk:nth-child(3){grid-column:1/-1;display:block}.wk .th{height:88vw;border-radius:26px}.wk h3{font-size:34px}
 .reelclose{top:12px;right:12px}.mbox{grid-template-columns:1fr}.mdemo{min-height:0;padding:70px 16px 20px}
 .packs h2{font-size:clamp(60px,18.6vw,118px)}.packs-h{display:block}.tabs{margin-top:20px}.tab{flex:1 1 auto;padding:10px 14px}
@@ -376,7 +376,7 @@ header{padding:10px 12px}header nav{display:none}.burger{display:flex}.logo .dg{
 .plan:has(.badge){margin-top:22px}
 #priceCrew{height:250px;gap:0;grid-template-columns:.6fr 1fr 1.2fr;margin:20px -10px 0}
 .why .in{display:flex;flex-direction:column;gap:0;padding:86px 16px 70px}.why article{padding:0!important;text-align:left}.why article+article{margin-top:58px}
-.why h3{font-size:clamp(54px,16.8vw,112px)!important;max-width:none}.why .act{position:relative;inset:auto!important;display:inline-block;width:46vw!important;height:48vw!important;margin-top:14px}
+.why h3{font-size:clamp(54px,16.8vw,112px)!important;max-width:none}.why .act{position:relative;inset:auto!important;display:inline-block;width:43vw!important;height:48vw!important;margin-top:14px;vertical-align:bottom}
 .y2,.y4{text-align:right!important}.y2 p,.y4 p{margin-left:auto}.y5 p{margin-left:0}
 .faq-s .in{grid-template-columns:1fr;padding:86px 16px 70px;gap:10px}.faq-s h2{font-size:clamp(52px,15.6vw,104px)}.faq-s .in>div:first-child{min-height:0;padding-bottom:62vw}.f1{height:60vw;width:70%}
 .qa summary{padding:20px 0}.qa-b p{padding-right:20px}
@@ -384,7 +384,18 @@ header{padding:10px 12px}header nav{display:none}.burger{display:flex}.logo .dg{
 .contact .in{grid-template-columns:1fr;padding:86px 16px 60px;gap:0}.contact h2{font-size:clamp(54px,16vw,108px)}form{grid-template-columns:1fr;padding:22px 18px}
 .con-r{padding-top:150px;margin-top:6px}.c1,.c2{height:148px;top:8px}
 footer .in{flex-direction:column;align-items:flex-start;padding-bottom:90px}
-#guide{width:82px;height:82px}#guideSay{max-width:190px;font-size:15px;margin-bottom:30px}
+#guide{width:64px;height:64px}#guideSay{max-width:190px;font-size:15px;margin-bottom:30px}
+}
+/* phones held sideways: too short to pin full-screen scenes, so everything simply scrolls */
+@media(max-height:520px) and (orientation:landscape){
+.hero{min-height:0}.hero-t{padding:84px 0 30px}.hero h1{font-size:clamp(34px,5.6vw,60px)}.rot{margin:12px 0 14px;font-size:18px}.hero .btn{min-height:46px;padding:9px 18px}
+.build .in,.crew .in,.finale .in{min-height:0}.build .in{padding-block:70px 30px}.build h2{font-size:clamp(34px,5vw,56px)}#buildSlot{height:46vw}
+.crew .in{min-height:56vw}.crew-r{padding-block:40px 24px}#crewSlot{height:170px}#crewName{font-size:9vw}
+.pin{height:auto!important}.stick{position:relative!important;top:0!important;height:auto!important;min-height:0!important}
+.pick{height:66vw!important}#pickHead{translate:0 -9vw}#pickHead h2{font-size:9.6vw}#pickList{max-width:88vw}.p1,.p2{display:none}
+.process .in{padding-top:56px}.process h2{font-size:9vw}.num{font-size:7vw}.spot{min-height:19vw}
+#endSlot{height:20vw}#endPile{height:44vw;flex:none}.finale h2{font-size:7.4vw}
+#guide{width:64px;height:64px}#guideSay{display:none}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}.scene:first-child{opacity:1}}
 
