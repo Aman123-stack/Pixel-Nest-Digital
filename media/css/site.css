@@ -514,3 +514,4 @@ html.splashing body>header,html.splashing body>main,html.splashing body>.mqwrap,
 
 #grav[aria-pressed=true]{background:var(--off)}
 @media(max-width:780px){html:not(.has3d) .duo{background:#ff8a35}html:not(.has3d) .duo .stick{grid-template-columns:minmax(0,1fr);padding-bottom:0}html:not(.has3d) .duo .db{margin-inline:calc(-1*var(--gut))!important;padding:44px var(--gut)!important;background:#9bd6ff}html:not(.has3d) .duo .duo-n{order:-1}html:not(.has3d) .duo .f-head{order:-2}}
+@media(max-width:780px){#shopSay{padding-right:64px}}
