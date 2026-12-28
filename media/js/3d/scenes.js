@@ -2,7 +2,7 @@
 import * as THREE from "three";
 import { FontLoader } from "three/addons/loaders/FontLoader.js";
 import { TextGeometry } from "three/addons/geometries/TextGeometry.js";
-import { Stage, Pile, $, C, mat, mesh, group, box, heartG, playG, starG, mouse, mobile, reduce, clamp, damp, rnd, ease, pop, progress, framePoint } from "./engine.js";
+import { Stage, Pile, $, C, mat, mesh, group, box, heartG, playG, starG, mouse, mobile, reduce, clamp, damp, rnd, ease, pop, progress, framePoint, prop_ } from "./engine.js";
 import { Nestling, KINDS, nest, egg, cloud, shadow } from "./cast.js";
 import { THINGS } from "./objects.js";
 import { GEAR, phone, flexFrame, card, glow, art, rr, FONT, K } from "./gear.js";
@@ -26,12 +26,13 @@ const HOLD = {
   tag: () => put(group(mesh(box(1.3, .72, .1, .1), "#ff7a1f"), (() => { const c = card(1.2, .62, .06, glow(art(480, 248, (x) => { rr(x, 0, 0, 480, 248, 26, "#ff7a1f"); x.fillStyle = "#17171b"; x.font = "800 118px " + FONT; x.fillText("20% off", 26, 166); }))); c.position.z = .056; return c; })()), 0, -.35, .85, .85, 0)
 };
 /* ---------- actors: any element with data-who or data-thing gets a character or object fitted to it ---------- */
-const cast = (st, host) => {
-  const all = [...host.querySelectorAll("[data-who],[data-thing],[data-gear]")].map((el, i) => {
+const cast = function* (st, host) {
+  const all = []; for (const [i, el] of [...host.querySelectorAll("[data-who],[data-thing],[data-gear]")].entries()) {
+    yield;
     const who = el.dataset.who, h = who ? new Nestling(who, { rig: true }) : null, o = h ? h.root : el.dataset.gear ? fitted(el.dataset.gear) : group(THINGS[+el.dataset.thing][1]()); if (el.dataset.hold) { const g = HOLD[el.dataset.hold](); h.body.add(g); h.pose = [.5, 1.4, .5, 1.4]; }
     st.scene.add(o); o.visible = false; let sh = null; if (h && !h.floats && !("float" in el.dataset)) { sh = shadow(); sh.visible = false; st.scene.add(sh); }
-    return { el, h, o, sh, float: h ? h.floats || "float" in el.dataset : !("still" in el.dataset), born: -1, hop: 9, near: 0, ph: i * 1.7, depth: +(el.dataset.depth || 0), flip: el.dataset.flip ? -1 : 1, i, x: 0, y: 0, turn: +(el.dataset.turn || 0), still: "still" in el.dataset };
-  });
+    all.push({ el, h, o, sh, float: h ? h.floats || "float" in el.dataset : !("still" in el.dataset), born: -1, hop: 9, near: 0, ph: i * 1.7, depth: +(el.dataset.depth || 0), flip: el.dataset.flip ? -1 : 1, i, x: 0, y: 0, turn: +(el.dataset.turn || 0), still: "still" in el.dataset });
+  }
   const cheer = a => { a.hop = 0; if (a.h) a.h.joy = 1; };
   addEventListener("x:cheer", e => all.forEach(a => { if (a.el.id === e.detail || a.el.closest("#" + e.detail)) cheer(a); }));
   host.addEventListener("pointerdown", e => { const p = st.at(e.clientX, e.clientY); all.forEach(a => { if (a.born > 0 && Math.hypot(p.x - a.x, p.y - a.y) < a.r) cheer(a); }); });
@@ -54,16 +55,17 @@ const cast = (st, host) => {
     }
   };
 };
-["#st-why", "#st-faq", "#st-work", "#st-contact"].forEach(id => new Stage(id, st => cast(st, st.el.parentElement)));
+["#st-why", "#st-faq", "#st-work", "#st-contact"].forEach(id => new Stage(id, function* (st) { return yield* cast(st, st.el.parentElement); }));
 
 /* ---------- 3. pick: service objects circle the headline and open out with the scroll ---------- */
-new Stage("#st-pick", st => {
-  const pin = $("#pickPin"), foot = $(".pick-b"), head = $("#pickHead"), host = st.el.parentElement, ray = new THREE.Raycaster(), v2 = new THREE.Vector2(), portrait = innerWidth < innerHeight * .8;
-  const it = THINGS.map(([name, f], i) => { const g = group(f()); st.scene.add(g); return { g, name, i, k: 0, ph: i * 1.9 }; }), act = cast(st, host); let hot = null, held = 0;
-  const hit = (cx, cy) => { v2.set((cx - st.r.left) / st.r.width * 2 - 1, -((cy - st.r.top) / st.r.height) * 2 + 1); ray.setFromCamera(v2, st.cam); let o = (ray.intersectObjects(it.map(x => x.g), true)[0] || {}).object; while (o && !it.some(x => x.g === o)) o = o.parent; return it.find(x => x.g === o) || null; };
-  const set = (x, say = true) => { if (x === hot) return; hot = x; host.style.cursor = x ? "pointer" : ""; if (say && x) window.__pnPick?.(x.i, false); };
-  host.addEventListener("pointerdown", e => { if (e.target.closest("button,a")) return; const x = hit(e.clientX, e.clientY); if (x) { hot = null; held = 3; set(x, false); window.__pnPick?.(x.i, true); } });
-  addEventListener("x:pick", e => { held = 3; set(it[e.detail], false); });
+new Stage("#st-pick", function* (st) {
+  yield; const pin = $("#pickPin"), foot = $(".pick-b"), head = $("#pickHead"), host = st.el.parentElement, ray = new THREE.Raycaster(), v2 = new THREE.Vector2(), portrait = innerWidth < innerHeight * .8;
+  yield; const it = []; for (const [i, [name, f]] of THINGS.entries()) { yield; const g = group(f()); st.scene.add(g); it.push({ g, name, i, k: 0, ph: i * 1.9 }); } const act = yield* cast(st, host); let hot = null, held = 0;
+  yield; const hit = (cx, cy) => { v2.set((cx - st.r.left) / st.r.width * 2 - 1, -((cy - st.r.top) / st.r.height) * 2 + 1); ray.setFromCamera(v2, st.cam); let o = (ray.intersectObjects(it.map(x => x.g), true)[0] || {}).object; while (o && !it.some(x => x.g === o)) o = o.parent; return it.find(x => x.g === o) || null; };
+  yield; const set = (x, say = true) => { if (x === hot) return; hot = x; host.style.cursor = x ? "pointer" : ""; if (say && x) window.__pnPick?.(x.i, false); };
+  yield; host.addEventListener("pointerdown", e => { if (e.target.closest("button,a")) return; const x = hit(e.clientX, e.clientY); if (x) { hot = null; held = 3; set(x, false); window.__pnPick?.(x.i, true); } });
+  yield; addEventListener("x:pick", e => { held = 3; set(it[e.detail], false); });
+  yield;
   return dt => {
     const p = reduce ? .5 : progress(pin), W = st.w, H = st.h, t = st.t, pre = clamp(1 - st.r.top / innerHeight, 0, 1);
     /* phones: the ring opens while the section slides in, and stays, so no screen is ever empty */
@@ -83,12 +85,13 @@ new Stage("#st-pick", st => {
 });
 
 /* ---------- 6. process: an egg rolls through four steps and hatches into a brand ---------- */
-new Stage("#st-line", st => {
-  const pin = $("#linePin"), li = [...document.querySelectorAll("#steps li")], spots = li.map(l => l.querySelector(".egg-spot")), act = cast(st, st.el.parentElement);
-  const e3 = egg(), pip = new Nestling("pip"), all = new THREE.Group(), roll = new THREE.Group(), sh = shadow(); roll.add(e3.low, e3.top); all.add(roll, pip.root); st.scene.add(all, sh);
-  const burst = Array.from({ length: mobile ? 12 : 22 }, (_, i) => { const m = mesh([heartG, starG, playG][i % 3], ["c", "y", "p", "mint", "w"][i % 5]); st.scene.add(m); return { m, a: i * 2.4, r: rnd(1, 2.4), s: rnd(.08, .17) }; });
-  const pusher = new Nestling("stax", { rig: true }), psh = shadow(); st.scene.add(pusher.root, psh); let px0 = 0, gone = 0;
+new Stage("#st-line", function* (st) {
+  yield; const pin = $("#linePin"), li = [...document.querySelectorAll("#steps li")], spots = li.map(l => l.querySelector(".egg-spot")), act = yield* cast(st, st.el.parentElement);
+  yield; const e3 = egg(), pip = new Nestling("pip"), all = new THREE.Group(), roll = new THREE.Group(), sh = shadow(); roll.add(e3.low, e3.top); all.add(roll, pip.root); st.scene.add(all, sh);
+  yield; const burst = Array.from({ length: mobile ? 12 : 22 }, (_, i) => { const m = mesh([heartG, starG, playG][i % 3], ["c", "y", "p", "mint", "w"][i % 5]); st.scene.add(m); return { m, a: i * 2.4, r: rnd(1, 2.4), s: rnd(.08, .17) }; });
+  yield; const pusher = new Nestling("stax", { rig: true }), psh = shadow(); st.scene.add(pusher.root, psh); let px0 = 0, gone = 0;
   let was = -1, k = 9, boom = 0, big = 1;
+  yield;
   return dt => {
     act(dt); const W_ = st.w, B = spots.map(x => x.getBoundingClientRect()), flow = B[3].top > B[0].top + 60; let pos;
     if (flow) { const y = innerHeight * .62, c = B.map(b => b.top + b.height / 2); pos = y <= c[0] ? 0 : 3; for (let i = 0; i < 3; i++) if (y > c[i] && y <= c[i + 1]) pos = i + (y - c[i]) / (c[i + 1] - c[i]); }
@@ -96,7 +99,7 @@ new Stage("#st-line", st => {
     const f = Math.min(2, Math.floor(pos)), u0 = flow ? clamp((pos - f - .38) / .26, 0, 1) : clamp((pos - f - .22) / .6, 0, 1), u = u0 * u0 * (3 - 2 * u0), a = st.slot(spots[f]), b = st.slot(spots[f + 1]), at = f + u, r = Math.min(a.h / 1.75, a.w / 1.35), t = st.t, e = st.eye();
     const x = a.x + (b.x - a.x) * u + (flow ? Math.sin(u * Math.PI) * -r * .8 : 0), y = a.b + (b.b - a.b) * u, go = Math.sin(u * Math.PI), hop = reduce ? 0 : go * r * (flow ? .2 : .1) + Math.abs(Math.sin(at * 16)) * go * r * .25;
     const now = at > 2.96 ? 3 : at > 1.96 ? 2 : at > .96 ? 1 : 0; if (now !== was) { k = 0; if (now === 3 && was === 2) boom = .001; if (was >= 0) dispatchEvent(new CustomEvent("x:cheer", { detail: "step" + (now + 1) })); was = now; }
-    li.forEach((l, i) => l.classList.toggle("on", at > i - .35)); pin.style.setProperty("--p", (at / 3).toFixed(3)); k += dt; big = damp(big, now === 3 ? 1.35 : 1, 5, dt);
+    li.forEach((l, i) => l.classList.toggle("on", at > i - .35)); prop_(pin, "--p", (at / 3).toFixed(3)); k += dt; big = damp(big, now === 3 ? 1.35 : 1, 5, dt);
     all.position.set(x, y + hop, .35); all.scale.setScalar(r * .98 * (reduce ? 1 : .9 + .1 * pop(Math.min(1, k / .5 + .2))));
     const spin = now === 0 ? -at * 9 : 0, wob = reduce ? 0 : now === 1 ? Math.sin(t * 9) * .1 * (.5 + .5 * Math.sin(t * 1.3)) : 0; roll.visible = now < 3; roll.position.y = .82; roll.rotation.z = now === 0 ? spin * (u > 0 ? 1 : 1) : wob;
     if (now === 0 && u === 0) roll.rotation.z = damp(roll.rotation.z, 0, 9, 1);
@@ -110,12 +113,13 @@ new Stage("#st-line", st => {
 });
 
 /* ---------- 8. prices: a bigger plan brings a bigger crew ---------- */
-new Stage("#st-price", st => {
-  const counts = mobile ? [1, 3, 5] : [1, 4, 10], els = [...document.querySelectorAll("#priceCrew i")]; let q = 0;
-  const piles = els.map((el, i) => new Pile(st, el, Array.from({ length: counts[i] }, (_, j) => ({ h: new Nestling(KINDS[[6, 0, 1, 2, 3, 4, 5, 7, 8, 6, 0, 1, 2, 3, 4][q++]]), r: (j % 3 ? .46 : .58) * (i === 0 ? 1.25 : 1) * (mobile ? .62 : 1) })), .12));
-  piles.forEach(p => { p.near = true; });
-  st.el.parentElement.addEventListener("pointerdown", e => { if (!e.target.closest("a,button")) piles.forEach(p => { const b = p.pick(st.at(e.clientX, e.clientY)); if (b) b.h.joy = 1; }); });
-  addEventListener("x:tab", () => piles.forEach(p => p.items.forEach(b => { if (b.live) { b.vy = rnd(3, 5); b.y += .04; b.h.joy = 1; } })));
-  const act = cast(st, st.el.parentElement);
+new Stage("#st-price", function* (st) {
+  yield; const counts = mobile ? [1, 3, 5] : [1, 4, 10], els = [...document.querySelectorAll("#priceCrew i")]; let q = 0;
+  yield; const piles = els.map((el, i) => new Pile(st, el, Array.from({ length: counts[i] }, (_, j) => ({ h: new Nestling(KINDS[[6, 0, 1, 2, 3, 4, 5, 7, 8, 6, 0, 1, 2, 3, 4][q++]]), r: (j % 3 ? .46 : .58) * (i === 0 ? 1.25 : 1) * (mobile ? .62 : 1) })), .12));
+  yield; piles.forEach(p => { p.near = true; });
+  yield; st.el.parentElement.addEventListener("pointerdown", e => { if (!e.target.closest("a,button")) piles.forEach(p => { const b = p.pick(st.at(e.clientX, e.clientY)); if (b) b.h.joy = 1; }); });
+  yield; addEventListener("x:tab", () => piles.forEach(p => p.items.forEach(b => { if (b.live) { b.vy = rnd(3, 5); b.y += .04; b.h.joy = 1; } })));
+  yield; const act = yield* cast(st, st.el.parentElement);
+  yield;
   return dt => { act(dt); if (els[0].getBoundingClientRect().top < innerHeight * .95) piles.forEach(p => p.step(dt)); };
 });

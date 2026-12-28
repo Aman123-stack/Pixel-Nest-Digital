@@ -1,7 +1,6 @@
 /* PixelNest 3D engine: one renderer and one canvas draw every scene. Each scene is scissored to its own
    stage element. World units: 1 unit = 100 CSS px, so 3D lines up with the page. */
 import * as THREE from "three";
-import { RoundedBoxGeometry as RBox } from "three/addons/geometries/RoundedBoxGeometry.js";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 
 export const root = document.documentElement;
@@ -15,10 +14,10 @@ export const rnd = (a, b) => a + Math.random() * (b - a);
 /* ---------- renderer ---------- */
 export const layer = $("#x3d");
 export const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: "high-performance" });
-export let dpr = Math.min(devicePixelRatio || 1, mobile ? 1.5 : 1.75);
+export let dpr = Math.min(devicePixelRatio || 1, mobile ? 1.5 : 1.75); try { dpr = Math.min(dpr, +sessionStorage.pnq || 9); } catch {} /* what this device managed last time */
 renderer.setPixelRatio(dpr);
 renderer.toneMapping = THREE.NeutralToneMapping;
-renderer.autoClear = false;
+renderer.autoClear = false; renderer.debug.checkShaderErrors = false; /* asking for errors makes the page wait for the graphics card */ renderer.shadowMap.autoUpdate = false;
 layer.append(renderer.domElement);
 const pm = new THREE.PMREMGenerator(renderer);
 export const env = pm.fromScene(new RoomEnvironment(), .04).texture;
@@ -32,6 +31,14 @@ export const studioEnv = (() => {
 pm.dispose();
 
 /* ---------- palette, materials and shared shapes ---------- */
+/* a box with round edges; q is how finely the edges are cut */
+const rbox = (w, h, d, q, r) => {
+  const n = q * 2 + 1, k = [], g = new THREE.BufferGeometry(), S = [w, h, d], I = S.map(v => v / 2 - r), N = n * n * 36, P = new Float32Array(N * 3), M = new Float32Array(N * 3), U = new Float32Array(N * 2); let o = 0;
+  for (let i = 0; i <= n; i++) k.push(i <= q ? [-1, (i - q) / q] : [1, (i - q - 1) / q]); /* which flat part it belongs to, and how far round the edge */
+  const put = (a, b, c, s, i, j) => { const A = Math.tan(k[i][1] * Math.PI / 4), B = Math.tan(k[j][1] * Math.PI / 4), l = 1 / Math.sqrt(1 + A * A + B * B), v = o * 3; M[v + a] = s * l; M[v + b] = A * l; M[v + c] = B * l; P[v + a] = s * I[a] + r * M[v + a]; P[v + b] = k[i][0] * I[b] + r * M[v + b]; P[v + c] = k[j][0] * I[c] + r * M[v + c]; U[o * 2] = P[v + b] / S[b] + .5; U[o * 2 + 1] = P[v + c] / S[c] + .5; o++; };
+  for (const [a, b, c] of [[0, 2, 1], [1, 0, 2], [2, 0, 1]]) for (const s of [1, -1]) { const flip = (a === 2 ? 1 : -1) * s < 0; for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) for (const [x, y] of flip ? [[0, 0], [1, 1], [1, 0], [0, 0], [0, 1], [1, 1]] : [[0, 0], [1, 0], [1, 1], [0, 0], [1, 1], [0, 1]]) put(a, b, c, s, i + x, j + y); }
+  g.setAttribute("position", new THREE.BufferAttribute(P, 3)); g.setAttribute("normal", new THREE.BufferAttribute(M, 3)); g.setAttribute("uv", new THREE.BufferAttribute(U, 2)); return g;
+}, boxes = {};
 export const C = { g: "#17b978", mint: "#a8f0cd", v: "#2f4dff", lilac: "#cbbcff", w: "#fffaf2", k: "#141a4a", c: "#ff6a1f", y: "#ffcb3d", s: "#7cc8ff", p: "#ff86a8", u: "#7a52f4" };
 export const mats = {};
 export const mat = (k, o) => mats[k] || (mats[k] = new THREE.MeshStandardMaterial({ color: C[k] || k, roughness: .34, metalness: .02, ...o }));
@@ -39,8 +46,8 @@ export const mesh = (g, m, x = 0, y = 0, z = 0) => { const o = new THREE.Mesh(g,
 export const group = (...k) => { const g = new THREE.Group(); g.add(...k); return g; };
 export const seg = mobile ? 18 : 28;
 export const G = {
-  ball: new THREE.SphereGeometry(1, seg + 8, seg), cube: new RBox(1.74, 1.74, 1.6, 5, .5), can: new THREE.CapsuleGeometry(.8, .42, 8, seg),
-  bun: new RBox(1.96, 1.5, 1.5, 5, .6), eye: new THREE.SphereGeometry(.25, 18, 14), pupil: new THREE.SphereGeometry(.135, 14, 10),
+  ball: new THREE.SphereGeometry(1, seg + 8, seg), cube: rbox(1.74, 1.74, 1.6, 5, .5), can: new THREE.CapsuleGeometry(.8, .42, 8, seg),
+  bun: rbox(1.96, 1.5, 1.5, 5, .6), eye: new THREE.SphereGeometry(.25, 18, 14), pupil: new THREE.SphereGeometry(.135, 14, 10),
   smile: new THREE.TorusGeometry(.17, .042, 8, 16, Math.PI), dot: new THREE.SphereGeometry(1, 16, 12), rod: new THREE.CylinderGeometry(1, 1, 1, 18),
   cone: new THREE.ConeGeometry(1, 1, 28), ring: new THREE.TorusGeometry(1, .16, 12, 36), arch: new THREE.TorusGeometry(1.02, .09, 8, 30, Math.PI)
 };
@@ -53,7 +60,7 @@ export const heartG = extrude(s => { s.moveTo(0, -.75); s.bezierCurveTo(-.2, -.5
 export const playG = extrude(s => { s.moveTo(-.55, -.7); s.lineTo(.75, 0); s.lineTo(-.55, .7); s.closePath(); }, .3, .12);
 export const starG = extrude(s => { for (let i = 0; i < 10; i++) { const a = Math.PI / 2 + i * Math.PI / 5, r = i % 2 ? .45 : 1; s[i ? "lineTo" : "moveTo"](Math.cos(a) * r, Math.sin(a) * r); } s.closePath(); }, .28, .1);
 export const arrowG = extrude(s => { s.moveTo(-.55, .95); s.lineTo(.75, -.2); s.lineTo(.15, -.26); s.lineTo(.46, -.88); s.lineTo(.14, -1); s.lineTo(-.14, -.38); s.lineTo(-.55, -.72); s.closePath(); }, .22, .08);
-export const box = (w, h, d, r = .1) => new RBox(w, h, d, 3, Math.min(r, w / 2.01, h / 2.01, d / 2.01));
+export const box = (w, h, d, r = .1) => { r = Math.min(r, w / 2.01, h / 2.01, d / 2.01); return boxes[[w, h, d, r]] ||= rbox(w, h, d, r < .025 ? 1 : r < .07 || mobile ? 2 : 3, r); };
 export const rod = (r, h, m, x = 0, y = 0, z = 0) => { const o = mesh(G.rod, m, x, y, z); o.scale.set(r, h, r); return o; };
 export const dot = (r, m, x = 0, y = 0, z = 0) => { const o = mesh(G.dot, m, x, y, z); o.scale.setScalar(r); return o; };
 
@@ -75,7 +82,25 @@ export class Stage {
     this.cam = new THREE.PerspectiveCamera(FOV, 1, .5, 200);
     this.t = 0; this.w = this.h = 0; this.init = init; stages.push(this);
   }
-  ready() { if (!this.tick) { this.tick = this.init(this); this.scene.updateMatrixWorld(); } }
+  /* builds the scene in small steps, so the page never has to wait for it. "wait" means: nothing to do just now */
+  *make() {
+    this.measure(); const g = this.init(this); let r; while (!(r = g.next()).done) yield r.value; const S = this.scene, all = []; yield;
+    let left = 0; for (const o of [...S.children]) { if (o.isLight) continue; left++; renderer.compileAsync(o, this.cam, S).catch(() => {}).then(() => left--); yield; } while (left) yield "wait";
+    const tex = new Set(); S.traverse(o => { if (o.isMesh || o.isPoints || o.isSprite) all.push(o); if (o.isLight) o.layers.enable(31); for (const m of [].concat(o.material || [])) for (const k in m) if (m[k] && m[k].isTexture && m[k].image && !m[k].isRenderTargetTexture) tex.add(m[k]); });
+    for (const t of tex) { renderer.initTexture(t); yield; }
+    this.measure(); r.value(.016); yield;
+    /* draw a few parts at a time into one hidden corner: the graphics card now has everything */
+    const off = [], done = new Set(), part = all.filter(o => { const k = o.geometry.uuid + [].concat(o.material).map(m => m.uuid) + o.castShadow; return !done.has(k) && done.add(k); });
+    S.updateMatrixWorld(); S.matrixWorldAutoUpdate = false; S.traverse(o => { if (!o.visible) { off.push(o); o.visible = true; } });
+    for (let i = 0; i < part.length; i += 6) { this.rehearse(part.slice(i, i + 6)); yield; }
+    S.matrixWorldAutoUpdate = true; off.forEach(o => { o.visible = false; });
+    this.tick = r.value; this.fresh = true;
+  }
+  rehearse(part) {
+    const cull = part.map(o => o.frustumCulled), c = this.cam; part.forEach(o => { o.layers.enable(31); o.frustumCulled = false; }); c.layers.set(31);
+    renderer.shadowMap.needsUpdate = true; renderer.setScissorTest(true); renderer.setViewport(0, 0, 2, 2); renderer.setScissor(0, 0, 2, 2); renderer.render(this.scene, c);
+    c.layers.set(0); part.forEach((o, i) => { o.layers.disable(31); o.frustumCulled = cull[i]; });
+  }
   measure() {
     const r = this.r = this.el.getBoundingClientRect();
     if (Math.abs(r.width - this.w * U) > .5 || Math.abs(r.height - this.h * U) > .5) {
@@ -94,6 +119,8 @@ export const framePoint = (u, a, b) => {
   const P = 4 * (a + b), d = ((u % 1 + 1) % 1) * P;
   if (d < a) return [d, b]; if (d < a + 2 * b) return [a, b - (d - a)]; if (d < 3 * a + 2 * b) return [a - (d - a - 2 * b), -b]; if (d < 3 * a + 4 * b) return [-a, -b + (d - 3 * a - 2 * b)]; return [-a + (d - 3 * a - 4 * b), b];
 };
+/* write a style value only when it changed: every write makes the browser restyle the whole section */
+export const prop_ = (el, k, v) => { const m = el._v ||= {}; if (m[k] !== v) { m[k] = v; el.style.setProperty(k, v); } };
 export const progress = pin => { const r = pin.getBoundingClientRect(), d = r.height - pin.firstElementChild.offsetHeight; return d > 60 ? clamp(-r.top / d, 0, 1) : clamp((innerHeight - r.top) / (innerHeight + r.height), 0, 1); /* not pinned: follow the scroll past it */ };
 export const ease = x => 1 - Math.pow(1 - clamp(x, 0, 1), 3);
 export const pop = x => x >= 1 ? 1 : x <= 0 ? .001 : 1 - Math.pow(1 - x, 3) * Math.cos(x * 7);
@@ -164,15 +191,18 @@ export class Pile {
 let guide = null; export const setGuide = f => { guide = f; };
 /* ---------- main loop ---------- */
 export let vh = 0;
-let vw = 0, last = 0, slow = 0, n = 0, level = 0, dead = false, warm = false; /* warm: every scene is prepared, so timings are fair */
+let turn = 0, held = null, lastY = 0, moving = 0, vw = 0, last = 0, slow = 0, n = 0, level = 0, dead = false, warm = false; /* warm: every scene is prepared, so timings are fair */
 const tall = document.createElement("i"); tall.style.cssText = "position:absolute;top:0;width:0;height:100lvh;visibility:hidden"; layer.append(tall);
 const fit = () => { const w = root.clientWidth, h = mobile ? Math.max(innerHeight, tall.offsetHeight) : innerHeight; if (w === vw && h === vh) return; vw = w; vh = h; renderer.setSize(w, h); };
 export const frame = dt => {
-  fit(); if (guide) guide(dt); renderer.domElement.style.transform = "translate3d(0," + scrollY + "px,0)";
+  fit(); const see = stages.filter(s => s.measure() && s.tick), y0 = scrollY;
+  /* a held scene: the picture is fixed to the screen, so it cannot shake. Otherwise it travels with the page */
+  const hold = see.some(s => s.film && s.pin !== s.el.parentElement && Math.abs(s.r.top) < 1), cs = renderer.domElement.style; if (hold !== held) { held = hold; cs.position = hold ? "fixed" : ""; if (hold) cs.transform = "none"; } if (!hold) cs.transform = "translate3d(0," + y0 + "px,0)";
+  moving = y0 !== lastY ? .2 : Math.max(0, moving - dt); lastY = y0;
+  if (guide) guide(dt, moving > 0);
   renderer.setScissorTest(false); renderer.setClearColor(0, 0); renderer.clear(); renderer.setScissorTest(true);
-  for (const s of stages) {
-    if (!s.measure()) continue;
-    s.ready(); s.t += dt; s.tick(dt); const y = vh - s.r.bottom;
+  turn++; for (const s of see) {
+    s.t += dt; s.tick(dt); const y = vh - s.r.bottom; if (turn & 1 || s.fresh) { renderer.shadowMap.needsUpdate = true; s.fresh = false; } /* shadows follow at half speed */
     renderer.setViewport(s.r.left, y, s.r.width, s.r.height); renderer.setScissor(s.r.left, y, s.r.width, s.r.height); renderer.clearDepth(); renderer.render(s.scene, s.cam);
   }
 };
@@ -180,9 +210,9 @@ const die = () => { dead = true; root.classList.remove("has3d"); layer.replaceCh
 renderer.domElement.addEventListener("webglcontextlost", die);
 const loop = t => {
   if (dead) return; requestAnimationFrame(loop); if (document.hidden) { last = t; return; }
-  const raw = (t - last) / 1000; last = t; frame(Math.min(raw, .034));
+  const raw = (t - last) / 1000; last = t; work(moving > 0 ? 4 : 12); frame(Math.min(raw, .034));
   /* if the device struggles, draw fewer pixels */
-  if (raw < .4 && level < 2) { n++; slow += raw; if (n === 80) { if (slow / n > (warm ? .027 : .05)) { level++; dpr = Math.max(.85, dpr * .78); renderer.setPixelRatio(dpr); vw = 0; } n = slow = 0; } }
+  if (raw < .4 && level < 2 && warm) { n++; slow += raw; if (n >= 50) { if (slow / n > .025) { level++; dpr = Math.max(.85, dpr * .78); try { sessionStorage.pnq = dpr; } catch {} renderer.setPixelRatio(dpr); vw = 0; } n = slow = 0; } }
 };
 /* call once every scene is registered */
 export const start = () => {
@@ -191,10 +221,16 @@ if (reduce) {
   ["scroll", "resize", "x:crew", "x:faq", "x:shop", "x:guide", "x:work", "x:kinds", "load"].forEach(e => addEventListener(e, draw, { passive: true })); draw(); setTimeout(draw, 1500);
 } else requestAnimationFrame(t => { last = t; loop(t); });
 };
-/* prepare the scenes further down while the visitor is reading, top to bottom, one at a time */
-export const prepare = () => {
-  stages.sort((a, b) => a.el.compareDocumentPosition(b.el) & 4 ? -1 : 1); if (reduce) dispatchEvent(new Event("resize"));
-  const idle = window.requestIdleCallback || (f => setTimeout(f, 60));
-  const prep = i => { const s = stages[i]; if (!s || dead) { setTimeout(() => { warm = true; n = slow = 0; }, 1500); return; } if (!s.tick) { s.measure(); s.ready(); renderer.compileAsync(s.scene, s.cam).catch(() => {}); } setTimeout(() => idle(() => prep(i + 1), { timeout: 1500 }), 250); };
-  prep(0);
+/* ---------- getting scenes ready: nearest first, a few milliseconds at a time ---------- */
+let order = [], asked = 0, near = 0;
+export const work = ms => {
+  if (warm || dead) return; const end = performance.now() + ms, now = performance.now();
+  if (now - asked > 250) { asked = now; const far = s => { const r = s.el.getBoundingClientRect(); return r.top > 0 ? r.top : Math.max(0, -r.bottom) * 1.5; }; const q = stages.filter(s => !s.tick && (all || s.el.id === "st-hero")).map(s => [far(s), s]).sort((a, b) => a[0] - b[0]); near = q.length ? q[0][0] : 0; order = q.map(x => x[1]); if (!order.length && all) { warm = true; n = slow = 0; return; } }
+  /* while the page moves, only build what is about to be seen */
+  if (moving > 0 && order[0] && !(near < innerHeight * 1.6)) return;
+  let i = 0; while (i < order.length && performance.now() < end) {
+    const s = order[i]; if (s.tick) { i++; continue; }
+    try { s.job ||= s.make(); if (s.job.next().value === "wait") i++; if (s.tick && reduce) dispatchEvent(new Event("resize")); } catch (e) { console.warn("scene off:", s.el.id, e); stages.splice(stages.indexOf(s), 1); order.splice(i, 1); }
+  }
 };
+let all = false; export const prepare = () => { all = true; stages.sort((a, b) => a.el.compareDocumentPosition(b.el) & 4 ? -1 : 1); if (reduce) { const go = () => { work(12); if (!warm) requestAnimationFrame(go); }; go(); } };

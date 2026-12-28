@@ -26,10 +26,10 @@ export class Film extends Stage {
   }
   measure() {
     const r = this.r = this.el.getBoundingClientRect(); this.w = r.width / U; this.h = r.height / U; this.cam.aspect = r.width / Math.max(1, r.height); this.tall = this.cam.aspect < .85; this.narrow = this.cam.aspect < 1.25;
-    return r.width > 0 && r.bottom > 0 && r.top < innerHeight;
+    const on = r.width > 0 && r.bottom > 0 && r.top < innerHeight; if (on || !this.tick) this.q = progress(this.pin); return on;
   }
   /* smoothed scroll position 0..1 */
-  scrub(dt) { const q = reduce ? this.still : progress(this.pin); this.p = this.p < 0 || reduce ? q : damp(this.p, q, 7, dt); if (Math.abs(this.p - q) < .0004) this.p = q; return this.p; }
+  scrub(dt) { const q = reduce ? this.still : this.q; this.p = this.p < 0 || reduce ? q : damp(this.p, q, 7, dt); if (Math.abs(this.p - q) < .0004) this.p = q; return this.p; }
   /* aim the camera. fov is for a wide screen; narrower screens open up so the subject still fits. ox, oy shift the picture (fractions of the frame) */
   shoot(pos, to, fov = 30, ox = 0, oy = 0, dt = .016, sway = .25) {
     const c = this.cam, a = c.aspect, k = Math.max(1, Math.pow(1.6 / a, this.tall ? .5 : .8));

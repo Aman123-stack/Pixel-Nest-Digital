@@ -6,12 +6,12 @@ import { card, glow, art, rr, FONT, K, flexFrame, shot } from "./gear.js";
 import { bake, meshes, p as part } from "./cast.js";
 import { PATHS } from "./objects.js";
 
-new Film("#st-web", "#webPin", st => {
-  const S = st.scene; S.environmentIntensity = .85; rig(st, { at: [5, 9, 9], power: 110, key: "#fff4e6", rim: "#ffffff", fill: 1.5 }); floor(st, "#a6d9ff");
-  const site = new THREE.Group(), fr = flexFrame(K.ink), page = casts(flexFrame("#fffaf2")); S.add(site); site.add(casts(fr), page); page.position.z = .03;
-  const icon = (x, n, a, b, s, f) => { x.save(); x.translate(a, b); x.scale(s / 24, s / 24); x.fillStyle = f; x.fill(new Path2D(PATHS[n]), "evenodd"); x.restore(); }, T = (x, s, a, b, z, f, w = 800) => { x.fillStyle = f; x.font = w + " " + z + "px " + FONT; x.fillText(s, a, b); };
+new Film("#st-web", "#webPin", function* (st) {
+  yield; const S = st.scene; S.environmentIntensity = .85; rig(st, { at: [5, 9, 9], power: 110, key: "#fff4e6", rim: "#ffffff", fill: 1.5 }); floor(st, "#a6d9ff");
+  yield; const site = new THREE.Group(), fr = flexFrame(K.ink), page = casts(flexFrame("#fffaf2")); S.add(site); site.add(casts(fr), page); page.position.z = .03;
+  yield; const icon = (x, n, a, b, s, f) => { x.save(); x.translate(a, b); x.scale(s / 24, s / 24); x.fillStyle = f; x.fill(new Path2D(PATHS[n]), "evenodd"); x.restore(); }, T = (x, s, a, b, z, f, w = 800) => { x.fillStyle = f; x.font = w + " " + z + "px " + FONT; x.fillText(s, a, b); };
   /* each piece: size in the texture, how it is drawn, and its place on three screens as [x, y, width] (height follows) */
-  const B = [
+  yield; const B = [
     ["nav", 900, 70, (x, w, h) => { rr(x, 0, 0, w, h, 20, "#17171b"); T(x, "Your Business", 26, 46, 32, "#fff"); ["Home", "Menu", "Visit"].forEach((s, i) => T(x, s, 520 + i * 105, 45, 25, "#d9d2df", 600)); rr(x, 822, 17, 60, 36, 18, "#ff7a1f"); }, [0, 1.12, 4.5], [0, 1.72, 2.5], [0, 1.72, 1.36]],
     ["title", 560, 260, (x, w, h) => { T(x, "Good things,", 8, 92, 88, "#17171b"); T(x, "made for", 8, 176, 88, "#17171b"); T(x, "you.", 8, 256, 88, "#ff7a1f"); }, [-1.13, .42, 1.95], [0, 1.1, 2.1], [0, .42, 1.2]],
     ["photo", 0, 0, null, [1.12, .06, 2.1], [0, -.02, 2.42], [0, 1.2, 1.3]],
@@ -21,12 +21,13 @@ new Film("#st-web", "#webPin", st => {
     ["c2", 300, 180, (x, w, h) => { rr(x, 0, 0, w, h, 30, "#d9ccff"); icon(x, "star", 30, 28, 70, "#17171b"); T(x, "Reviews", 30, 152, 40, "#17171b"); }, [0, -1.02, 1.38], [0, -1.55, .78], [.34, -.95, .62]],
     ["c3", 300, 180, (x, w, h) => { rr(x, 0, 0, w, h, 30, "#b9e2ff"); icon(x, "pin", 30, 28, 70, "#17171b"); T(x, "Find us", 30, 152, 40, "#17171b"); }, [1.52, -1.02, 1.38], [.84, -1.55, .78], [0, -1.47, .9]]
   ].map(([n, w, h, draw, D, Tb, Ph], i) => { const g = new THREE.Group(); let r; if (draw) { r = h / w; const f = card(1, r, Math.min(.06, r * .3), glow(art(w, h, draw))); f.position.z = .052; if (n !== "title") { const b = casts(mesh(box(1, r, .1, .035), i % 2 ? "#e8e0ef" : "#fffaf2")); b.scale.set(.985, .97, 1); g.add(b); } g.add(f); } else { r = .52; const f = shot(3, 1, r, .05, .1, .38); f.position.z = .052; g.add(casts(mesh(box(1.03, r + .03, .09, .035), "#fffaf2")), f); } S.add(g); return { n, g, i, r, at: [D, Tb, Ph] }; });
-  const grid = Array.from({ length: 7 }, (_, i) => { const m = mesh(box(.022, 3, .02, .008), new THREE.MeshBasicMaterial({ color: "#ff7a1f", transparent: true, opacity: .8, toneMapped: false })); site.add(m); return m; });
-  const barD = casts(meshes(bake([...["#ff7a1f", "#ffb03a", "#8fd0ff"].map((c, i) => part(new THREE.SphereGeometry(.055, 16, 12), "gloss", c, [i * .17, 0, 0]))]))), foot = casts(meshes(bake([part(box(.5, 1.0, .1, .04), "metal", "#a9acb5", [0, .42, -.12]), part(box(1.9, .07, .9, .03), "metal", "#a9acb5", [0, 0, 0])]))), notch = mesh(box(.34, .07, .02, .008), K.ink); S.add(foot); site.add(barD, notch);
+  yield; const grid = Array.from({ length: 7 }, (_, i) => { const m = mesh(box(.022, 3, .02, .008), new THREE.MeshBasicMaterial({ color: "#ff7a1f", transparent: true, opacity: .8, toneMapped: false })); site.add(m); return m; });
+  yield; const barD = casts(meshes(bake([...["#ff7a1f", "#ffb03a", "#8fd0ff"].map((c, i) => part(new THREE.SphereGeometry(.055, 16, 12), "gloss", c, [i * .17, 0, 0]))]))), foot = casts(meshes(bake([part(box(.5, 1.0, .1, .04), "metal", "#a9acb5", [0, .42, -.12]), part(box(1.9, .07, .9, .03), "metal", "#a9acb5", [0, 0, 0])]))), notch = mesh(box(.34, .07, .02, .008), K.ink); S.add(foot); site.add(barD, notch);
   /* Stax pushes the photo in, Drift flies the menu bar down, Puff brings the button, Nova directs from the roof, Boost cheers */
-  const stax = new Actor(st, "stax", .66), drift = new Actor(st, "drift", .56), puff = new Actor(st, "puff", .52), nova = new Actor(st, "nova", .5, false), boost = new Actor(st, "boost", .5), prism = new Actor(st, "prism", .5); nova.h.sit = true;
-  const P = path([[0, [0, 2.6, 12]], [.18, [-1.6, 2.5, 11.4]], [.42, [1.4, 2.3, 10.6]], [.58, [0, 2.4, 11.6]], [.74, [0, 2.3, 11.2]], [1, [0, 2.3, 10.4]]]), h2 = $("#webHead"), list = [...document.querySelectorAll("#webList li")], bar = $("#web .bar"), sizes = [...document.querySelectorAll("#webSizes span")];
-  const e3 = new THREE.Euler(), home = V(0, 0, 0); let was = 0;
+  yield; const stax = new Actor(st, "stax", .66); yield; const drift = new Actor(st, "drift", .56); yield; const puff = new Actor(st, "puff", .52); yield; const nova = new Actor(st, "nova", .5, false); yield; const boost = new Actor(st, "boost", .5); yield; const prism = new Actor(st, "prism", .5); nova.h.sit = true;
+  yield; const P = path([[0, [0, 2.6, 12]], [.18, [-1.6, 2.5, 11.4]], [.42, [1.4, 2.3, 10.6]], [.58, [0, 2.4, 11.6]], [.74, [0, 2.3, 11.2]], [1, [0, 2.3, 10.4]]]), h2 = $("#webHead"), list = [...document.querySelectorAll("#webList li")], bar = $("#web .bar"), sizes = [...document.querySelectorAll("#webSizes span")];
+  yield; const e3 = new THREE.Euler(), home = V(0, 0, 0); let was = 0;
+  yield;
   return dt => {
     const p = st.scrub(dt), t = reduce ? 3 : st.t, tall = st.tall, k = tall ? .66 : 1, a = span(p, .64, .72), b = span(p, .82, .9), mix = (x, y, z) => (x + (y - x) * a) + (z - (x + (y - x) * a)) * b;
     /* the frame: desktop, tablet, phone; it turns once on the way */

@@ -32,8 +32,8 @@ export const halo = (c, s, o = 1) => { const q = new THREE.Sprite(new THREE.Spri
 export const specks = (n, w, h, d, size, colors, o = .5) => { const g = new THREE.BufferGeometry(), a = new Float32Array(n * 3), c = new Float32Array(n * 3), k = new THREE.Color(); for (let i = 0; i < n; i++) { a.set([(Math.random() - .5) * w, (Math.random() - .5) * h, (Math.random() - .5) * d], i * 3); k.set(colors[i % colors.length]).multiplyScalar(.4 + Math.random() * .6); c.set([k.r, k.g, k.b], i * 3); } g.setAttribute("position", new THREE.BufferAttribute(a, 3)); g.setAttribute("color", new THREE.BufferAttribute(c, 3)); return new THREE.Points(g, new THREE.PointsMaterial({ map: softT, size, vertexColors: true, transparent: true, opacity: o, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false })); };
 
 /* the real cafe Reel, eight frames side by side */
-const waiting = []; let reelIn = false;
-const reelT = once("reel", () => { const t = new THREE.TextureLoader().load(new URL("../../img/reel-frames.webp", import.meta.url).href, () => { reelIn = true; waiting.forEach(f => f()); if (reduce) dispatchEvent(new Event("resize")); }); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; });
+const waiting = []; let reelIn = false, reelDone; export const reelReady = new Promise(r => { reelDone = r; setTimeout(r, 4000); });
+const reelT = once("reel", () => { const t = new THREE.TextureLoader().load(new URL("../../img/reel-frames.webp", import.meta.url).href, () => { reelIn = true; waiting.forEach(f => f()); reelDone(); if (reduce) dispatchEvent(new Event("resize")); }); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; });
 const onReel = f => reelIn ? f() : waiting.push(f);
 export const reelMat = once("reelm", () => new THREE.MeshBasicMaterial({ map: reelT, toneMapped: false }));
 /* one frame as a card; v0..v1 crops it top to bottom */

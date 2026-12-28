@@ -19,33 +19,33 @@ const TRADES = {
   Shop: { c: "v", l: "mint", line: "Good things, close to home.", cta: "Shop now", make: () => THINGS[6][1]() }
 };
 const back = x => x >= 1 ? 1 : x <= 0 ? 0 : 1 + 2.7 * Math.pow(x - 1, 3) + 1.7 * Math.pow(x - 1, 2);
-new Stage("#st-build", st => {
+new Stage("#st-build", function* (st) {
   let crew; const slot = $("#buildSlot"), world = new THREE.Group(), parts = []; st.scene.add(world);
-  const own = c => new THREE.MeshStandardMaterial({ color: C[c], roughness: .4 }), mMain = own("g"), mLight = own("mint");
-  const add = (o, at, x = 0, y = 0, z = 0, from = 1.4) => { const g = new THREE.Group(); g.add(o); g.position.set(x, y, z); world.add(g); parts.push({ g, at, y, from }); return g; };
+  yield; const own = c => new THREE.MeshStandardMaterial({ color: C[c], roughness: .4 }), mMain = own("g"), mLight = own("mint");
+  yield; const add = (o, at, x = 0, y = 0, z = 0, from = 1.4) => { const g = new THREE.Group(); g.add(o); g.position.set(x, y, z); world.add(g); parts.push({ g, at, y, from }); return g; };
   /* ground, shop, awning, door */
-  const disc = (r, r2, d, m, y) => mesh(new THREE.CylinderGeometry(r, r2, d, 72), m, 0, y);
-  add(group(disc(3.35, 3.3, .3, "g", -.15), disc(3.1, 2.5, .6, "k", -.6), ...[[-2.5, -.9], [2.55, -.8], [-2.2, -1.7]].map(([x, z], i) => { const b = mesh(G.dot, "mint", x, .3, z); b.scale.set(.38, .5 + i * .12, .38); return b; })), 0, 0, 0, 0, -1);
-  add(mesh(box(3, 1.95, 1.7, .16), "w", 0, .97), .22, 0, 0, -.35, .4);
-  add(mesh(box(3.25, .22, 1.95, .1), mMain, 0, 0), .5, 0, 2.02, -.35);
-  add(group(...Array.from({ length: 7 }, (_, i) => { const b = mesh(box(.45, .1, .75, .05), i % 2 ? "w" : mMain, (i - 3) * .44, 0, .3); return b; })), .68, 0, 1.32, .5).children[0].rotation.x = .5;
-  add(group(mesh(box(.72, 1.1, .1, .1), mMain, 0, .55), dot(.05, "w", .24, .55, .08)), .84, .82, 0, .52);
-  add(group(mesh(box(1.35, .72, .1, .1), "k", 0, .72), mesh(box(1.2, .57, .06, .06), mLight, 0, .72, .04), mesh(box(1.5, .1, .2, .04), mMain, 0, .3, .05)), .92, -.55, 0, .5);
-  const sg = pad2d(1024, 230), sign = add(group(mesh(box(3.1, .74, .16, .14), "k"), panel(2.96, .665, sg)), 1.1, 0, 2.42, .6, 2.2); sign.children[0].children[1].position.z = .09;
-  const topG = add(new THREE.Group(), 1.35, 0, 3.32, -.1, 2.2);
-  addEventListener("x:shop", e => { if (e.detail) crew?.forEach(c => { c.h.joy = 1; }); });
+  yield; const disc = (r, r2, d, m, y) => mesh(new THREE.CylinderGeometry(r, r2, d, 72), m, 0, y);
+  yield; add(group(disc(3.35, 3.3, .3, "g", -.15), disc(3.1, 2.5, .6, "k", -.6), ...[[-2.5, -.9], [2.55, -.8], [-2.2, -1.7]].map(([x, z], i) => { const b = mesh(G.dot, "mint", x, .3, z); b.scale.set(.38, .5 + i * .12, .38); return b; })), 0, 0, 0, 0, -1);
+  yield; add(mesh(box(3, 1.95, 1.7, .16), "w", 0, .97), .22, 0, 0, -.35, .4);
+  yield; add(mesh(box(3.25, .22, 1.95, .1), mMain, 0, 0), .5, 0, 2.02, -.35);
+  yield; add(group(...Array.from({ length: 7 }, (_, i) => { const b = mesh(box(.45, .1, .75, .05), i % 2 ? "w" : mMain, (i - 3) * .44, 0, .3); return b; })), .68, 0, 1.32, .5).children[0].rotation.x = .5;
+  yield; add(group(mesh(box(.72, 1.1, .1, .1), mMain, 0, .55), dot(.05, "w", .24, .55, .08)), .84, .82, 0, .52);
+  yield; add(group(mesh(box(1.35, .72, .1, .1), "k", 0, .72), mesh(box(1.2, .57, .06, .06), mLight, 0, .72, .04), mesh(box(1.5, .1, .2, .04), mMain, 0, .3, .05)), .92, -.55, 0, .5);
+  yield; const sg = pad2d(1024, 230), sign = add(group(mesh(box(3.1, .74, .16, .14), "k"), panel(2.96, .665, sg)), 1.1, 0, 2.42, .6, 2.2); sign.children[0].children[1].position.z = .09;
+  yield; const topG = add(new THREE.Group(), 1.35, 0, 3.32, -.1, 2.2);
+  yield; addEventListener("x:shop", e => { if (e.detail) crew?.forEach(c => { c.h.joy = 1; }); });
   /* phone and website */
-  const ph = pad2d(360, 720), wb = pad2d(640, 440);
-  const phone = add(group(mesh(box(1.14, 2.16, .14, .13), "k"), panel(1.02, 2.04, ph)), 1.6, -2.1, 1.2, 1.45, 2.4); phone.children[0].children[1].position.z = .08;
-  const web = add(group(mesh(box(2.1, 1.48, .13, .1), "k"), panel(1.98, 1.361, wb)), 1.8, 2.0, .92, 1.5, 2.4); web.children[0].children[1].position.z = .075;
-  phone.rotation.y = .28; web.rotation.y = -.28;
-  crew = [["puff", -1.05, 2.13, -.3, .46], ["nova", 1.1, 2.13, -.3, .44], ["shutter", 0, 0, 1.75, .46]].map(([j, x, y, z, r], i) => { const h = new Nestling(j); world.add(h.root); return { h, x, y: y + r * .98, z, r, i }; });
+  yield; const ph = pad2d(360, 720), wb = pad2d(640, 440);
+  yield; const phone = add(group(mesh(box(1.14, 2.16, .14, .13), "k"), panel(1.02, 2.04, ph)), 1.6, -2.1, 1.2, 1.45, 2.4); phone.children[0].children[1].position.z = .08;
+  yield; const web = add(group(mesh(box(2.1, 1.48, .13, .1), "k"), panel(1.98, 1.361, wb)), 1.8, 2.0, .92, 1.5, 2.4); web.children[0].children[1].position.z = .075;
+  yield; phone.rotation.y = .28; web.rotation.y = -.28;
+  yield; crew = [["puff", -1.05, 2.13, -.3, .46], ["nova", 1.1, 2.13, -.3, .44], ["shutter", 0, 0, 1.75, .46]].map(([j, x, y, z, r], i) => { const h = new Nestling(j); world.add(h.root); return { h, x, y: y + r * .98, z, r, i }; });
   /* Stax sits on the website and swings his feet; Loop leans in and presses its button */
-  const sit = new Nestling("stax", { rig: true }), tap = new Nestling("loop", { rig: true }); sit.sit = true; web.add(sit.root); web.add(tap.root); sit.root.scale.setScalar(.38); sit.root.position.set(.35, .74 + .2, 0); tap.root.scale.setScalar(.42); tap.root.rotation.y = -.9; let press = 0;
-  const hearts = Array.from({ length: 5 }, (_, i) => { const m = mesh(heartG, "c"); world.add(m); return { m, i }; });
+  yield; const sit = new Nestling("stax", { rig: true }), tap = new Nestling("loop", { rig: true }); sit.sit = true; web.add(sit.root); web.add(tap.root); sit.root.scale.setScalar(.38); sit.root.position.set(.35, .74 + .2, 0); tap.root.scale.setScalar(.42); tap.root.rotation.y = -.9; let press = 0;
+  yield; const hearts = Array.from({ length: 5 }, (_, i) => { const m = mesh(heartG, "c"); world.add(m); return { m, i }; });
 
   let kind = "", k = 0, name = "";
-  const paint = () => {
+  yield; const paint = () => {
     const { name: nm, type } = window.__pnShop, K = TRADES[type]; name = nm;
     const main = C[K.c], light = C[K.l === "k" ? "lilac" : K.l], onMain = K.c === "mint" ? C.k : "#fff";
     if (kind !== type) { kind = type; mMain.color.set(main); mLight.color.set(light); topG.children[0].clear(); const o = K.make(); o.scale.setScalar(.82); topG.children[0].add(o); }
@@ -65,8 +65,9 @@ new Stage("#st-build", st => {
     [light, C.lilac, C.k].forEach((f, i) => { rr(x, 20 + i * 204, 322, 192, 100, 16, f); glyph(x, ["star", "pin", "bag"][i], 92 + i * 204, 348, 48, f === C.k ? "#fff" : C.k); });
     wb.t.needsUpdate = true;
   };
-  paint(); document.fonts?.load("700 40px Bricolage").then(paint);
-  addEventListener("x:shop", e => { paint(); if (e.detail) k = 0; });
+  yield; paint(); document.fonts?.load("700 40px Bricolage").then(paint);
+  yield; addEventListener("x:shop", e => { paint(); if (e.detail) k = 0; });
+  yield;
   return dt => {
     const s = st.slot(slot), e = st.eye(), t = st.t, go = st.r.top < innerHeight * .62; if (go || reduce) k += dt; if (reduce) k = 9;
     const z = Math.min(s.w / 7.5, s.h / 5.6); world.scale.setScalar(z); world.position.set(s.x, s.y - 1.62 * z, 0);

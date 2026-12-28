@@ -253,7 +253,7 @@ const again=(el,c)=>{el.classList.remove(c);void el.offsetWidth;el.classList.add
     small.forEach(k=>delete L[k]);
     const talk=t=>{say.textContent=t;say.classList.add("on");fire("x:guide");clearTimeout(tm);tm=setTimeout(()=>say.classList.remove("on"),4200)};
     const io=new IntersectionObserver(es=>es.forEach(e=>{const id=e.target.id;if(!e.isIntersecting){if(say.textContent===L[id])say.classList.remove("on");return}if(seen.has(id))return;seen.add(id);talk(L[id])}),{rootMargin:"-45% 0px -45% 0px"});Object.keys(L).forEach(id=>$(id)&&io.observe($(id)));
-    {const near=new Set(),o=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?near.add(e.target):near.delete(e.target));wrap.classList.toggle("away",near.size>0)},{rootMargin:"0px 0px -25% 0px"});o.observe($("contact"));document.querySelectorAll(".film,.crew").forEach(e=>o.observe(e))}
+    {const near=new Set(),o=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?near.add(e.target):near.delete(e.target));wrap.classList.toggle("away",near.size>0)},{rootMargin:"0px 0px -25% 0px"});o.observe($("contact"));document.querySelectorAll(innerWidth<781?".film,.crew,.build,.pick-s":".film,.crew").forEach(e=>o.observe(e))}
   }
   /* questions: the helper nods along */
   document.querySelectorAll(".qa summary").forEach(s=>s.addEventListener("click",()=>fire("x:cheer","faqWho")));
