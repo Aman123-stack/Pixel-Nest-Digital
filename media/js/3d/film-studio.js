@@ -24,7 +24,7 @@ new Film("#st-studio", "#studioPin", function* (st) {
   return dt => {
     const p = st.scrub(dt), t = st.t, tall = st.tall, wave = reduce ? 0 : Math.sin(t * 2);
     /* lights come on one after another; the room turns from black to amber */
-    const on = [.02, .24, .46, .6].map((a, i) => span(p, a, a + .05) * (reduce || Math.abs(p - a - .03) > .02 || Math.sin(t * 50) > -.3 ? 1 : .4)); lights.forEach((l, i) => l.power(on[i])); const lit = span(p, .62, .84), k = .35 + (on[0] + on[1] + on[2] + on[3]) * .17;
+    const on = [.02, .24, .46, .6].map((a, i) => span(p, a, a + .05)); lights.forEach((l, i) => l.power(on[i])); const lit = span(p, .62, .84), k = .35 + (on[0] + on[1] + on[2] + on[3]) * .17;
     S.background.copy(night).lerp(day, lit); S.fog.color.copy(S.background); S.fog.near = 9 + lit * 14; S.fog.far = 26 + lit * 40; ground.material.color.set("#4a2d1b").lerp(day, lit); L.set(k * (1 - lit * .3)); L.fill.intensity = .7 * k + lit * 1.5; L.key.position.x = P(p)[0] + 3; L.key.target.position.x = Q(p)[0]; S.environmentIntensity = .35 + k * .7; prop_(sec, "--lit", lit.toFixed(3));
     /* 1 */
     shut.put(-1.75, .62, -1.05, .95, dt); shut.h.pose = [.2, 1.2, .2, 1.2]; shut.see(V(1.5, 2.2, 1), dt, .5); cam.rotation.y = .95 + Math.sin(p * 9) * .2; cam.setIris(.55 + .35 * Math.sin(p * 30));

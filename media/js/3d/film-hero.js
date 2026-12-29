@@ -21,14 +21,14 @@ new Film("#st-hero", "#heroPin", function* (st) {
   yield; const h1 = $(".hero-t"), mid = $("#heroMid"), end = $("#heroEnd"), bar = $("#top .bar"), tags = [...document.querySelectorAll("#heroTags span")], tagOn = ["body", "rear", "iris", "mid", "front", "matte"].map(k => cam.parts[k]);
   yield; const P = path([[0, [2.7, 2.35, 9.6]], [.12, [2.2, 2.2, 8.6]], [.3, [-.6, 2.4, 13.8]], [.44, [-2.6, 2.7, 13.2]], [.56, [-3.0, 1.9, 5.6]], [.66, [-1.6, 2.6, 8.4]], [.84, [1.4, 2.1, 9.8]], [1, [0, 2.2, 13]]]);
   yield; const Q = path([[0, [0, 1.62, 0]], [.12, [0, 1.62, 0]], [.3, [-1.5, 1.6, .9]], [.44, [-1.7, 1.6, 1]], [.56, [-1.1, 1.8, 1.4]], [.66, [-.7, 1.7, .8]], [.84, [0, 1.6, 0]], [1, [0, 1.95, 0]]]);
-  yield; const turn = track([[0, -.62], [.12, -.7], [.3, -1.28], [.46, -1.16], [.6, -.62], [.7, -.8], [.86, -6.6], [1, -6.72]]), boom = track([[.13, 0], [.33, 1], [.6, 1], [.8, 0]]), hole = track([[0, .35], [.4, .1], [.5, 1], [.6, .22], [.72, .8], [1, .6]]), sx = track([[0, .2], [.13, .17], [.24, 0], [1, 0]]);
+  yield; const turn = track([[0, -.62], [.12, -.7], [.3, -1.28], [.46, -1.16], [.6, -.62], [.7, -.8], [.86, -.36], [1, -.44]]), boom = track([[.13, 0], [.33, 1], [.6, 1], [.8, 0]]), hole = track([[0, .35], [.4, .1], [.5, 1], [.6, .22], [.72, .8], [1, .6]]), sx = track([[0, .2], [.13, .17], [.24, 0], [1, 0]]);
   yield; const at = V(0, 0, 0); let shown = 0, p0 = 0, last = 0; if (bare) st.t = 20;
   yield;
   return dt => {
     if (!shown && st.tick && (shown = 1)) document.documentElement.classList.add("live3d");
     const p = st.scrub(dt), t = reduce ? 20 : st.t, tall = st.tall, go = ease(t / 2.2), k = boom(p);
     /* the light finds the camera first, then the rest of the set wakes up */
-    const flick = t < 1.1 ? (Math.sin(t * 40) > -.2 ? 1 : .55) : 1; L.set(Math.max(.03, span(t, .15, 1.3) * flick)); top.power(span(t, .05, .9) * flick * (1 - k * .5)); A.power(span(t, 1.0, 1.5)); B.power(span(t, 1.35, 1.9)); so.power(span(t, 1.7, 2.3) * .7);
+    const flick = 1; L.set(Math.max(.03, span(t, .15, 1.3) * flick)); top.power(span(t, .05, .9) * flick * (1 - k * .5)); A.power(span(t, 1.0, 1.5)); B.power(span(t, 1.35, 1.9)); so.power(span(t, 1.7, 2.3) * .7);
     S.environmentIntensity = .12 + .95 * span(t, .3, 1.9);
     rigG.rotation.y = turn(p) + (1 - go) * -1.7 + (reduce ? 0 : Math.sin(t * .4) * .05 * (1 - k)); cam.explode(k, t * 1.1); cam.setIris(hole(p)); cam.position.y = 1.74 + k * .22; box.scale.setScalar(1);
     rigG.updateMatrixWorld();
@@ -37,7 +37,7 @@ new Film("#st-hero", "#heroPin", function* (st) {
     let q = pt(cam.parts.front, 1.12, 0, .5); const inn = span(t, .9, 2.6), px = q.x + (1 - inn) * -4 + .1, pz = q.z + .55 + (1 - inn) * 1.4, close = 1 - span(p, .78, .9);
     prism.h.pose = [.25, .4, 1.1, 1.3 + (reduce ? 0 : Math.sin(t * 2.2) * .25) * close]; const fx = q.x, fy = q.y, fz = q.z; prism.put(px * close + -1.9 * (1 - close), 0, pz * close + 1.7 * (1 - close), Math.atan2(cam.parts.front.matrixWorld.elements[12] - px, cam.parts.front.matrixWorld.elements[14] - pz) * close, dt); prism.see(V(fx, fy + .3, fz), dt);
     /* Loop sits on the focus ring and rides along */
-    q = pt(cam.parts.mid, 0, .79, .28); loop.h.sit = k > .02 && k < .98; loop.put(q.x, q.y + (t < 1.6 ? (1 - span(t, 1, 1.6)) * 4 : 0), q.z, rigG.rotation.y % 6.283 + 1.1 * k + .5, dt, { grow: span(t, 1, 1.3) }); loop.see(st.gaze(), dt); if (Math.abs(p - p0) > .0005) loop.h.joy = Math.max(loop.h.joy, .25);
+    q = pt(cam.parts.mid, 0, .79, .28); loop.h.sit = k > .02 && k < .98; loop.put(q.x, q.y + (t < 1.6 ? (1 - span(t, 1, 1.6)) * 4 : 0), q.z, rigG.rotation.y % 6.283 + 1.1 * k + .5, dt, { grow: span(t, 1, 1.3) }); loop.see(st.gaze(), dt);
     /* Drift circles the body */
     const a = t * .55 + p * 5, R = 2.3 + k * 1.5; drift.put(Math.cos(a) * R - k * .6, 2.6 + Math.sin(a * 1.7) * .4 + (1 - span(t, 1.2, 2.6)) * 4, Math.sin(a) * R * .8, Math.atan2(-Math.cos(a), -Math.sin(a)) * .5, dt, { ground: 0 }); drift.see(V(0, 1.7, 0), dt);
     /* Shutter behind the viewfinder */

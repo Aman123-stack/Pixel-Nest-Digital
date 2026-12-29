@@ -14,11 +14,12 @@ export const rnd = (a, b) => a + Math.random() * (b - a);
 /* ---------- renderer ---------- */
 export const layer = $("#x3d");
 export const renderer = new THREE.WebGLRenderer({ antialias: false, alpha: true, powerPreference: "high-performance" });
-export let dpr = Math.min(devicePixelRatio || 1, mobile ? 1.5 : 1.75); try { dpr = Math.min(dpr, +sessionStorage.pnq || 9); } catch {} /* what this device managed last time */
-renderer.setPixelRatio(dpr);
+export let dpr = Math.min(devicePixelRatio || 1, mobile ? 1.5 : 1.75);
 renderer.toneMapping = THREE.NeutralToneMapping;
 renderer.autoClear = false; renderer.debug.checkShaderErrors = false; /* asking for errors makes the page wait for the graphics card */ renderer.shadowMap.autoUpdate = false;
 const view = document.createElement("div"); view.style.cssText = "position:absolute;left:0;top:0;overflow:hidden"; view.append(renderer.domElement); layer.append(view);
+/* strong: a real graphics card. Built-in graphics and phones get no moving shadows and a simpler shine, which keeps the motion smooth */
+export const strong = !mobile && (() => { const g = renderer.getContext(), x = g.getExtension("WEBGL_debug_renderer_info"), n = x ? g.getParameter(x.UNMASKED_RENDERER_WEBGL) : ""; return /nvidia|geforce|quadro|radeon (rx|pro)|apple m\d/i.test(n); })();
 const pm = new THREE.PMREMGenerator(renderer);
 export const env = pm.fromScene(new RoomEnvironment(), .04).texture;
 /* a dark photo studio: black room, tall strip lights. Gives metal and glass long clean reflections */
@@ -53,7 +54,7 @@ export const G = {
 };
 export const extrude = (d, depth = .3, bevel = .07) => {
   const s = new THREE.Shape(); d(s);
-  const g = new THREE.ExtrudeGeometry(s, { depth, bevelEnabled: true, bevelSize: bevel, bevelThickness: bevel, bevelSegments: 4, curveSegments: 16 });
+  const g = new THREE.ExtrudeGeometry(s, { depth, bevelEnabled: true, bevelSize: bevel, bevelThickness: bevel, bevelSegments: strong ? 4 : 2, curveSegments: strong ? 16 : 10 });
   g.center(); return g;
 };
 export const heartG = extrude(s => { s.moveTo(0, -.75); s.bezierCurveTo(-.2, -.55, -1, -.08, -1, .4); s.bezierCurveTo(-1, .9, -.32, 1.08, 0, .66); s.bezierCurveTo(.32, 1.08, 1, .9, 1, .4); s.bezierCurveTo(1, -.08, .2, -.55, 0, -.75); });
@@ -95,7 +96,7 @@ export class Stage {
     S.updateMatrixWorld(); S.matrixWorldAutoUpdate = false; S.traverse(o => { if (!o.visible) { off.push(o); o.visible = true; } });
     for (let i = 0; i < part.length; i += 6) { this.rehearse(part.slice(i, i + 6)); yield; }
     S.matrixWorldAutoUpdate = true; off.forEach(o => { o.visible = false; });
-    if (this.parts) S.matrixWorldAutoUpdate = false; this.tick = r.value; this.fresh = true;
+    if (this.parts) S.matrixWorldAutoUpdate = false; this.tick = r.value;
   }
   /* Film sets have about 200 moving parts but only a dozen surfaces. All parts with the same surface are drawn in one go;
      the parts themselves stay in the scene, unseen, and lend their position to the drawing */
@@ -208,7 +209,8 @@ let guide = null; export const setGuide = f => { guide = f; };
 /* ---------- main loop ---------- */
 export let vh = 0;
 /* sharp: how much of the picture's full detail is drawn, 1 = all. real: the true time since the last picture */
-export let sharp = 1, real = .016;
+export let sharp = clamp((mobile ? 1.35 : strong ? 1.25 : 1) / dpr, .6, 1), real = .016;
+try { sharp = Math.min(sharp, +localStorage.pnsharp2 || 1); } catch {}
 let turn = 0, held = null, lastY = 0, moving = 0, vw = 0, last = 0, dead = false, warm = false; /* warm: every scene is prepared, so timings are fair */
 const tall = document.createElement("i"); tall.style.cssText = "position:absolute;top:0;width:0;height:100lvh;visibility:hidden"; layer.append(tall);
 /* Every scene is drawn on a sheet and then copied to the page, and its edges are smoothed while it is copied. The browser's own
@@ -228,59 +230,64 @@ vec4 e=.5*(g(u-d*.16667)+g(u+d*.16667)),f=e*.5+.25*(g(u-d*.5)+g(u+d*.5));float k
   depthTest: false, depthWrite: false, toneMapped: false, transparent: true, blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneMinusSrcAlphaFactor
 });
 const page = new THREE.Scene(), eye = new THREE.Camera(); { const m = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), copier); m.frustumCulled = false; page.add(m); }
-const fit = () => { const w = root.clientWidth, h = mobile ? Math.max(innerHeight, tall.offsetHeight) : innerHeight; if (w === vw && h === vh) return; vw = w; vh = h; renderer.setSize(w, h); view.style.width = w + "px"; view.style.height = h + "px"; sheet.setSize(Math.ceil(w * dpr), Math.ceil(h * dpr)); renderer.initRenderTarget(sheet); };
+const fit = () => { const w = root.clientWidth, h = mobile ? Math.max(innerHeight, tall.offsetHeight) : innerHeight; if (w === vw && h === vh) return; vw = w; vh = h; stages.forEach(s => { s.stick = undefined; }); renderer.setPixelRatio(dpr * sharp); renderer.setSize(w, h); view.style.width = w + "px"; view.style.height = h + "px"; sheet.setSize(Math.ceil(w * dpr * sharp), Math.ceil(h * dpr * sharp)); renderer.initRenderTarget(sheet); };
+/* is this scene standing still on the screen while the page scrolls behind it? */
+const pinned = s => { if (s.stick === undefined) { const k = s.el.closest(".stick"); s.stick = k && k.parentElement.offsetHeight - k.offsetHeight > 60 ? k : null; } return !!s.stick && Math.abs(s.stick.getBoundingClientRect().top) < 1; };
 export const frame = dt => {
   fit(); const see = stages.filter(s => s.measure() && s.tick), y0 = scrollY;
   /* a held scene: the picture is fixed to the screen, so it cannot shake. Otherwise it travels with the page */
-  const hold = see.some(s => s.film && s.pin !== s.el.parentElement && Math.abs(s.r.top) < 1), cs = view.style; if (hold !== held) { held = hold; cs.position = hold ? "fixed" : ""; if (hold) cs.transform = "none"; } if (!hold) cs.transform = "translate3d(0," + y0 + "px,0)";
+  const hold = see.some(pinned), cs = view.style; if (hold !== held) { held = hold; cs.position = hold ? "fixed" : ""; if (hold) cs.transform = "none"; } if (!hold) cs.transform = "translate3d(0," + y0 + "px,0)";
   moving = y0 !== lastY ? .2 : Math.max(0, moving - dt); lastY = y0;
   if (guide) guide(dt, moving > 0);
   renderer.setScissorTest(false); renderer.setClearColor(0, 0); renderer.clear(); renderer.setScissorTest(true);
   turn++; for (const s of see) {
-    s.t += dt; s.tick(dt); if (s.parts) s.pose(); const y = vh - s.r.bottom; if (turn & 1 || s.fresh) { renderer.shadowMap.needsUpdate = true; s.fresh = false; } /* shadows follow at half speed */
+    s.t += dt; s.tick(dt); if (s.parts) s.pose(); const y = vh - s.r.bottom; if (strong) renderer.shadowMap.needsUpdate = true; /* with every picture: shadows that lag behind look like shaking */
     const T = sheet, k = dpr * sharp, X = Math.round(s.r.left * k), Y = Math.round(y * k), w = Math.round(s.r.width * k), h = Math.round(s.r.height * k), u = copier.uniforms;
     T.viewport.set(X, Y, w, h); T.scissor.set(Math.max(0, X), Math.max(0, Y), w + Math.min(0, X), Math.min(h + Math.min(0, Y), Math.ceil(vh * k) - Math.max(0, Y))); T.scissorTest = true; renderer.setRenderTarget(T); renderer.clear(); renderer.render(s.scene, s.cam);
     /* copy only the part that is on the screen */
     const x0 = Math.max(0, s.r.left), x1 = Math.min(vw, s.r.right), y0_ = Math.max(0, y), y1 = Math.min(vh, y + s.r.height), W = T.width, H = T.height;
-    renderer.setRenderTarget(null); renderer.setViewport(x0, y0_, x1 - x0, y1 - y0_); renderer.setScissor(x0, y0_, x1 - x0, y1 - y0_); u.t.value = T.texture; u.a.value.set(x0 * k / W, y0_ * k / H); u.b.value.set(x1 * k / W, y1 * k / H); u.px.value.set(1 / W, 1 / H); renderer.render(page, eye);
+    renderer.setRenderTarget(null); renderer.setViewport(x0, y0_, x1 - x0, y1 - y0_); renderer.setScissor(x0, y0_, x1 - x0, y1 - y0_); u.t.value = T.texture; const gx = v => (X + (v - s.r.left) / s.r.width * w) / W, gy = v => (Y + (v - y) / s.r.height * h) / H; /* measured from the rounded picture, or it would tremble by a pixel as the page moves */ u.a.value.set(gx(x0), gy(y0_)); u.b.value.set(gx(x1), gy(y1)); u.px.value.set(1 / W, 1 / H); renderer.render(page, eye);
   }
   top = see[0];
 };
-/* ---------- sharpness: a moving picture needs less detail than a still one ----------
-   While the page moves, each scene is drawn with just as much detail as keeps it fluid; at rest it sharpens again.
-   Only a corner of the sheet is used and stretched to fit, so changing it costs nothing. */
-let top = null, tired = 0, good = 0, sum = 0, cnt = 0, beat = .0167, was = false; 
-const least = () => clamp(.74 / dpr, .5, 1), ease_ = (s, k) => s[k] ??= k === "go" ? clamp((mobile ? 1 : .9) / dpr, .62, 1) : 1;
-const tune = raw => {
-  const on = moving > 0; if (on !== was) { was = on; sum = cnt = 0; }
-  if (top && warm && raw < .2) {
-    const k = on ? "go" : "stay"; ease_(top, k); sum += raw; if (++cnt >= (on ? 8 : 24)) {
-      const a = sum / cnt; sum = cnt = 0; if (a < beat) beat = Math.max(1 / 144, a); else beat += (a - beat) * .002; const goal = Math.max(on ? 1 / 72 : 1 / 34, beat) * 1.1;
-      if (a > goal) { top[k] = Math.max(on ? least() : .94, top[k] - (a > goal * 1.4 ? .12 : .05)); good = 0; if (on && top[k] <= least() + .01 && a > 1 / 55) tired++; }
-      else if (++good > 5) { good = 0; top[k] = Math.min(1, top[k] + .04); }
-      /* still slow at the lowest detail: use a smaller picture from now on, changed only while the page rests */
-      if (!on && tired > 5 && dpr > 1) { tired = 0; dpr = Math.max(1, dpr * .8); try { sessionStorage.pnq = dpr; } catch {} renderer.setPixelRatio(dpr); vw = 0; }
-    }
-  }
-  const to = top ? ease_(top, on ? "go" : "stay") : 1, k = Math.abs(to - sharp) < .03 ? to : sharp + clamp(to - sharp, -.12, .05); sharp = k;
+/* ---------- an even rhythm ----------
+   Pictures shown at uneven moments look like shaking, even when there are many of them. So a new picture is drawn on every 1st, 2nd,
+   3rd or 4th refresh of the screen, whichever this device can keep up, and never in between. */
+let top = null, beat = 1 / 60, every = 1, gaps = [], late = 0, seen = 0, calm = 0, patience = 4, next = sharp;
+const listen = d => { /* how fast does this screen refresh? */
+  if (d > .003 && d < .05) gaps.push(d); if (gaps.length < 50) return; gaps.sort((x, y) => x - y); const b = clamp(gaps[5], 1 / 240, 1 / 50); gaps = []; if (Math.abs(b - beat) > beat * .12) { beat = b; every = Math.max(1, Math.round(1 / 72 / beat)); late = seen = 0; }
+};
+const slowest = () => Math.max(1, Math.floor(.035 / beat));
+const judge = raw => {
+  if (!moving && next !== sharp) { sharp = next; vw = 0; /* fit() makes the new size */ try { localStorage.pnsharp2 = sharp; } catch {} } /* the detail never changes while anything moves */
+  if (!warm || raw > .25) return; seen++; if (raw > (every + .6) * beat) late++; if (seen < 45) return;
+  const bad = late / seen; seen = late = 0;
+  if (bad > .2) { calm = 0; if (every < slowest()) { every++; patience = Math.min(64, patience * 2); } if (every * beat > .018 && next === sharp) next = Math.max(clamp(.72 / dpr, .45, 1), sharp - .1); }
+  else if (bad < .03 && every > 1 && ++calm > patience) { calm = 0; every--; }
+};
+/* a spring without bounce: speed builds up and fades, so nothing ever starts or stops with a jerk. most: top speed */
+export const spring = (s, to, w, dt, most = 1e9) => {
+  const r = most * 2 / w, e = clamp(s.x - to, -r, r), g = s.x - e, q = Math.exp(-w * dt), m = (s.v + w * e) * dt; s.v = (s.v - w * m) * q; s.x = g + (e + m) * q; return s.x;
 };
 /* ---------- the wheel: the page glides, and page and pictures move in the same instant ---------- */
-let pos = 0, want = null;
+let pos = 0, want = null; const run = { x: 0, v: 0 };
 const scrolls = e => { for (const o of e.composedPath()) { if (o === document.body || !o.tagName) return false; if (o.scrollHeight > o.clientHeight + 1 && /auto|scroll/.test(getComputedStyle(o).overflowY)) return true; } return false; };
 const wheel = e => {
   if (dead || e.defaultPrevented || e.ctrlKey || e.metaKey || e.shiftKey || !e.cancelable || Math.abs(e.deltaX) > Math.abs(e.deltaY) || document.body.style.overflow === "hidden" || scrolls(e)) return;
-  e.preventDefault(); if (want === null) want = pos = scrollY;
+  e.preventDefault(); if (want === null) { want = pos = run.x = scrollY; run.v = 0; }
   want = clamp(want + e.deltaY * (e.deltaMode === 1 ? 34 : e.deltaMode === 2 ? innerHeight * .9 : 1), 0, root.scrollHeight - innerHeight);
 };
 const glide = dt => {
   if (want === null) return; if (Math.abs(scrollY - pos) > 3 || document.body.style.overflow === "hidden") { want = null; return; } /* a key, a link or the scroll bar took over */
-  pos = damp(pos, want, 10, dt); if (Math.abs(want - pos) < .5) pos = want; scrollTo({ top: pos, behavior: "instant" }); if (pos === want) want = null;
+  pos = spring(run, want, 13, dt); if (Math.abs(want - pos) < .4 && Math.abs(run.v) < 12) pos = want; scrollTo({ top: pos, behavior: "instant" }); if (pos === want) want = null;
 };
 const die = () => { dead = true; root.classList.remove("has3d"); layer.replaceChildren(); };
 renderer.domElement.addEventListener("webglcontextlost", die);
+let tick0 = 0;
 const loop = t => {
-  if (dead) return; requestAnimationFrame(loop); if (document.hidden) { last = t; return; }
-  const raw = (t - last) / 1000; last = t; real = clamp(raw, .001, .1); glide(real); work(near < innerHeight * .4 ? 10 : 4); tune(raw); frame(Math.min(raw, .034));
+  if (dead) return; requestAnimationFrame(loop); if (document.hidden) { last = tick0 = t; return; }
+  listen((t - tick0) / 1000); tick0 = t; const raw = (t - last) / 1000; if (raw < (every - .5) * beat) return;
+  last = t; real = clamp(raw, .001, .1); glide(real); work(near < innerHeight * .4 ? 10 : 4); judge(raw); frame(Math.min(raw, .034));
 };
 /* call once every scene is registered */
 export const start = () => {

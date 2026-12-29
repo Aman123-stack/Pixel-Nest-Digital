@@ -81,9 +81,9 @@
   const hide=()=>{if(gone)return;gone=true;root.classList.remove("splashing");requestAnimationFrame(()=>requestAnimationFrame(()=>{sp.classList.add("out");setTimeout(()=>{root.classList.add("ready");document.dispatchEvent(new Event("pn:ready"))},350)}));setTimeout(()=>sp.remove(),1350);};
   let reduce=false;try{reduce=matchMedia("(prefers-reduced-motion: reduce)").matches}catch(e){}
   let seen=false;try{seen=sessionStorage.getItem("pnSplash")==="1";sessionStorage.setItem("pnSplash","1")}catch(e){}
-  /* first visit: stay a moment longer (1.7 s at most) if the first 3D scenes are not ready, so the page is smooth when it opens */
-  const first=!reduce&&!seen&&root.classList.contains("has3d");
-  setTimeout(()=>{if(!first||window.__pn3d)hide();else{document.addEventListener("pn:3d",hide);setTimeout(hide,1700)}},reduce||seen?(seen?250:1200):4300);
+  /* stay until every 3D scene is built (4 s longer at most): building them while the page is in use makes it shake */
+  const wait=!reduce&&root.classList.contains("has3d");
+  setTimeout(()=>{if(!wait||window.__pn3d)hide();else{document.addEventListener("pn:3d",hide);setTimeout(hide,4000)}},reduce||seen?(seen?250:1200):4300);
   document.getElementById("spSkip").addEventListener("click",hide);
   document.addEventListener("keydown",e=>{if(e.key==="Escape")hide();});
 }

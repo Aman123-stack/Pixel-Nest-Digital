@@ -25,6 +25,6 @@ const nap = ms => new Promise(r => setTimeout(r, ms)), rehearseCards = async () 
 };
 rehearseCards();
 rest.then(prepare).catch(e => console.warn("3D scenes:", e));
-const first = () => stages.filter(s => s.film).slice(0, 3).every(s => s.tick);
-while (!up() && $("#splash")) { work(30); if (!window.__pn3d && first()) { window.__pn3d = true; document.dispatchEvent(new Event("pn:3d")); } await step(); }
+const built = () => stages.length > 2 && stages.every(s => s.tick);
+while (!up() && $("#splash")) { work(30); if (!window.__pn3d && built()) { window.__pn3d = true; document.dispatchEvent(new Event("pn:3d")); } await step(); }
 start();

@@ -2,7 +2,7 @@
    A character is described once, its still parts are baked into a few merged meshes, and all copies share them. */
 import * as THREE from "three";
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
-import { C, G, playG, box, damp, clamp, rnd, mobile, group } from "./engine.js";
+import { C, G, playG, box, damp, clamp, rnd, mobile, strong, group } from "./engine.js";
 
 /* ---------- surfaces ---------- */
 export const canvasMap = (size, draw, srgb = true) => {
@@ -29,6 +29,9 @@ export const SURF = {
   crystal: new THREE.MeshPhysicalMaterial({ color: "#c9b2ff", roughness: .06, metalness: .05, flatShading: true, transparent: true, opacity: .66, clearcoat: 1, iridescence: 1, iridescenceIOR: 1.6, side: THREE.DoubleSide })
 };
 
+/* built-in graphics and phones: no lacquer layer, and no fine grain (which glitters when the camera moves) */
+export const light = m => { if (!strong) { if (m.clearcoat) { m.clearcoat = 0; m.roughness *= .8; } m.bumpMap = null; } return m; };
+for (const k in SURF) if (k !== "crystal") light(SURF[k]);
 for (const k in SURF) SURF[k].userData.fuse = k !== "crystal";
 /* see-through crystal: far side first, then near side, as two fixed materials (one two-sided material would be rebuilt every frame) */
 const crystalBack = SURF.crystal.clone(); crystalBack.side = THREE.BackSide; crystalBack.userData = {}; SURF.crystal.side = THREE.FrontSide;
@@ -49,14 +52,14 @@ export const bake = parts => { const by = {}; parts.forEach(q => (by[q.s] ||= []
 export const meshes = baked => group(...baked.map(b => { const o = new THREE.Mesh(b.g, b.m); if (b.m === SURF.crystal) { o.renderOrder = 2; const far = new THREE.Mesh(b.g, crystalBack); far.renderOrder = 1; o.add(far); } return o; }));
 
 /* ---------- shared anatomy ---------- */
-const q1 = mobile ? 22 : 34, ball = new THREE.SphereGeometry(1, q1, q1 * .7 | 0), small = new THREE.SphereGeometry(1, 16, 12), cyl = new THREE.CylinderGeometry(1, 1, 1, 36), cap = (r, l) => new THREE.CapsuleGeometry(r, l, 5, 12);
+const q1 = mobile ? 22 : strong ? 34 : 26, q2 = strong ? 22 : 16, ball = new THREE.SphereGeometry(1, q1, q1 * .7 | 0), small = new THREE.SphereGeometry(1, 16, 12), cyl = new THREE.CylinderGeometry(1, 1, 1, 36), cap = (r, l) => new THREE.CapsuleGeometry(r, l, 5, 12);
 const beakG = up => { const pts = [[0, 0], [.2, .0], [.205, .05], [.17, .16], [.1, .27], [.035, .34], [0, .355]].map(a => new THREE.Vector2(...a)); const g = new THREE.LatheGeometry(new THREE.SplineCurve(pts).getPoints(20), 24, up ? -Math.PI / 2 : Math.PI / 2, Math.PI); g.rotateX(Math.PI / 2); g.computeVertexNormals(); return g; };
 const beakTop = beakG(false), beakLow = beakG(true);
 const wingG = (() => { const g = new THREE.SphereGeometry(1, 18, 14); const P = g.attributes.position; for (let i = 0; i < P.count; i++) { const y = P.getY(i); P.setX(i, P.getX(i) * .34); P.setZ(i, P.getZ(i) * (.62 + y * .18)); if (y < 0) P.setZ(i, P.getZ(i) - y * y * .35); } g.computeVertexNormals(); return g; })();
 /* iris, pupil and glint are caps that sit exactly on the eyeball */
-const lens = (r, a) => { const g = new THREE.SphereGeometry(r, 22, 7, 0, Math.PI * 2, 0, a); g.rotateX(Math.PI / 2); return g; };
+const lens = (r, a) => { const g = new THREE.SphereGeometry(r, q2, strong ? 7 : 5, 0, Math.PI * 2, 0, a); g.rotateX(Math.PI / 2); return g; };
 const irisOf = {}, iris = c => irisOf[c] ||= bake([p(lens(1.012, .74), "gloss", c), p(lens(1.026, .5), "gloss", "k"), p(lens(1.04, .15), "gloss", "w", [0, 0, 0], 1, [-.3, .28, 0])])[0].g;
-const lidG = new THREE.SphereGeometry(1.075, 22, 11, 0, Math.PI * 2, 0, Math.PI / 2), lidMat = {}, lid = c => lidMat[c] ||= new THREE.MeshStandardMaterial({ color: col(c), roughness: .5, side: THREE.DoubleSide, userData: { fuse: true } });
+const lidG = new THREE.SphereGeometry(1.075, q2, q2 / 2, 0, Math.PI * 2, 0, Math.PI / 2), lidMat = {}, lid = c => lidMat[c] ||= new THREE.MeshStandardMaterial({ color: col(c), roughness: .5, side: THREE.DoubleSide, userData: { fuse: true } });
 const tag = (s, gap, top, z, parts) => parts.map(q => ({ ...q, leg: s, hip: [s * gap, top + .05, z] }));
 const legs = (gap, top, c, z = 0) => [-1, 1].flatMap(s => tag(s, gap, top, z, [p(cyl, "clay", c, [s * gap, (top - .92) / 2, z], [.042, top + .92, .042]), ...[-.5, 0, .5].map(a => p(cap(.045, .17), "clay", c, [s * gap + Math.sin(a) * .1, -.95, z + .09 * Math.cos(a)], 1, [Math.PI / 2, 0, -a]))]));
 
@@ -133,7 +136,7 @@ export class Nestling {
     this.blink = rnd(.5, 5); this.rx = this.ry = 0; this.t = rnd(0, 20); this.joy = 0;
   }
   /* move the feet to match distance travelled */
-  walk(dist, dt) { this.step += dist * 5.2; this.pace = damp(this.pace, Math.min(1, Math.abs(dist) / Math.max(dt, .001) * 1.6), 10, dt); }
+  walk(dist, dt) { this.step += Math.min(dist * 5.2, dt * 11); /* a fast scroll must not make the legs rattle */ this.pace = damp(this.pace, Math.min(1, Math.abs(dist) / Math.max(dt, .001) * 1.6), 10, dt); }
   /* turn towards a point, follow it with the eyes, blink, and flap when happy (joy 0..1) */
   look(tx, ty, x, y, dt, k = 1) {
     const dx = tx - x, dy = ty - y; this.t += dt; this.joy = Math.max(0, this.joy - dt * .9);
@@ -146,7 +149,7 @@ export class Nestling {
     this.wings.forEach((w, i) => {
       const q = this.pose, side = i ? 1 : -1; w.g.rotation.z = damp(w.g.rotation.z, q ? side * q[i * 2] + side * f * .25 : w.a + side * (f + j * .7), q ? 9 : 30, dt); w.g.rotation.x = damp(w.g.rotation.x, q ? -q[i * 2 + 1] : 0, 9, dt);
     });
-    if (this.sit) this.legs.forEach((l, i) => { l.rotation.x = -1.3 + Math.sin(this.t * 2.2 + i * 2) * .22; });
+    if (this.sit) this.legs.forEach((l, i) => { l.rotation.x = damp(l.rotation.x, -1.3 + Math.sin(this.t * 2.2 + i * 2) * .22, 10, dt); });
     else if (this.legs.length) { const v = clamp(this.pace, 0, 1), s = Math.sin(this.step); this.legs.forEach((l, i) => { l.rotation.x = s * (i ? 1 : -1) * .75 * v; }); this.body.position.y = Math.abs(Math.cos(this.step)) * .07 * v; this.body.rotation.z = s * .07 * v; } this.low.rotation.x = .04 + j * .42 * (.6 + .4 * Math.sin(this.t * 17));
     for (const l of this.live) l.tick(l.g, this.t);
   }
@@ -168,7 +171,7 @@ export const nest = (n = mobile ? 60 : 96) => {
 export const egg = () => {
   const prof = Array.from({ length: 33 }, (_, i) => { const a = i / 32 * Math.PI; return new THREE.Vector2(Math.sin(a) * .62 * (1 - .12 * Math.cos(a) * -1), -Math.cos(a) * .8); }), zig = (g, s) => { const P = g.attributes.position; for (let i = 0; i < P.count; i++) if (Math.abs(P.getY(i) - .1) < .055) { const a = Math.atan2(P.getZ(i), P.getX(i)); P.setY(i, .1 + (Math.abs(((a / Math.PI * 7) % 2 + 2) % 2 - 1) - .5) * .17 * s); } return g; };
   const half = t => { const pts = prof.filter(v => t ? v.y >= .1 : v.y <= .1); t ? pts.unshift(new THREE.Vector2(.625, .1)) : pts.push(new THREE.Vector2(.625, .1)); return zig(new THREE.LatheGeometry(pts, 56), 1); };
-  SURF.shell ||= new THREE.MeshPhysicalMaterial({ vertexColors: true, map: terrazzo, roughness: .34, clearcoat: .7, side: THREE.DoubleSide });
+  SURF.shell ||= new THREE.MeshPhysicalMaterial({ vertexColors: true, map: terrazzo, roughness: .34, clearcoat: .7, side: THREE.DoubleSide }); light(SURF.shell);
   const mk = t => { const g = half(t); g.computeVertexNormals(); return meshes(bake([p(g, "shell", "w")])); };
   return { low: mk(false), top: mk(true) };
 };

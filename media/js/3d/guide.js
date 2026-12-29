@@ -9,7 +9,7 @@ export const guide = (() => {
   const x = cv.getContext("2d"), scene = litScene(), h = new Nestling("beads"), P = 112; scene.add(h.root);
   const cam = new THREE.PerspectiveCamera(FOV, 1, .5, 50); cam.position.set(0, .1, 5.5); let n = 0, acc = 0, t = 0, hop = 9; addEventListener("x:guide", () => { hop = 0; h.joy = 1; });
   return (dt, busy) => {
-    acc += dt; t += dt; if (!reduce && (n++ % (mobile ? 4 : 2) || busy && n % 8)) return; /* copying the picture is slow, so do it less while the page moves */ const d = acc; acc = 0; hop += d;
+    acc += dt; t += dt; if (!reduce && n++ % 2) return; /* every second picture is enough for someone this small */ const d = acc; acc = 0; hop += d;
     const r = cv.getBoundingClientRect(); if (!r.width || r.top > innerHeight) return;
     const px = Math.round(P * dpr); if (cv.width !== px) cv.width = cv.height = px;
     const j = reduce ? 0 : Math.abs(Math.sin(Math.min(hop, 1) * Math.PI * 2)) * .4 * Math.max(0, 1 - hop); h.root.position.y = -.12 + j + (reduce ? 0 : Math.sin(t * 2) * .03); h.root.rotation.y = hop < .6 && !reduce ? (1 - hop / .6) * Math.PI * 2 : 0;

@@ -1,6 +1,6 @@
 /* Film scenes: a stage with a real moving camera, driven by the scroll, plus actors who walk, sit, carry and look. */
 import * as THREE from "three";
-import { Stage, studioEnv, renderer, U, clamp, damp, mouse, mobile, reduce, real, progress, ease, pop, $ } from "./engine.js";
+import { Stage, studioEnv, renderer, U, clamp, damp, mouse, mobile, strong, reduce, real, spring, progress, ease, pop, $ } from "./engine.js";
 import { Nestling } from "./cast.js";
 import { halo } from "./gear.js";
 
@@ -14,7 +14,7 @@ export const lin = (p, a, b) => clamp((p - a) / (b - a), 0, 1);
 /* 0 -> 1 -> 0 window with soft ends */
 export const show = (p, a, b, c, d) => span(p, a, b) * (1 - span(p, c, d));
 
-if (!mobile) { renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap; }
+if (strong) { renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap; }
 
 export class Film extends Stage {
   /* pin: the tall section that is scrolled through; still: the moment shown when motion is switched off */
@@ -28,8 +28,8 @@ export class Film extends Stage {
     const r = this.r = this.el.getBoundingClientRect(); this.w = r.width / U; this.h = r.height / U; this.cam.aspect = r.width / Math.max(1, r.height); this.tall = this.cam.aspect < .85; this.narrow = this.cam.aspect < 1.25;
     const on = r.width > 0 && r.bottom > 0 && r.top < innerHeight; if (on || !this.tick) this.q = this.trim[0] + (this.trim[1] - this.trim[0]) * progress(this.pin); return on;
   }
-  /* scroll position 0..1, softened just enough to hide the steps of a finger or a key, on true time so a slow device never lags behind */
-  scrub(dt) { const q = reduce ? this.still : this.q; this.p = this.p < 0 || reduce ? q : damp(this.p, q, 15, real); if (Math.abs(this.p - q) < .0004) this.p = q; return this.p; }
+  /* scroll position 0..1 on a soft spring with a top speed, so the camera always moves like a real one, however wildly the page is scrolled */
+  scrub(dt) { const q = reduce ? this.still : this.q; const m = this.go ||= { x: q, v: 0 }, now = performance.now(), back = now - (m.at || 0) > 400; m.at = now; if (reduce || back) /* just came into view: start where the page is */ { m.x = q; m.v = 0; } else spring(m, q, 9, real, .36); return this.p = clamp(m.x, 0, 1); }
   /* aim the camera. fov is for a wide screen; narrower screens open up so the subject still fits. ox, oy shift the picture (fractions of the frame) */
   shoot(pos, to, fov = 30, ox = 0, oy = 0, dt = .016, sway = .25) {
     const c = this.cam, a = c.aspect, k = Math.max(1, Math.pow(1.6 / a, this.tall ? .5 : .8));
@@ -48,11 +48,11 @@ export class Film extends Stage {
 /* warm key light that can throw real shadows on computers, cool edge light from behind, soft fill */
 export const rig = (st, { key = "#ffd9ae", rim = "#8fc4ff", power = 60, at = [4, 7, 6], to = [0, 1, 0], fill = .5, size = 9 } = {}) => {
   const k = new THREE.SpotLight(key, power * 6, 0, .62, .75, 1.6); k.position.set(...at); k.target.position.set(...to);
-  if (!mobile) { k.castShadow = true; k.shadow.mapSize.set(1024, 1024); k.shadow.camera.near = 1; k.shadow.camera.far = 30; k.shadow.bias = -.0006; k.shadow.normalBias = .03; k.shadow.radius = 5; }
+  if (strong) { k.castShadow = true; k.shadow.mapSize.set(1024, 1024); k.shadow.camera.near = 1; k.shadow.camera.far = 30; k.shadow.bias = -.0006; k.shadow.normalBias = .03; k.shadow.radius = 5; }
   const r = new THREE.DirectionalLight(rim, 2.4); r.position.set(-5, 4, -6); const f = new THREE.HemisphereLight("#ffe9d2", "#2a1a12", fill); st.scene.add(k, k.target, r, f); return { key: k, rim: r, fill: f, set: v => { k.intensity = power * 6 * v; r.intensity = 2.4 * v; f.intensity = fill * v; } };
 };
-export const casts = o => { if (!mobile) o.traverse(m => { if (m.isMesh && !m.material.transparent && !m.material.isMeshBasicMaterial) { m.castShadow = m.receiveShadow = true; } }); return o; };
-export const floor = (st, c, { r = 60, y = 0 } = {}) => { const m = new THREE.Mesh(new THREE.CircleGeometry(r, 48), new THREE.MeshLambertMaterial({ color: c })); m.rotation.x = -Math.PI / 2; m.position.y = y; m.receiveShadow = !mobile; st.scene.add(m); return m; };
+export const casts = o => { if (strong) o.traverse(m => { if (m.isMesh && !m.material.transparent && !m.material.isMeshBasicMaterial) { m.castShadow = m.receiveShadow = true; } }); return o; };
+export const floor = (st, c, { r = 60, y = 0 } = {}) => { const m = new THREE.Mesh(new THREE.CircleGeometry(r, 48), new THREE.MeshLambertMaterial({ color: c })); m.rotation.x = -Math.PI / 2; m.position.y = y; m.receiveShadow = strong; st.scene.add(m); return m; };
 /* soft round contact shadow */
 let blobM; export const blob = (o = .55, c = "#000") => { const h = halo("#fff", 1); blobM ||= h.material.map; const m = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: blobM, color: c, transparent: true, opacity: o, depthWrite: false, toneMapped: false })); m.rotation.x = -Math.PI / 2; m.renderOrder = -1; return m; };
 
@@ -66,13 +66,19 @@ export class Actor {
   holds(o, s = 1, at = [0, 0, 0], rot = [0, 0, 0]) { o.scale.setScalar(s); o.position.set(...at); o.rotation.set(...rot); casts(o); this.hand.add(o); return o; }
   cheer() { this.hop = 0; this.h.joy = 1; }
   put(x, y, z, face, dt, { ground = y, grow = 1, spin = 0, lean = 0 } = {}) {
-    const r = this.root, s = this.s; if (this.first) { this.lx = x; this.lz = z; this.f = face; } const d = Math.hypot(x - this.lx, z - this.lz) / s; this.lx = x; this.lz = z;
+    [x, y, z] = this.smooth(x, y, z, grow, dt); const r = this.root, s = this.s; if (this.first) { this.lx = x; this.lz = z; this.f = face; } const d = Math.hypot(x - this.lx, z - this.lz) / s; this.lx = x; this.lz = z;
     this.h.walk(reduce || this.h.floats || this.h.sit ? 0 : d, dt); this.first = false;
     this.f += Math.atan2(Math.sin(face - this.f), Math.cos(face - this.f)) * (reduce ? 1 : 1 - Math.exp(-8 * dt)); this.hop += dt;
-    const j = reduce ? 0 : Math.sin(Math.min(1, this.hop / .55) * Math.PI) * .7, fl = this.h.floats && !reduce ? Math.sin(this.st.t * 1.6 + this.ph) * .14 : 0;
-    r.visible = grow > .01; r.scale.setScalar(s * Math.max(.001, grow)); r.position.set(x, y + (this.h.sit ? .52 : 1) * s * grow + (j + fl) * s, z); r.rotation.set(lean, this.f, spin);
+    const j = reduce ? 0 : (.5 - .5 * Math.cos(Math.min(1, this.hop / .6) * Math.PI * 2)) * .7, fl = this.h.floats && !reduce ? Math.sin(this.st.t * 1.6 + this.ph) * .14 : 0;
+    r.visible = grow > .01; r.scale.setScalar(s * Math.max(.001, grow)); r.position.set(x, y + (this.up = this.up === undefined || reduce ? (this.h.sit ? .52 : 1) : damp(this.up, this.h.sit ? .52 : 1, 9, dt)) * s * grow + (j + fl) * s, z); r.rotation.set(lean, this.f, spin);
     if (this.sh) { const up = r.position.y - ground - s; this.sh.visible = grow > .05; this.sh.position.set(x, ground + .012, z); this.sh.scale.setScalar(s * 2.7 * grow * clamp(1 - up * .22, .2, 1)); this.sh.material.opacity = .6 * clamp(1 - up * .3, 0, 1); }
     return this;
+  }
+  /* a new place in the script is walked to, never jumped to: the sudden part of a move becomes a distance that shrinks softly */
+  smooth(x, y, z, grow, dt) {
+    const A = [x, y, z], o = this.off ||= [0, 1, 2].map(() => ({ x: 0, v: 0 })), L = this.was_; let d = L ? Math.hypot(x - L[0], y - L[1], z - L[2]) : 0;
+    if (!L || reduce || grow < .05 || real > .09) { o.forEach(q => { q.x = q.v = 0; }); d = 0; this.go_ = null; } else if (d > .25 && d > this.step_ * 3 + .1) { o.forEach((q, i) => { q.x += L[i] - A[i]; q.v += this.go_?.[i] || 0; }); d = this.step_; }
+    else this.go_ = A.map((v, i) => L ? (v - L[i]) / Math.max(dt, .004) : 0); this.step_ = d; this.was_ = A; return A.map((v, i) => { const q = o[i]; if (q.x || q.v) { spring(q, 0, 7, dt); if (Math.abs(q.x) + Math.abs(q.v) < .002) q.x = q.v = 0; } return v + q.x; });
   }
   see(v, dt, k = 1) { r_.copy(v); this.root.updateMatrixWorld(); this.root.worldToLocal(r_); const back = r_.z < 0 ? Math.sign(r_.x || 1) * -r_.z * 1.2 : 0; this.h.look(r_.x + back, r_.y, 0, 0, dt, k); return this; }
 }
