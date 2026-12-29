@@ -81,9 +81,9 @@
   const hide=()=>{if(gone)return;gone=true;root.classList.remove("splashing");requestAnimationFrame(()=>requestAnimationFrame(()=>{sp.classList.add("out");setTimeout(()=>{root.classList.add("ready");document.dispatchEvent(new Event("pn:ready"))},350)}));setTimeout(()=>sp.remove(),1350);};
   let reduce=false;try{reduce=matchMedia("(prefers-reduced-motion: reduce)").matches}catch(e){}
   let seen=false;try{seen=sessionStorage.getItem("pnSplash")==="1";sessionStorage.setItem("pnSplash","1")}catch(e){}
-  /* stay until every 3D scene is built (4 s longer at most): building them while the page is in use makes it shake */
+  /* stay until every 3D scene is built, so nobody meets an empty page; after 4 s the opening scene is enough, and after 12 s the page opens anyway */
   const wait=!reduce&&root.classList.contains("has3d");
-  setTimeout(()=>{if(!wait||window.__pn3d)hide();else{document.addEventListener("pn:3d",hide);setTimeout(hide,4000)}},reduce||seen?(seen?250:1200):4300);
+  setTimeout(()=>{if(!wait||window.__pn3d)hide();else{document.addEventListener("pn:3d",hide);const n=Date.now(),q=setInterval(()=>{const s=Date.now()-n;if(gone||s>12000||s>4000&&(window.__pnHero||!root.classList.contains("has3d"))){clearInterval(q);hide()}},200)}},reduce||seen?(seen?250:1200):4300);
   document.getElementById("spSkip").addEventListener("click",hide);
   document.addEventListener("keydown",e=>{if(e.key==="Escape")hide();});
 }

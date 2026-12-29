@@ -6,7 +6,11 @@ import { reelReady } from "./gear.js";
 import { guide } from "./guide.js";
 
 setGuide(guide);
-const hero = stages.find(s => s.el.id === "st-hero"), up = () => root.classList.contains("ready"), step = () => new Promise(requestAnimationFrame);
+const hero = stages.find(s => s.el.id === "st-hero"), up = () => root.classList.contains("ready"), beatAt = { t: performance.now() };
+/* wait for the next screen picture. A covered or background window gets only one a second or none, so then go on without it */
+{ const f = t => { beatAt.t = performance.now(); requestAnimationFrame(f); }; requestAnimationFrame(f); }
+const relay = new MessageChannel(), waiting = []; relay.port1.onmessage = () => waiting.shift()?.();
+const step = () => performance.now() - beatAt.t > 120 ? new Promise(r => { waiting.push(r); relay.port2.postMessage(0); }) : new Promise(r => { requestAnimationFrame(r); setTimeout(r, 90); });
 const rest = Promise.all([import("./scenes.js"), reelReady]);
 while (!hero.tick && stages.includes(hero)) { work(up() ? 9 : 14); await step(); }
 if (up() || !$("#splash")) hero.t = 6; /* late: the still picture is already showing, so skip the lights-on opening */
@@ -26,5 +30,7 @@ const nap = ms => new Promise(r => setTimeout(r, ms)), rehearseCards = async () 
 rehearseCards();
 rest.then(prepare).catch(e => console.warn("3D scenes:", e));
 const built = () => stages.length > 2 && stages.every(s => s.tick);
-while (!up() && $("#splash")) { work(30); if (!window.__pn3d && built()) { window.__pn3d = true; document.dispatchEvent(new Event("pn:3d")); } await step(); }
+while (!up() && $("#splash")) { work(30); if (hero.tick) window.__pnHero = true; if (!window.__pn3d && built()) { window.__pn3d = true; document.dispatchEvent(new Event("pn:3d")); } await step(); }
 start();
+/* still covered or in the background: finish the remaining scenes now, so they are there when the visitor looks */
+while (!built() && root.classList.contains("has3d")) { if (performance.now() - beatAt.t > 120) { work(30); await step(); } else await nap(150); }

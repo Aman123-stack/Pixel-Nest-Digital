@@ -211,7 +211,7 @@ export let vh = 0;
 /* sharp: how much of the picture's full detail is drawn, 1 = all. real: the true time since the last picture */
 export let sharp = clamp((mobile ? 1.35 : strong ? 1.25 : 1) / dpr, .6, 1), real = .016;
 try { sharp = Math.min(sharp, +localStorage.pnsharp2 || 1); } catch {}
-let turn = 0, held = null, lastY = 0, moving = 0, vw = 0, last = 0, dead = false, warm = false; /* warm: every scene is prepared, so timings are fair */
+let lost = 0, turn = 0, held = null, lastY = 0, moving = 0, vw = 0, last = 0, dead = false, warm = false; /* warm: every scene is prepared, so timings are fair */
 const tall = document.createElement("i"); tall.style.cssText = "position:absolute;top:0;width:0;height:100lvh;visibility:hidden"; layer.append(tall);
 /* Every scene is drawn on a sheet and then copied to the page, and its edges are smoothed while it is copied. The browser's own
    smoothing (antialias) took more than half of every frame on a laptop. The sheet may also be smaller than the screen. */
@@ -241,7 +241,7 @@ export const frame = dt => {
   if (guide) guide(dt, moving > 0);
   renderer.setScissorTest(false); renderer.setClearColor(0, 0); renderer.clear(); renderer.setScissorTest(true);
   turn++; for (const s of see) {
-    s.t += dt; s.tick(dt); if (s.parts) s.pose(); const y = vh - s.r.bottom; if (strong) renderer.shadowMap.needsUpdate = true; /* with every picture: shadows that lag behind look like shaking */
+    s.t += dt + lost; s.tick(dt); if (s.parts) s.pose(); const y = vh - s.r.bottom; if (strong) renderer.shadowMap.needsUpdate = true; /* with every picture: shadows that lag behind look like shaking */
     const T = sheet, k = dpr * sharp, X = Math.round(s.r.left * k), Y = Math.round(y * k), w = Math.round(s.r.width * k), h = Math.round(s.r.height * k), u = copier.uniforms;
     T.viewport.set(X, Y, w, h); T.scissor.set(Math.max(0, X), Math.max(0, Y), w + Math.min(0, X), Math.min(h + Math.min(0, Y), Math.ceil(vh * k) - Math.max(0, Y))); T.scissorTest = true; renderer.setRenderTarget(T); renderer.clear(); renderer.render(s.scene, s.cam);
     /* copy only the part that is on the screen */
@@ -282,12 +282,15 @@ const glide = dt => {
   pos = spring(run, want, 13, dt); if (Math.abs(want - pos) < .4 && Math.abs(run.v) < 12) pos = want; scrollTo({ top: pos, behavior: "instant" }); if (pos === want) want = null;
 };
 const die = () => { dead = true; root.classList.remove("has3d"); layer.replaceChildren(); };
-renderer.domElement.addEventListener("webglcontextlost", die);
+/* the graphics card dropped the page (sleep, driver restart, too little memory): load it once more, unless someone is filling in the form */
+renderer.domElement.addEventListener("webglcontextlost", () => {
+  if (dead) return; die(); try { const f = $("#form"), now = Date.now(); if ([...f.querySelectorAll("input,textarea")].some(i => i.value) || now - (+sessionStorage.pn3dlost || 0) < 12e4) return; sessionStorage.pn3dlost = now; location.reload(); } catch {}
+});
 let tick0 = 0;
 const loop = t => {
   if (dead) return; requestAnimationFrame(loop); if (document.hidden) { last = tick0 = t; return; }
   listen((t - tick0) / 1000); tick0 = t; const raw = (t - last) / 1000; if (raw < (every - .5) * beat) return;
-  last = t; real = clamp(raw, .001, .1); glide(real); work(near < innerHeight * .4 ? 10 : 4); judge(raw); frame(Math.min(raw, .034));
+  last = t; real = clamp(raw, .001, .1); glide(real); work(near < 1 ? 22 : near < innerHeight * .4 ? 10 : 4); /* an empty scene on the screen comes first */ judge(raw); lost = raw > .25 ? Math.min(raw, 3) : 0; /* few pictures: the clock still runs, so the lights come on */ frame(Math.min(raw, .034));
 };
 /* call once every scene is registered */
 export const start = () => {
